@@ -1,0 +1,32 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:d-velop-mobile-services",
+    "name": "d.velop mobile services",
+    "legalName": "d.velop mobile services GmbH",
+    "sectors": [
+      "digital"
+    ],
+    "country": "DE",
+    "certifications": [
+      {
+        "code": "qtsp",
+        "evidence": {
+          "kind": "url",
+          "url": "https://eidas.ec.europa.eu/efda/trust-services/browse/eidas/tls/tl/DE/tsp/31",
+          "label": "EU eIDAS Trust List (Qualified Trust Service Provider)"
+        },
+        "details": {
+          "trustServices": [
+            {
+              "code": "Q_ERDS",
+              "name": "Qualified electronic registered delivery service"
+            }
+          ]
+        }
+      }
+    ],
+    "website": "https://mobile-services.d-velop.de"
+  },
+  "lastUpdated": "2026-11-30T16:34:13.957Z"
+}
