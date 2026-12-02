@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:authada",
+    "name": "AUTHADA",
+    "sectors": [
+      "digital"
+    ],
+    "country": "DE",
+    "website": "https://authada.de/en/",
+    "logo": "https://www.google.com/s2/favicons?domain=authada.de&sz=128",
+    "description": "AUTHADA provides digital identity verification and electronic signature services."
+  }
+}
