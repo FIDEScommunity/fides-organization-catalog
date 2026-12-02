@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:ping-identity",
+    "name": "Ping Identity",
+    "sectors": [
+      "digital"
+    ],
+    "country": "US",
+    "website": "https://www.pingidentity.com/",
+    "logo": "https://www.google.com/s2/favicons?domain=pingidentity.com&sz=128",
+    "description": "Ping Identity provides identity and access management software for workforce and customer authentication, authorization and digital credentials."
+  }
+}
