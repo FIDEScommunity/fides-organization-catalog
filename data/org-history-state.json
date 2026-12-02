@@ -2554,5 +2554,17 @@
   },
   "org:vidos": {
     "firstSeenAt": "2026-12-02T19:17:50.000Z"
+  },
+  "org:authada": {
+    "firstSeenAt": "2026-12-02T19:16:52.000Z"
+  },
+  "org:limogiai-solutions": {
+    "firstSeenAt": "2026-12-02T19:17:15.000Z"
+  },
+  "org:nexiel": {
+    "firstSeenAt": "2026-12-02T19:17:32.000Z"
+  },
+  "org:wultra": {
+    "firstSeenAt": "2026-12-02T19:17:49.000Z"
   }
 }
