@@ -2539,5 +2539,20 @@
   },
   "org:wristband": {
     "firstSeenAt": "2026-12-02T00:00:00+00:00"
+  },
+  "org:didit": {
+    "firstSeenAt": "2026-12-02T19:17:09.000Z"
+  },
+  "org:kohex": {
+    "firstSeenAt": "2026-12-02T19:17:11.000Z"
+  },
+  "org:ping-identity": {
+    "firstSeenAt": "2026-12-02T19:17:35.000Z"
+  },
+  "org:trinsic": {
+    "firstSeenAt": "2026-12-02T19:17:30.000Z"
+  },
+  "org:vidos": {
+    "firstSeenAt": "2026-12-02T19:17:50.000Z"
   }
 }
