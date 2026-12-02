@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:curity",
+    "name": "Curity",
+    "sectors": [
+      "digital"
+    ],
+    "country": "SE",
+    "website": "https://curity.io/",
+    "logo": "https://www.google.com/s2/favicons?domain=curity.io&sz=128",
+    "description": "Curity develops identity and access management software for application authentication and API authorization."
+  }
+}
