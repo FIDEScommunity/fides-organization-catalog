@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:nexiel",
+    "name": "Nexiel Limited",
+    "sectors": [
+      "digital"
+    ],
+    "country": "IE",
+    "website": "https://nexiel.eu/",
+    "logo": "https://www.google.com/s2/favicons?domain=nexiel.eu&sz=128",
+    "description": "Nexiel provides APIs for businesses to verify credentials from European Digital Identity Wallets and issue digital attestations."
+  }
+}
