@@ -1,12 +1,19 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-23T06:09:29.224663Z",
+  "generatedAt": "2026-11-30T06:11:30.555013Z",
   "windowDays": 90,
   "maxItemsPerOrg": 5,
   "notes": "Weekly listing-news harvest. Official (Pro) listings use the 90-day/5-item policy; explicitly allowlisted curated Community full-listing pilots use first-party sources, a 60-day window, max 3 items, and mandatory PR review. Titles and URLs were opened; full article text is not stored. walletIds is only for wallet-specific news.",
   "organizations": {
     "org:credenco": {
       "items": [
+        {
+          "title": "Nederland Digitaal Festival recap",
+          "url": "https://www.credenco.com/news/nederland-digitaal-festival-recap",
+          "publishedAt": "2026-11-27",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
         {
           "title": "Credenco at the first Nederland Digitaal Festival",
           "url": "https://www.credenco.com/news/credenco-at-nederland-digitaal-festival",
@@ -34,18 +41,35 @@
           "publishedAt": "2026-11-10",
           "sourceLabel": "credenco.com",
           "sourceKind": "site"
-        },
-        {
-          "title": "Credenco Newsletter: November 2026 edition",
-          "url": "https://www.credenco.com/news/credenco-newsletter-november-2026",
-          "publishedAt": "2026-11-05",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
         }
       ]
     },
     "org:mosip": {
       "items": [
+        {
+          "title": "v1.0.0-rc.1",
+          "url": "https://github.com/inji/inji-wallet/releases/tag/v1.0.0-rc.1",
+          "publishedAt": "2026-11-25",
+          "sourceLabel": "github.com/inji/inji-wallet",
+          "sourceKind": "github_release",
+          "walletIds": [
+            "inji-wallet"
+          ]
+        },
+        {
+          "title": "Release Announcement: Partner Management System 1.3.0",
+          "url": "https://community.mosip.io/t/release-announcement-partner-management-system-1-3-0/2977",
+          "publishedAt": "2026-11-24",
+          "sourceLabel": "community.mosip.io",
+          "sourceKind": "site"
+        },
+        {
+          "title": "Update: Additional Security Advisory – eMudhra CA Key Compromise",
+          "url": "https://community.mosip.io/t/update-additional-security-advisory-emudhra-ca-key-compromise/2976",
+          "publishedAt": "2026-11-23",
+          "sourceLabel": "community.mosip.io",
+          "sourceKind": "site"
+        },
         {
           "title": "📢 Release Announcement: Inji Verify - Version 1.0.0-rc.1 is here!",
           "url": "https://community.mosip.io/t/release-announcement-inji-verify-version-1-0-0-rc-1-is-here/2974",
@@ -57,27 +81,6 @@
           "title": "📢 Release Announcement: Android Registration Client v1.2.0 is here!",
           "url": "https://community.mosip.io/t/release-announcement-android-registration-client-v1-2-0-is-here/2973",
           "publishedAt": "2026-11-13",
-          "sourceLabel": "community.mosip.io",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Release Announcement: ID Repository 1.2.3.1 is here!",
-          "url": "https://community.mosip.io/t/release-announcement-id-repository-1-2-3-1-is-here/2972",
-          "publishedAt": "2026-11-13",
-          "sourceLabel": "community.mosip.io",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Release Announcement: eSignet v2.0.0 is here!",
-          "url": "https://community.mosip.io/t/release-announcement-esignet-v2-0-0-is-here/2949",
-          "publishedAt": "2026-10-27",
-          "sourceLabel": "community.mosip.io",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Security Advisory: eMudhra CA Certificate Key Compromise – Action Required for MOSIP Deployments As Applicable",
-          "url": "https://community.mosip.io/t/security-advisory-emudhra-ca-certificate-key-compromise-action-required-for-mosip-deployments-as-applicable/2948",
-          "publishedAt": "2026-10-27",
           "sourceLabel": "community.mosip.io",
           "sourceKind": "site"
         }
@@ -128,13 +131,6 @@
           "title": "Advisory Council Digital Switzerland: Security and Trust Come First",
           "url": "https://www.eid.admin.ch/en/20260903-beirat-digitale-schweiz-sicherheit-und-ver-trauen-stehen-an-oberster-stelle-e",
           "publishedAt": "2026-09-03",
-          "sourceLabel": "eid.admin.ch",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Welcome Address to the Global Digital Collaboration Conference 2026 by Michael Schöll",
-          "url": "https://www.eid.admin.ch/en/260901-global-digital-collaboration-conference-e",
-          "publishedAt": "2026-09-01",
           "sourceLabel": "eid.admin.ch",
           "sourceKind": "site"
         }
