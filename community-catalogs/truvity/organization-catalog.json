@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:truvity",
+    "name": "Truvity",
+    "sectors": [
+      "digital"
+    ],
+    "country": "NL",
+    "website": "https://www.truvity.com/",
+    "logo": "https://www.google.com/s2/favicons?domain=truvity.com&sz=128",
+    "description": "Truvity develops API-based infrastructure for issuing, exchanging and verifying digital credentials and documents."
+  }
+}
