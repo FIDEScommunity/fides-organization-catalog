@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:sunet",
+    "name": "SUNET",
+    "sectors": [
+      "education"
+    ],
+    "country": "SE",
+    "website": "https://www.sunet.se/en/",
+    "logo": "https://www.google.com/s2/favicons?domain=sunet.se&sz=128",
+    "description": "SUNET operates Sweden’s research and education network and provides digital infrastructure and services for universities and research organisations."
+  }
+}
