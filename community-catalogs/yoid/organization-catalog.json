@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:yoid",
+    "name": "YOiD Identidad Digital, S.L.",
+    "sectors": [
+      "digital"
+    ],
+    "country": "ES",
+    "website": "https://www.yoid.es/en/",
+    "logo": "https://www.google.com/s2/favicons?domain=yoid.es&sz=128",
+    "description": "YOiD provides digital identity infrastructure that connects applications to electronic identification schemes and digital identity wallets."
+  }
+}
