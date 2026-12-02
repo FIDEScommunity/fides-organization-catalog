@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:vidos",
+    "name": "Vidos Limited",
+    "sectors": [
+      "digital"
+    ],
+    "country": "IE",
+    "website": "https://vidos.id/",
+    "logo": "https://www.google.com/s2/favicons?domain=vidos.id&sz=128",
+    "description": "Vidos Limited provides infrastructure for requesting, verifying and validating digital credentials in existing applications."
+  }
+}
