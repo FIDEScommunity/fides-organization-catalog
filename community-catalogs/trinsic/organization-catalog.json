@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:trinsic",
+    "name": "Trinsic",
+    "sectors": [
+      "digital"
+    ],
+    "country": "US",
+    "website": "https://www.trinsic.id/",
+    "logo": "https://www.google.com/s2/favicons?domain=trinsic.id&sz=128",
+    "description": "Trinsic provides an API for verifying users through digital identity wallets and government-backed identity providers."
+  }
+}
