@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:wultra",
+    "name": "Wultra",
+    "sectors": [
+      "digital"
+    ],
+    "country": "CZ",
+    "website": "https://www.wultra.com/",
+    "logo": "https://www.google.com/s2/favicons?domain=wultra.com&sz=128",
+    "description": "Wultra develops digital banking security software for authentication, transaction authorisation and digital identity wallet integration."
+  }
+}
