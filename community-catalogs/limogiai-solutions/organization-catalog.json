@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:limogiai-solutions",
+    "name": "LimogiAI Solutions Inc.",
+    "sectors": [
+      "digital"
+    ],
+    "country": "CA",
+    "website": "https://limogi.ai/",
+    "logo": "https://www.google.com/s2/favicons?domain=limogi.ai&sz=128",
+    "description": "LimogiAI Solutions develops digital identity software, including the VerySafe verifier for European Digital Identity Wallet credentials."
+  }
+}
