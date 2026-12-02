@@ -1,0 +1,20 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:wristband",
+    "name": "Wristband",
+    "sectors": [
+      "digital"
+    ],
+    "description": "Wristband.ID is an EUDI Wallet intermediary for age and eligibility checks. The merchant asks a yes/no question (for example over 18); Wristband.ID verifies the wallet presentation and returns one signed bit per question. No personal data is stored or passed on.",
+    "website": "https://wristband.id",
+    "logo": "https://wristband.id/site/icon.svg",
+    "country": "BG",
+    "ecosystemRoleCodes": [
+      "relying_party",
+      "eudi_wallet_intermediary"
+    ],
+    "fidesManifestoSupporter": false
+  },
+  "lastUpdated": "2026-12-02T00:00:00+00:00"
+}
