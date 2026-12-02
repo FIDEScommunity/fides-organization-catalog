@@ -2536,5 +2536,8 @@
   },
   "org:d-velop-mobile-services": {
     "firstSeenAt": "2026-11-30T16:34:13.957Z"
+  },
+  "org:wristband": {
+    "firstSeenAt": "2026-12-02T00:00:00+00:00"
   }
 }
