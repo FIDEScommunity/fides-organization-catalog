@@ -1,0 +1,14 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:didit",
+    "name": "Didit",
+    "sectors": [
+      "digital"
+    ],
+    "country": "US",
+    "website": "https://didit.me/",
+    "logo": "https://www.google.com/s2/favicons?domain=didit.me&sz=128",
+    "description": "Didit provides identity verification and fraud prevention software, including document, biometric and electronic identity checks."
+  }
+}
