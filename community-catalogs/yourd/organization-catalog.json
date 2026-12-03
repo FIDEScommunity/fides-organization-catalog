@@ -2,16 +2,26 @@
   "$schema": "https://fides.community/schemas/organization-catalog/v1",
   "organization": {
     "id": "org:yourd",
-    "name": "YourD",
+    "name": "YourData",
     "sectors": [
       "digital"
     ],
-    "description": "Ignite Data Ownership",
+    "description": "YourData connects organizational identity, authority, digital actors, and evidence so trusted relationships can become trustworthy actions across systems.",
     "website": "https://yourd.xyz",
-    "logo": "https://www.google.com/s2/favicons?domain=yourd.xyz&sz=128",
+    "logo": "https://imgur.com/a/yourdata-A5De0XL",
     "country": "KR",
+    "identifiers": {
+      "lei": "988400D24D9BNP40HA94"
+    },
+    "ecosystemRoleCodes": [
+      "personal_wallet_provider",
+      "business_wallet_provider",
+      "kyb_provider",
+      "consultancy",
+      "trust_infrastructure_provider"
+    ],
     "fidesManifestoSupporter": true,
     "catalogTier": "Community"
   },
-  "lastUpdated": "2026-07-02T09:49:16+00:00"
+  "lastUpdated": "2026-12-03T08:59:05+00:00"
 }
