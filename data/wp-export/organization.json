@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-11-26T11:35:35+00:00",
+    "generatedAt": "2026-12-03T08:59:05+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -458,17 +458,17 @@
                     "sectors": [
                         "digital"
                     ],
-                    "description": "At Credenco, we’re building a future where organizations can instantly trust and verify each other through secure, verifiable digital credentials. As specialists in Business Wallet technology, we help",
+                    "description": "At Credenco, we’re building a future where organizations can instantly trust and verify each other through secure, verifiable digital credentials. As specialists in Business Wallet technology, we help businesses and governments issue, manage, and verify credentials according to the latest European standards.",
                     "website": "https://www.credenco.com",
                     "logo": "https://wallet.acc.credenco.com/logo_white_background.png",
                     "country": "NL",
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Pro"
                 },
-                "lastUpdated": "2026-07-12T10:13:13+00:00"
+                "lastUpdated": "2026-11-26T11:35:52+00:00"
             },
-            "publishedAt": "2026-07-12 10:13:13",
-            "updatedAt": "2026-07-12 10:13:13"
+            "publishedAt": "2026-11-26 11:35:52",
+            "updatedAt": "2026-11-26 11:35:52"
         },
         {
             "itemId": "org:credivera",
@@ -1123,7 +1123,7 @@
                         "digital"
                     ],
                     "legalName": "iLabs Technologies b.v.",
-                    "description": "iLabs Technologies is a mission-focused company offering a wide range of research and development through disruptive innovation, standardization and assurance to build a Trustworthy Internet of Everyt",
+                    "description": "iLabs Technologies is a mission-focused company offering a wide range of research and development through disruptive innovation, standardization and assurance to build a Trustworthy Internet of Everything.",
                     "website": "https://www.ilabs.ai/",
                     "logo": "https://www.google.com/s2/favicons?domain=ilabs.ai&sz=128",
                     "country": "NL",
@@ -1133,10 +1133,10 @@
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Pro"
                 },
-                "lastUpdated": "2026-08-12T21:02:17+00:00"
+                "lastUpdated": "2026-11-26T11:35:47+00:00"
             },
-            "publishedAt": "2026-08-12 21:02:17",
-            "updatedAt": "2026-08-12 21:02:17"
+            "publishedAt": "2026-11-26 11:35:47",
+            "updatedAt": "2026-11-26 11:35:47"
         },
         {
             "itemId": "org:impierce",
@@ -2390,21 +2390,31 @@
                 "$schema": "https://fides.community/schemas/organization-catalog/v1",
                 "organization": {
                     "id": "org:yourd",
-                    "name": "YourD",
+                    "name": "YourData",
                     "sectors": [
                         "digital"
                     ],
-                    "description": "Ignite Data Ownership",
+                    "description": "YourData connects organizational identity, authority, digital actors, and evidence so trusted relationships can become trustworthy actions across systems.",
                     "website": "https://yourd.xyz",
-                    "logo": "https://www.google.com/s2/favicons?domain=yourd.xyz&sz=128",
+                    "logo": "https://imgur.com/a/yourdata-A5De0XL",
                     "country": "KR",
+                    "identifiers": {
+                        "lei": "988400D24D9BNP40HA94"
+                    },
+                    "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
+                        "business_wallet_provider",
+                        "kyb_provider",
+                        "consultancy",
+                        "trust_infrastructure_provider"
+                    ],
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Community"
                 },
-                "lastUpdated": "2026-07-02T09:49:16+00:00"
+                "lastUpdated": "2026-12-03T08:59:05+00:00"
             },
-            "publishedAt": "2026-07-02 09:49:16",
-            "updatedAt": "2026-07-02 09:49:16"
+            "publishedAt": "2026-12-03 08:59:05",
+            "updatedAt": "2026-12-03 08:59:05"
         }
     ]
 }
