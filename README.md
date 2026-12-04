@@ -2,6 +2,19 @@
 
 Centralized overview of organizations in the FIDES ecosystem and their roles across wallets, issuers, credentials, and relying parties.
 
+## Contribute with your AI agent
+
+You can add or edit a listing yourself, or let your AI coding agent (Cursor, Claude Code, Codex, Copilot) do it and open a pull request.
+
+1. Fork this repository and open it in your agent.
+2. Ask it, for example: *"Read `AGENTS.md` and add or edit a listing for <your organization>. Validate it and prepare a pull request."*
+3. The agent follows [`AGENTS.md`](AGENTS.md): it edits only `community-catalogs/<slug>/organization-catalog.json`, validates against the schema, and writes the PR description with sources.
+4. A maintainer reviews every pull request before it is merged.
+
+Review what the agent wrote before you submit. You are responsible for the accuracy of the data.
+
+> Listings managed through the FIDES WordPress forms are overwritten on sync, so change those through the form instead.
+
 ## Changelog
 
 ### 1.10.1
