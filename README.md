@@ -7,7 +7,7 @@ Centralized overview of organizations in the FIDES ecosystem and their roles acr
 You can add or edit a listing yourself, or let your AI coding agent (Cursor, Claude Code, Codex, Copilot) do it and open a pull request.
 
 1. Fork this repository and open it in your agent.
-2. Ask it, for example: *"Read `AGENTS.md` and add or edit a listing for <your organization>. Validate it and prepare a pull request."*
+2. Ask it, for example: *"Read `AGENTS.md` and add or edit a listing for Acme Identity (use your own organization name). Validate it and prepare a pull request."*
 3. The agent follows [`AGENTS.md`](AGENTS.md): it edits only `community-catalogs/<slug>/organization-catalog.json`, validates against the schema, and writes the PR description with sources.
 4. A maintainer reviews every pull request before it is merged.
 
