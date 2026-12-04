@@ -1,0 +1,54 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:aloaha-limited",
+    "name": "Aloaha Limited",
+    "sectors": [
+      "digital"
+    ],
+    "legalName": "Aloaha Limited",
+    "description": "Aloaha Limited is a software company in Pembroke, Malta. Since 2003 it has developed software for electronic signatures, PDF, smart cards and identity providers, under the brands Aloaha and CodeB.\n\nIts CodeB Wallet is an independent wallet app for Android and iPhone, built to comply with the EUDI Wallet Architecture and Reference Framework 3.0 (OpenID4VCI, OpenID4VP, SD-JWT VC, ISO mdoc, ISO/IEC 18013-5). It keeps identity documents on the phone, signs PDFs with signature cards over NFC (Maltese eID, D-Trust, German health cards, Polish e-dowód) and stores tickets, loyalty cards and one-time codes. CodeB Wallet is not government-issued and not certified.\n\nAloaha also runs the CodeB issuer, verifier and signing services (phone.codeb.io) that work with the wallet.",
+    "website": "https://www.aloaha.com/",
+    "country": "MT",
+    "tags": [
+      "wallet",
+      "identity",
+      "electronic signature",
+      "PDF signing",
+      "smart cards"
+    ],
+    "offerings": [
+      "CodeB Wallet (Android and iPhone)",
+      "White-label wallet apps",
+      "Issuer and verifier services",
+      "PDF signing service"
+    ],
+    "contact": {
+      "email": "info@aloaha.com"
+    },
+    "identifiers": {
+      "vat_number": "MT14814406",
+      "duns": "520230235"
+    },
+    "ecosystemRoleCodes": [
+      "personal_wallet_provider",
+      "business_wallet_provider",
+      "wallet_connector_provider",
+      "issuer",
+      "relying_party",
+      "consultancy",
+      "software_vendor",
+      "eudi_wallet_intermediary"
+    ],
+    "recognitions": {
+      "awardsAndRecognitions": [
+        {
+          "title": "WIPO Award for Innovative Enterprises (Malta Innovation Awards, 2012)"
+        }
+      ]
+    },
+    "fidesManifestoSupporter": true,
+    "catalogTier": "Community"
+  },
+  "lastUpdated": "2026-12-04T18:36:23+00:00"
+}
