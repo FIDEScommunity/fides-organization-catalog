@@ -45,6 +45,10 @@
             {
               "code": "Q_VAL_ESIG",
               "name": "Qualified val esig"
+            },
+            {
+              "code": "Q_WAC",
+              "name": "Qualified website authentication certificate"
             }
           ]
         }
