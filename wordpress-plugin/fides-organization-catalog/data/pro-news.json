@@ -1,12 +1,19 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-11-30T06:11:30.555013Z",
+  "generatedAt": "2026-12-07T06:06:26.775916Z",
   "windowDays": 90,
   "maxItemsPerOrg": 5,
   "notes": "Weekly listing-news harvest. Official (Pro) listings use the 90-day/5-item policy; explicitly allowlisted curated Community full-listing pilots use first-party sources, a 60-day window, max 3 items, and mandatory PR review. Titles and URLs were opened; full article text is not stored. walletIds is only for wallet-specific news.",
   "organizations": {
     "org:credenco": {
       "items": [
+        {
+          "title": "Credenco Newsletter: December 2026 edition",
+          "url": "https://www.credenco.com/news/credenco-newsletter-december-2026",
+          "publishedAt": "2026-12-03",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
         {
           "title": "Nederland Digitaal Festival recap",
           "url": "https://www.credenco.com/news/nederland-digitaal-festival-recap",
@@ -34,18 +41,25 @@
           "publishedAt": "2026-11-12",
           "sourceLabel": "credenco.com",
           "sourceKind": "site"
-        },
-        {
-          "title": "Credenco at the WE BUILD General Assembly in Bucharest",
-          "url": "https://www.credenco.com/news/credenco-at-we-build-general-assembly-bucharest",
-          "publishedAt": "2026-11-10",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
         }
       ]
     },
     "org:mosip": {
       "items": [
+        {
+          "title": "Release Announcement: MOSIP ID Repository v1.3.2 Release is here!",
+          "url": "https://community.mosip.io/t/release-announcement-mosip-id-repository-v1-3-2-release-is-here/2990",
+          "publishedAt": "2026-12-03",
+          "sourceLabel": "community.mosip.io",
+          "sourceKind": "site"
+        },
+        {
+          "title": "Security Advisory: OpenJDK Base64 Decoder Vulnerability (Java4Shell) – Action Required for MOSIP Deployments As Applicable",
+          "url": "https://community.mosip.io/t/security-advisory-openjdk-base64-decoder-vulnerability-java4shell-action-required-for-mosip-deployments-as-applicable/2988",
+          "publishedAt": "2026-12-03",
+          "sourceLabel": "community.mosip.io",
+          "sourceKind": "site"
+        },
         {
           "title": "v1.0.0-rc.1",
           "url": "https://github.com/inji/inji-wallet/releases/tag/v1.0.0-rc.1",
@@ -67,20 +81,6 @@
           "title": "Update: Additional Security Advisory – eMudhra CA Key Compromise",
           "url": "https://community.mosip.io/t/update-additional-security-advisory-emudhra-ca-key-compromise/2976",
           "publishedAt": "2026-11-23",
-          "sourceLabel": "community.mosip.io",
-          "sourceKind": "site"
-        },
-        {
-          "title": "📢 Release Announcement: Inji Verify - Version 1.0.0-rc.1 is here!",
-          "url": "https://community.mosip.io/t/release-announcement-inji-verify-version-1-0-0-rc-1-is-here/2974",
-          "publishedAt": "2026-11-14",
-          "sourceLabel": "community.mosip.io",
-          "sourceKind": "site"
-        },
-        {
-          "title": "📢 Release Announcement: Android Registration Client v1.2.0 is here!",
-          "url": "https://community.mosip.io/t/release-announcement-android-registration-client-v1-2-0-is-here/2973",
-          "publishedAt": "2026-11-13",
           "sourceLabel": "community.mosip.io",
           "sourceKind": "site"
         }
@@ -119,20 +119,6 @@
           "publishedAt": "2026-09-15",
           "sourceLabel": "eid.admin.ch",
           "sourceKind": "site"
-        },
-        {
-          "title": "Public Beta becomes Sandbox",
-          "url": "https://www.eid.admin.ch/en/20260903-public-beta-becomes-sandbox",
-          "publishedAt": "2026-09-04",
-          "sourceLabel": "eid.admin.ch",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Advisory Council Digital Switzerland: Security and Trust Come First",
-          "url": "https://www.eid.admin.ch/en/20260903-beirat-digitale-schweiz-sicherheit-und-ver-trauen-stehen-an-oberster-stelle-e",
-          "publishedAt": "2026-09-03",
-          "sourceLabel": "eid.admin.ch",
-          "sourceKind": "site"
         }
       ]
     },
@@ -150,6 +136,13 @@
     "org:netherlands": {
       "items": [
         {
+          "title": "Op weg met de NL Wallet, van mobiliteit tot zorg",
+          "url": "https://edi.pleio.nl/news/view/852ce90e-fafd-4629-95c2-11d2979928c4/op-weg-met-de-nl-wallet-van-mobiliteit-tot-zorg",
+          "publishedAt": "2026-12-02",
+          "sourceLabel": "edi.pleio.nl",
+          "sourceKind": "site"
+        },
+        {
           "title": "Identity matching: toekomstige situatie met EDI-wallets",
           "url": "https://edi.pleio.nl/news/view/321c7239-d9d6-4187-b8c9-11fd1ae57fec/identity-matching-toekomstige-situatie-met-edi-wallets",
           "publishedAt": "2026-11-18",
@@ -162,13 +155,6 @@
           "publishedAt": "2026-11-17",
           "sourceLabel": "edi.pleio.nl",
           "sourceKind": "site"
-        },
-        {
-          "title": "Ontwikkelfase Gemeenschappelijke Bronontsluiting gestart",
-          "url": "https://edi.pleio.nl/news/view/ba0bb161-312e-4ab6-891d-11de5e14cbff/ontwikkelfase-gemeenschappelijke-bronontsluiting-gestart",
-          "publishedAt": "2026-11-13",
-          "sourceLabel": "edi.pleio.nl",
-          "sourceKind": "site"
         }
       ]
     },
@@ -179,6 +165,17 @@
           "url": "https://www.bhutanndi.com/resources/news/bhutan-ndi-launches-new-accessibility-features-to-advance-digital-inclusion",
           "publishedAt": "2026-11-16",
           "sourceLabel": "bhutanndi.com",
+          "sourceKind": "site"
+        }
+      ]
+    },
+    "org:imda": {
+      "items": [
+        {
+          "title": "TradeTrust Newsletter November 2026",
+          "url": "https://www.tradetrust.io/happenings-and-resources/tradetrust-newsletter-november-2026/",
+          "publishedAt": "2026-11-03",
+          "sourceLabel": "tradetrust.io",
           "sourceKind": "site"
         }
       ]
