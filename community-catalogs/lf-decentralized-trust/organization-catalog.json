@@ -1,0 +1,10 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:lf-decentralized-trust",
+    "name": "LF Decentralized Trust",
+    "sectors": ["digital"],
+    "description": "LF Decentralized Trust is a Linux Foundation initiative that hosts open source projects and supports collaboration on decentralized technologies, including digital identity, interoperability, distributed ledgers and cryptography.",
+    "website": "https://www.lfdecentralizedtrust.org/"
+  }
+}
