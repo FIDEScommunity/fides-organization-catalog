@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-04T18:36:24+00:00",
+    "generatedAt": "2026-12-08T11:25:25+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -1526,6 +1526,106 @@
             },
             "publishedAt": "2026-11-11 14:17:53",
             "updatedAt": "2026-11-11 14:17:53"
+        },
+        {
+            "itemId": "org:nect",
+            "slug": "nect",
+            "filename": "organization-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/organization-catalog/v1",
+                "organization": {
+                    "id": "org:nect",
+                    "name": "Nect",
+                    "sectors": [
+                        "digital"
+                    ],
+                    "legalName": "Nect GmbH",
+                    "description": "Nect is a Hamburg-based identity provider for digital identification, signing and communication. Its Nect EUDI Connector gives organizations one interface to accept the German EUDI Wallet d-you and other certified EUDI wallets, eID, ePass and automated video identification, with automatic fallback so that users without a wallet can still complete the process. Identity and credentials can be handled in a single flow. Nect also operates the Nect Wallet (more than 20 million users), Nect Ident for identity verification, Nect Sign for qualified electronic signatures as well as Nect Box for paperless communication and edelivery. Nect serves almost 200 customers across public administration, insurance, health, telecommunications and finance. Specifically for the launch of the German EUDI-wallet 'd-you' on 2 January 2027, Nect acts as the largest German EUDI launch partner and provides the identity infrastructure for several launch partners. Nect supports its partners in connecting to the EUDI ecosystem technology-neutrally, from identification to the issuing and verification of credentials.",
+                    "website": "https://nect.com/en/",
+                    "logo": "https://nect.com/en/newsroom/#images",
+                    "country": "DE",
+                    "tags": [
+                        "wallet",
+                        "identity",
+                        "verifier",
+                        "issuer",
+                        "EUDI",
+                        "connector",
+                        "verification",
+                        "KYC",
+                        "AMLR",
+                        "eIDAS",
+                        "eID",
+                        "ePass",
+                        "user centric"
+                    ],
+                    "offerings": [
+                        "Digital signing",
+                        "Digital Wallet",
+                        "EUDI Wallet integration",
+                        "Wallet implementation",
+                        "Identity verification",
+                        "QEAA consulting",
+                        "Issuer",
+                        "Verifiable Credentials",
+                        "eIDAS",
+                        "SDG",
+                        "KYC"
+                    ],
+                    "contact": {
+                        "email": "tbeh@nect.com",
+                        "bookMeetingUrl": "https://bookings.cloud.microsoft/book/TimoBehrmann@Nect.com/?ismsaljsauthenabled"
+                    },
+                    "certifications": [
+                        {
+                            "code": "iso27001",
+                            "evidence": {
+                                "kind": "url",
+                                "url": "https://www.datenschutz-cert.de/iso-iec-27001"
+                            }
+                        }
+                    ],
+                    "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
+                        "wallet_connector_provider",
+                        "issuer",
+                        "relying_party",
+                        "idv_provider",
+                        "kyb_provider",
+                        "eudi_wallet_intermediary"
+                    ],
+                    "media": {
+                        "videos": [
+                            "https://nect.com/en/newsroom/v-qhhd60lp2i/"
+                        ],
+                        "images": [
+                            "https://fides.community/app/uploads/2026/12/EUDI-Visual-04-en-1.png",
+                            "https://fides.community/app/uploads/2026/12/nect-epass-nfc-scan.jpg",
+                            "https://fides.community/app/uploads/2026/12/woman-behind-holding-id-card-smartphone.jpg",
+                            "https://fides.community/app/uploads/2026/12/eudi-wallet-usage-verifier-1.png",
+                            "https://fides.community/app/uploads/2026/12/woman-over-shoulder-reident.jpg"
+                        ]
+                    },
+                    "recognitions": {
+                        "customerStories": [
+                            {
+                                "title": "Digital Identity Instead of Activation Letter: How Nect Redefines ELSTER Tax Access",
+                                "url": "https://nect.com/en/media/case-studies/digital-identity-meets-vehicle-registration/"
+                            },
+                            {
+                                "title": "Digital Identity Meets Vehicle Registration",
+                                "url": "https://nect.com/en/media/case-studies/digital-identity-meets-vehicle-registration-nect-x-toenjes/"
+                            }
+                        ]
+                    },
+                    "fidesManifestoSupporter": false,
+                    "catalogTier": "Community"
+                },
+                "lastUpdated": "2026-12-08T11:25:24+00:00"
+            },
+            "publishedAt": "2026-12-08 11:25:24",
+            "updatedAt": "2026-12-08 11:25:24"
         },
         {
             "itemId": "org:nedmod",
