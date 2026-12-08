@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "catalogType": "organization",
-  "lastImportAt": "2026-12-04T18:36:43.527Z",
+  "lastImportAt": "2026-12-08T11:25:40.943Z",
   "managedSlugs": [
     "2060",
     "a3bc",
@@ -50,6 +50,7 @@
     "mosip",
     "namirial",
     "national-registration-bureau-malawi",
+    "nect",
     "nedmod",
     "obserwatorium-biz",
     "ods2",
