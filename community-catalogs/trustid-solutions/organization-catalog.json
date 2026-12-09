@@ -1,0 +1,50 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:trustid-solutions",
+    "name": "TrustID Solutions",
+    "sectors": [
+      "digital"
+    ],
+    "description": "Digital identity specialist\n\nTrustID Solutions is a digital identity specialist company, established to support the market adoption of digital identity solutions, with a particular focus on enabling Relying Parties to integrate seamlessly with the EUDI Wallet ecosystem. TrustID provides a solution package, available in different delivery models, that covers every capability a Relying Party needs to verify credentials from national EUDI Wallets across Europe. In addition, TrustID offers two complementary OpenID4VP test tools: one tests the wallet, the other tests the Relying Party, so both sides of every credential presentation can be checked against the standard. Beyond expected behaviour, the tools also run negative scenarios to test the robustness and resilience of each implementation.",
+    "website": "https://trustid-solutions.eu/en",
+    "logo": "https://trustid-solutions.eu/logo/logo.png",
+    "country": "HU",
+    "tags": [
+      "Digital identity",
+      "Wallet integration",
+      "EUDI"
+    ],
+    "offerings": [
+      "Consulting",
+      "EUDI Wallet integration",
+      "Implementation support",
+      "Verifier apps",
+      "Identity verification"
+    ],
+    "contact": {
+      "email": "office@trustid-solutions.eu"
+    },
+    "certifications": [
+      {
+        "code": "iso27001"
+      }
+    ],
+    "ecosystemRoleCodes": [
+      "wallet_connector_provider",
+      "system_integrator",
+      "consultancy",
+      "software_vendor",
+      "eudi_wallet_intermediary",
+      "interop_testbed_operator"
+    ],
+    "media": {
+      "images": [
+        "https://fides.community/app/uploads/2026/12/TrustID_ecosystem_diagram.png"
+      ]
+    },
+    "fidesManifestoSupporter": true,
+    "catalogTier": "Community"
+  },
+  "lastUpdated": "2026-12-09T15:36:40+00:00"
+}
