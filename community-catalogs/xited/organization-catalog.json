@@ -1,0 +1,26 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:xited",
+    "name": "xITed",
+    "legalName": "XITED",
+    "sectors": [
+      "digital"
+    ],
+    "description": "French software company. Attesto connects business systems to European Digital Identity Wallets for identity checks, credential issuance and payment approval.",
+    "identifiers": {
+      "business_registration_number": "830260204",
+      "vat_number": "FR74830260204"
+    },
+    "website": "https://xited.fr/",
+    "logo": "https://www.google.com/s2/favicons?domain=xited.fr&sz=128",
+    "country": "FR",
+    "ecosystemRoleCodes": [
+      "software_vendor",
+      "issuer",
+      "relying_party"
+    ],
+    "catalogTier": "Community",
+    "catalogListingDepth": "full"
+  }
+}

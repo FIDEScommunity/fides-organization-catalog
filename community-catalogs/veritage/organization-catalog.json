@@ -1,0 +1,24 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:veritage",
+    "name": "Veritage",
+    "sectors": [
+      "digital"
+    ],
+    "description": "Dublin service that verifies identity and age from a digital identity wallet for businesses. Relyance is its wallet verifier.",
+    "identifiers": {
+      "business_registration_number": "RBN 784746"
+    },
+    "website": "https://veritage.io/",
+    "logo": "https://www.google.com/s2/favicons?domain=veritage.io&sz=128",
+    "country": "IE",
+    "ecosystemRoleCodes": [
+      "idv_provider",
+      "relying_party",
+      "software_vendor"
+    ],
+    "catalogTier": "Community",
+    "catalogListingDepth": "full"
+  }
+}
