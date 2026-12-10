@@ -15,7 +15,8 @@
       "TradeTrust"
     ],
     "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "catalogListingDepth": "full",
+    "newsSourceUrl": "https://www.tradetrust.io/happenings-and-resources/"
   },
   "lastUpdated": "2026-07-02T08:46:59.699Z"
 }

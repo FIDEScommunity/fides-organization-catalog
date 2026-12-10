@@ -466,7 +466,7 @@
           "format": "uri",
           "pattern": "^https://",
           "maxLength": 500,
-          "description": "Official/Pro only. Public https page or RSS/Atom feed where the organization publishes its news. The weekly news agent reads headlines from here. Ignored when listingNewsEnabled is false."
+          "description": "Official/Pro listings and curated full-listing news pilots only. Public https page or RSS/Atom feed where the organization publishes its news. The weekly news agent reads headlines from here. Ignored when listingNewsEnabled is false."
         },
         "contact": {
           "type": "object",

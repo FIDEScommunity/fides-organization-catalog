@@ -15,7 +15,8 @@
     "logo": "https://www.google.com/s2/favicons?domain=bhutanndi.com&sz=128",
     "country": "BT",
     "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "catalogListingDepth": "full",
+    "newsSourceUrl": "https://www.bhutanndi.com/resources/news"
   },
   "lastUpdated": "2026-08-12T20:55:53.000Z"
 }
