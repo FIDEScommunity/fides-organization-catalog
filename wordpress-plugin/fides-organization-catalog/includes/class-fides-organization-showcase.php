@@ -336,7 +336,9 @@ final class Fides_Organization_Showcase {
                             $share = function_exists('fides_org_catalog_share_path')
                                 ? fides_org_catalog_share_path()
                                 : '/organization/';
-                            $detail_url = home_url($share . rawurlencode($id) . '/');
+                            $detail_url = class_exists('Fides_Organization_Design') && Fides_Organization_Design::short_share_urls()
+                                ? Fides_Organization_Design::share_url($id)
+                                : home_url($share . rawurlencode($id) . '/');
                             ?>
                             <a class="fides-org-showcase__card" href="<?php echo esc_url($detail_url); ?>"
                                data-matomo-category="Organization Showcase" data-matomo-action="Open organization"

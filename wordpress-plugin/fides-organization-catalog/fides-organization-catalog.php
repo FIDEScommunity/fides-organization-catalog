@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Organization Catalog
  * Description: Displays the FIDES Community Organization Catalog with filters, search, and ecosystem explorer. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.3) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and an Organization JSON-LD payload so organization detail URLs become indexable by search engines.
- * Version: 1.19.2
+ * Version: 1.20.0-pilot.1
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-organization-catalog
@@ -10,11 +10,11 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('FIDES_ORG_CATALOG_VERSION', '1.19.2');
+define('FIDES_ORG_CATALOG_VERSION', '1.20.0-pilot.1');
 define('FIDES_ORG_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_ORG_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
-define('FIDES_ORG_CATALOG_SHARE_REWRITE_VERSION', '1.16.0');
+define('FIDES_ORG_CATALOG_SHARE_REWRITE_VERSION', '1.20.0-pilot.3');
 
 /** @var string Option group for Settings → FIDES Org Catalog */
 const FIDES_ORG_CATALOG_SETTINGS_GROUP = 'fides_org_catalog_settings';
@@ -26,7 +26,11 @@ require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-cata
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-catalog-submission-adapter.php';
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-catalog-submission-forms.php';
 require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-showcase.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-design.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-overview.php';
+require_once plugin_dir_path(__FILE__) . 'includes/class-fides-organization-detail-page.php';
 Fides_Organization_Catalog_SSR::bootstrap();
+Fides_Organization_Design::bootstrap();
 Fides_Organization_Catalog_Submission_Adapter::bootstrap();
 Fides_Organization_Catalog_Submission_Forms::bootstrap();
 Fides_Organization_Showcase::bootstrap();
@@ -62,6 +66,7 @@ class Fides_Organization_Catalog {
     private function __construct() {
         $this->plugin_url = plugin_dir_url(__FILE__);
         add_shortcode('fides_organization_catalog', [$this, 'render_shortcode']);
+        add_shortcode('fides_organization_detail', [$this, 'render_detail_shortcode']);
         add_action('wp_enqueue_scripts', [$this, 'register_assets']);
         add_action('rest_api_init', [$this, 'register_rest_routes']);
         add_action('admin_menu', [$this, 'register_admin_menu']);
@@ -529,8 +534,50 @@ class Fides_Organization_Catalog {
         return array_merge($base, $overrides);
     }
 
-    public function render_shortcode($atts) {
+    /**
+     * Linked catalog pages from Settings → FIDES Org Catalog.
+     *
+     * @return array{issuerCatalogUrl:string, credentialCatalogUrl:string, walletCatalogUrl:string, connectorCatalogUrl:string, rpCatalogUrl:string, useCaseCatalogUrl:string}
+     */
+    public static function linked_catalog_urls(): array {
+        return [
+            'issuerCatalogUrl'     => (string) get_option('fides_org_catalog_issuer_catalog_url', 'https://fides.community/ecosystem-explorer/issuer-catalog/'),
+            'credentialCatalogUrl' => (string) get_option('fides_org_catalog_credential_catalog_url', 'https://fides.community/ecosystem-explorer/credential-catalog/'),
+            'walletCatalogUrl'     => (string) get_option('fides_org_catalog_wallet_catalog_url', 'https://fides.community/community-tools/personal-wallets/'),
+            'connectorCatalogUrl'  => (string) get_option('fides_org_catalog_connector_catalog_url', 'https://fides.community/ecosystem-explorer/wallet-connectors/'),
+            'rpCatalogUrl'         => (string) get_option('fides_org_catalog_rp_catalog_url', 'https://fides.community/ecosystem-explorer/relying-party-catalog/'),
+            'useCaseCatalogUrl'    => (string) get_option('fides_org_catalog_use_case_catalog_url', 'https://fides.community/ecosystem-explorer/use-cases/'),
+        ];
+    }
+
+    /** Page with [fides_organization_update_form]: settings option, else the site default. */
+    public static function update_form_url(): string {
+        $update_opt = trim((string) get_option('fides_org_catalog_update_form_url', ''));
+        return $update_opt !== '' ? esc_url_raw($update_opt) : home_url(self::DEFAULT_UPDATE_FORM_PATH);
+    }
+
+    public static function official_profile_cta_setting(): bool {
+        return self::get_instance()->official_profile_cta_enabled();
+    }
+
+    public function render_detail_shortcode($atts) {
         $atts = shortcode_atts([
+            'id' => '',
+            'listing_url' => '',
+            'use_case_detail_url' => '',
+        ], $atts, 'fides_organization_detail');
+        Fides_Organization_Design::enqueue();
+        return Fides_Organization_Detail_Page::render($atts);
+    }
+
+    public function render_shortcode($atts, $content = null) {
+        $atts = shortcode_atts([
+            'design' => '',
+            'title' => '',
+            'intro' => '',
+            'detail_url' => '',
+            'add_url' => '',
+            'listing_url' => '',
             'show_filters' => 'true',
             'show_search'  => 'true',
             'columns'      => '3',
@@ -568,6 +615,15 @@ class Fides_Organization_Catalog {
             /** Page with [fides_organization_update_form]. Empty = settings option or site default. */
             'update_form_url' => '',
         ], $atts, 'fides_organization_catalog');
+
+        if (($atts['design'] ?? '') === 'pilot') {
+            Fides_Organization_Design::enqueue();
+            if (has_action('fides_assistant_enqueue_headless') !== false) {
+                do_action('fides_assistant_enqueue_headless');
+            }
+            $atts['content'] = is_string($content) ? $content : '';
+            return Fides_Organization_Overview::render($atts);
+        }
 
         wp_enqueue_style('fides-organization-catalog');
         wp_enqueue_style('fides-organization-catalog-ui-lib');
@@ -688,7 +744,11 @@ function fides_org_catalog_listing_page_id(): int {
 }
 
 function fides_org_catalog_register_share_rewrites(): void {
-    $page_id = fides_org_catalog_listing_page_id();
+    // The design pilot detail page, when one exists, serves /organization/{id}/ like /connector/{id}/ does.
+    $page_id = class_exists('Fides_Organization_Design') ? Fides_Organization_Design::pilot_detail_page_id() : 0;
+    if ($page_id < 1) {
+        $page_id = fides_org_catalog_listing_page_id();
+    }
     if ($page_id < 1) {
         return;
     }
@@ -732,7 +792,9 @@ function fides_org_catalog_redirect_query_share_urls(): void {
     }
     $request_uri = isset($_SERVER['REQUEST_URI']) ? wp_unslash((string) $_SERVER['REQUEST_URI']) : '';
     $path = wp_parse_url($request_uri, PHP_URL_PATH);
-    if (! fides_org_catalog_is_listing_request_path(is_string($path) ? $path : '')) {
+    $detail_page = class_exists('Fides_Organization_Design') ? Fides_Organization_Design::pilot_detail_page_id() : 0;
+    $on_detail = $detail_page > 0 && is_page($detail_page);
+    if (! $on_detail && ! fides_org_catalog_is_listing_request_path(is_string($path) ? $path : '')) {
         return;
     }
     $share = fides_org_catalog_share_path();
@@ -744,7 +806,45 @@ function fides_org_catalog_redirect_query_share_urls(): void {
     if ($id === '' || strpos($id, '/') !== false) {
         return;
     }
+    // On the pilot record page the short address is canonical (/organization/credenco/).
+    if (class_exists('Fides_Organization_Design') && Fides_Organization_Design::short_share_urls()) {
+        $requested = Fides_Organization_Design::requested_id($id);
+        wp_safe_redirect(Fides_Organization_Design::share_url($requested), 301);
+        exit;
+    }
     wp_safe_redirect(home_url($share . rawurlencode($id) . '/'), 301);
+    exit;
+}
+
+/**
+ * /organization/org%3Acredenco/ (the long form) answers 301 to /organization/credenco/ on the pilot record page, so
+ * gathered links, bookmarks and search results keep working while one address is canonical.
+ */
+function fides_org_catalog_canonical_detail_redirect(): void {
+    if (is_admin() || wp_doing_ajax() || ! class_exists('Fides_Organization_Design')) {
+        return;
+    }
+    if (isset($_SERVER['REQUEST_METHOD']) && strtoupper((string) $_SERVER['REQUEST_METHOD']) !== 'GET') {
+        return;
+    }
+    $detail_page = Fides_Organization_Design::pilot_detail_page_id();
+    if ($detail_page < 1 || ! is_page($detail_page) || (string) get_query_var('org', '') === '') {
+        return;
+    }
+    $request_uri = isset($_SERVER['REQUEST_URI']) ? wp_unslash((string) $_SERVER['REQUEST_URI']) : '';
+    $path        = (string) wp_parse_url($request_uri, PHP_URL_PATH);
+    $segments    = explode('/', trim($path, '/'));
+    $last        = rawurldecode((string) end($segments));
+    $id          = Fides_Organization_Design::requested_id();
+    if ($id === '' || Fides_Organization_Design::find($id) === null) {
+        return;
+    }
+    if ($last === Fides_Organization_Design::slug_for($id)) {
+        return;
+    }
+    $query = (string) wp_parse_url($request_uri, PHP_URL_QUERY);
+    $url   = Fides_Organization_Design::share_url($id) . ($query !== '' ? '?' . $query : '');
+    wp_safe_redirect($url, 301);
     exit;
 }
 
@@ -753,5 +853,31 @@ add_action('init', 'fides_org_catalog_maybe_flush_share_rewrites', 20);
 add_filter('query_vars', 'fides_org_catalog_share_query_vars');
 add_filter('redirect_canonical', 'fides_org_catalog_preserve_filter_query', 10, 1);
 add_action('template_redirect', 'fides_org_catalog_redirect_query_share_urls', 1);
+add_action('template_redirect', 'fides_org_catalog_canonical_detail_redirect', 1);
+
+/** An unknown id on /organization/{id}/ answers 404 on the pilot detail page, like /connector/{id}/. */
+function fides_org_catalog_detail_route_status(): void {
+    if (! class_exists('Fides_Organization_Design')) {
+        return;
+    }
+    $detail_page = Fides_Organization_Design::pilot_detail_page_id();
+    if ($detail_page < 1 || ! is_page($detail_page) || (string) get_query_var('org', '') === '') {
+        return;
+    }
+    $id = Fides_Organization_Design::requested_id();
+    if ($id === '' || Fides_Organization_Design::find($id) === null) {
+        status_header(404);
+        nocache_headers();
+    }
+}
+add_action('template_redirect', 'fides_org_catalog_detail_route_status', 2);
+
+/** Sitemap, canonical and structured-data addresses of the shared catalog core follow the same short address. */
+add_filter('fides_catalog_detail_url_for', static function ($url, $type, $item) {
+    if ($type === 'organization' && is_array($item) && ! empty($item['id']) && class_exists('Fides_Organization_Design') && Fides_Organization_Design::short_share_urls()) {
+        return Fides_Organization_Design::share_url((string) $item['id']);
+    }
+    return $url;
+}, 10, 3);
 
 Fides_Organization_Catalog::get_instance();

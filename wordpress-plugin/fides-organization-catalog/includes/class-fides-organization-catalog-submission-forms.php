@@ -233,6 +233,12 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
                             )
                     ),
                     'preselectOrgId' => '',
+                    // Back link, breadcrumb and "View current listing" in the form layout.
+                    'explorerUrl'    => class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/'),
+                    'overviewUrl'    => class_exists('Fides_Organization_Design') ? Fides_Organization_Design::overview_url() : '',
+                    'listingUrlBase' => class_exists('Fides_Organization_Design') && function_exists('fides_org_catalog_share_path')
+                        ? home_url(rtrim(fides_org_catalog_share_path(), '/') . '/')
+                        : '',
                     'planTier'       => class_exists('Fides_Catalog_Org_Tier')
                         ? Fides_Catalog_Org_Tier::form_config(
                             $mode === 'update' && ! empty($extra['preselectOrgId'])

@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.19.2
+Stable tag: 1.20.0-pilot.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,11 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.1 =
+* Design pilot: `[fides_organization_catalog design="pilot"]` and `[fides_organization_detail]` render the connector shell (filters, KPIs, About / Offerings / News / Ecosystem / Certifications). The classic catalog stays in place without `design="pilot"`. Forms are unchanged. Blue Pages is not shown on the new page. Contact, book a meeting and claim stay at the bottom.
+* Design pilot: with the pilot record page the canonical address is `/organization/{slug}/` (id without `org:`). `/organization/org%3A{slug}/` and `?org=` answer 301 to it. Without the pilot page the classic address stays.
+* Design pilot: Add and Update forms use the connector form layout (same fields, rules and requests). Learn more block between Offerings and News and below the overview. Contact and Book a meeting sit in the actions row; the claim band shows for listings that are not official.
 
 = 1.19.2 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.
