@@ -170,6 +170,8 @@ final class Fides_Organization_Design {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 22);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 23);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 10, 2);
+        add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
     }
 
     /** Drop per-request caches (tests switch fixtures and users between calls). */
@@ -256,6 +258,52 @@ final class Fides_Organization_Design {
             return $canonical_url;
         }
         return self::detail_url($id, (string) get_permalink($post));
+    }
+
+    /**
+     * Unknown record on the record page: noindex. Overview with filter, search, sort or page arguments: noindex
+     * (the canonical stays the plain overview).
+     *
+     * @param array<string, bool|string> $robots
+     * @return array<string, bool|string>
+     */
+    public static function filter_robots($robots) {
+        if (! is_array($robots) || ! is_singular()) {
+            return $robots;
+        }
+        $post = get_post();
+        if (! $post instanceof WP_Post) {
+            return $robots;
+        }
+        $content = (string) $post->post_content;
+        if (has_shortcode($content, 'fides_organization_detail')) {
+            $id = self::requested_id();
+            if ($id === '' || self::find($id) === null) {
+                $robots['noindex'] = true;
+            }
+        } elseif (has_shortcode($content, 'fides_organization_catalog') && class_exists('Fides_CX_Shell')) {
+            $robots = Fides_CX_Shell::robots_for_overview($robots);
+        }
+        return $robots;
+    }
+
+    /** og:locale of the page language on a record page; Yoast prints its own when it owns the Open Graph tags. */
+    public static function render_og_locale(): void {
+        if (defined('WPSEO_VERSION') || ! is_singular()) {
+            return;
+        }
+        $post = get_post();
+        if (! $post instanceof WP_Post || ! has_shortcode((string) $post->post_content, 'fides_organization_detail')) {
+            return;
+        }
+        $id = self::requested_id();
+        if ($id === '' || self::find($id) === null) {
+            return;
+        }
+        $locale = (string) get_locale();
+        if (preg_match('/^[a-z]{2,3}_[A-Z]{2}$/', $locale)) {
+            echo '<meta property="og:locale" content="' . esc_attr($locale) . "\" />\n";
+        }
     }
 
     /**

@@ -809,6 +809,12 @@ function fides_org_catalog_redirect_query_share_urls(): void {
     // On the pilot record page the short address is canonical (/organization/credenco/).
     if (class_exists('Fides_Organization_Design') && Fides_Organization_Design::short_share_urls()) {
         $requested = Fides_Organization_Design::requested_id($id);
+        if (Fides_Organization_Design::find($requested) === null) {
+            // An unknown record answers 404 directly, not a redirect to an address that then answers 404.
+            status_header(404);
+            nocache_headers();
+            return;
+        }
         wp_safe_redirect(Fides_Organization_Design::share_url($requested), 301);
         exit;
     }
@@ -878,6 +884,17 @@ add_filter('fides_catalog_detail_url_for', static function ($url, $type, $item) 
         return Fides_Organization_Design::share_url((string) $item['id']);
     }
     return $url;
+}, 10, 3);
+
+/**
+ * /organization/credenco/ carries the slug, the stored id is org:credenco. Without this lookup the shared SEO core finds
+ * no record on the short address and prints no title, description, Open Graph or JSON-LD for it.
+ */
+add_filter('fides_catalog_find_item_fallback', static function ($item, $id, $type) {
+    if ($item !== null || $type !== 'organization' || ! is_string($id) || ! preg_match('/^[A-Za-z0-9._~-]+$/', $id) || ! class_exists('Fides_Organization_Design')) {
+        return $item;
+    }
+    return Fides_Organization_Design::find('org:' . $id);
 }, 10, 3);
 
 Fides_Organization_Catalog::get_instance();
