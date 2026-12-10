@@ -2590,5 +2590,11 @@
   },
   "org:trustid-solutions": {
     "firstSeenAt": "2026-12-09T15:36:40+00:00"
+  },
+  "org:veritage": {
+    "firstSeenAt": "2026-12-10T06:55:20.000Z"
+  },
+  "org:xited": {
+    "firstSeenAt": "2026-12-10T06:55:20.000Z"
   }
 }
