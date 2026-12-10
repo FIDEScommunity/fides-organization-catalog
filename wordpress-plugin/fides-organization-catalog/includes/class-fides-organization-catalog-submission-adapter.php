@@ -147,6 +147,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Adapter')) {
                         'contact.bookMeetingUrl'                   => 'Book a meeting URL',
                         'fidesManifestoSupporter'                  => 'FIDES Manifesto supporter',
                         'listingNewsEnabled'                       => 'Latest news on this listing',
+                        'newsSourceUrl'                            => 'News page or feed URL',
                         'ecosystemRoleCodes'                       => 'Ecosystem roles',
                         'certifications'                           => 'Certifications',
                         'media.videos'                             => 'Media videos',
@@ -380,6 +381,12 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Adapter')) {
                 $normalized['listingNewsEnabled'] = ! empty($payload['listingNewsEnabled']);
             }
 
+            // Public https page or RSS/Atom feed the weekly news agent reads (Official listings; others are stripped by the tier rules).
+            if (array_key_exists('newsSourceUrl', $payload)) {
+                $news_source_url = esc_url_raw(trim((string) $payload['newsSourceUrl']), array('https'));
+                $normalized['newsSourceUrl'] = strlen($news_source_url) <= 500 ? $news_source_url : '';
+            }
+
             if (array_key_exists('ecosystemRoleCodes', $payload)) {
                 $normalized['ecosystemRoleCodes'] = self::normalize_ecosystem_role_codes($payload['ecosystemRoleCodes']);
             }
@@ -461,6 +468,10 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Adapter')) {
                 $organization['listingNewsEnabled'] = false;
             }
 
+            if (! empty($payload['newsSourceUrl'])) {
+                $organization['newsSourceUrl'] = (string) $payload['newsSourceUrl'];
+            }
+
             if (class_exists('Fides_Catalog_Org_Tier')) {
                 $organization = Fides_Catalog_Org_Tier::filter_org_export($organization, $item_id);
             }
@@ -503,6 +514,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Adapter')) {
                 $payload['fidesManifestoSupporter'] = (bool) $item['fidesManifestoSupporter'];
             }
             $payload['listingNewsEnabled'] = ! isset($item['listingNewsEnabled']) || $item['listingNewsEnabled'] !== false;
+            $payload['newsSourceUrl']      = isset($item['newsSourceUrl']) ? (string) $item['newsSourceUrl'] : '';
             if (isset($item['declaredEcosystemRoleCodes']) && is_array($item['declaredEcosystemRoleCodes'])) {
                 $payload['ecosystemRoleCodes'] = array_values($item['declaredEcosystemRoleCodes']);
             }

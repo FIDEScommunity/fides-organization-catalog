@@ -75,3 +75,20 @@ describe('organization recognition schema', () => {
     assert.equal(validate(catalogWithRecognitions({ customerStories: [] })), false);
   });
 });
+
+describe('organization newsSourceUrl schema', () => {
+  const withNews = (newsSourceUrl: unknown) => ({
+    $schema: 'https://fides.community/schemas/organization-catalog/v1',
+    organization: { id: 'org:example', name: 'Example', sectors: ['digital'], newsSourceUrl },
+  });
+
+  it('accepts an https news page or feed', () => {
+    assert.equal(validate(withNews('https://example.org/news')), true);
+    assert.equal(validate(withNews('https://example.org/feed.xml')), true);
+  });
+
+  it('rejects http and non-URL values', () => {
+    assert.equal(validate(withNews('http://example.org/news')), false);
+    assert.equal(validate(withNews('not a url')), false);
+  });
+});

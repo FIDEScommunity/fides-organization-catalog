@@ -207,6 +207,12 @@
       checkbox.classList.toggle("fides-input-pro-locked", locked);
       if (locked) checkbox.checked = true;
     }
+    const sourceInput = root.querySelector("#fides-org-news-source-url");
+    if (sourceInput) {
+      sourceInput.disabled = locked;
+      sourceInput.classList.toggle("fides-input-pro-locked", locked);
+      if (locked) sourceInput.value = "";
+    }
   }
 
   function normalizeOfferingLabel(value) {
@@ -1067,6 +1073,9 @@
               <span>Allow FIDES to add recent public headlines from our website to this listing</span>
             </label>
           </div>
+          <label class="fides-form-label" for="fides-org-news-source-url">News page or feed URL</label>
+          ${helpHtml("newsSourceUrl")}
+          <input id="fides-org-news-source-url" name="newsSourceUrl" type="url" placeholder="https://…/news or https://…/feed.xml" maxlength="500" />
         </div>
       </div>
     `;
@@ -1551,6 +1560,8 @@
     if (manifestoEl) manifestoEl.checked = payload.fidesManifestoSupporter === true;
     const listingNewsEl = root.querySelector("#fides-org-listing-news-enabled");
     if (listingNewsEl) listingNewsEl.checked = payload.listingNewsEnabled !== false;
+    const newsSourceEl = root.querySelector("#fides-org-news-source-url");
+    if (newsSourceEl) newsSourceEl.value = payload.newsSourceUrl ? String(payload.newsSourceUrl) : "";
     fillCertificationsFromPayload(payload.certifications);
     setRecognitionRowsFromPayload(payload);
     setCheckedSectors(payload.sectors || []);
@@ -1610,6 +1621,8 @@
     if (listingNewsOptInEditable()) {
       const listingNewsEl = root.querySelector("#fides-org-listing-news-enabled");
       payload.listingNewsEnabled = Boolean(listingNewsEl && listingNewsEl.checked);
+      const newsSourceEl = root.querySelector("#fides-org-news-source-url");
+      payload.newsSourceUrl = newsSourceEl ? String(newsSourceEl.value || "").trim() : "";
     }
     const officialClaimEl = root.querySelector("#fides-org-request-official-claim");
     if (mode === "update" && officialClaimEl && officialClaimEl.checked) {

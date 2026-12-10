@@ -65,6 +65,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
             'contactEmail'                    => 'Taken from your FIDES account; used for submission review only, not published as the org contact.',
             'fidesManifestoSupporter'         => 'Organization endorses the FIDES Manifesto.',
             'listingNewsEnabled'              => 'Official listings can let FIDES add recent public headlines from the organization website (default on). Uncheck to hide news and stop the weekly harvest. Community listings see this option locked.',
+            'newsSourceUrl'                   => 'Public https page or RSS/Atom feed where your organization publishes news. The weekly FIDES news agent reads headlines from here. Official listings only.',
             'certificationsIntro'             => 'Certifications shown in the Trust Explorer. Select only what your organization holds.',
             'certificationEvidence'           => 'Optional public link to a certificate, attestation page, or PDF.',
             'diaccComponents'                 => 'Select the DIACC PCTF components your organization is certified for.',

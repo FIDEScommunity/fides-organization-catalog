@@ -135,6 +135,8 @@ export interface SourceOrganization {
   fidesManifestoSupporter?: boolean;
   /** Official/Pro only. False opts out of harvested Latest news. Omitted means allowed. */
   listingNewsEnabled?: boolean;
+  /** Official/Pro only. Public https news page or RSS/Atom feed the weekly news agent reads. */
+  newsSourceUrl?: string;
   contact?: {
     email?: string;
     bookMeetingUrl?: string;
@@ -185,6 +187,8 @@ export interface AggregatedOrganization {
   fidesManifestoSupporter?: boolean;
   /** Official/Pro only. False opts out of harvested Latest news. Omitted means allowed. */
   listingNewsEnabled?: boolean;
+  /** Official/Pro only. Public https news page or RSS/Atom feed the weekly news agent reads. */
+  newsSourceUrl?: string;
   contact?: {
     email?: string;
     bookMeetingUrl?: string;

@@ -90,6 +90,7 @@ export interface AggregatedOrganization {
   catalogListingDepth?: 'full';
   fidesManifestoSupporter?: boolean;
   listingNewsEnabled?: boolean;
+  newsSourceUrl?: string;
   recognitions?: OrganizationRecognitions;
   ecosystemRoles: {
     issuers: { id: string; displayName: string }[];
