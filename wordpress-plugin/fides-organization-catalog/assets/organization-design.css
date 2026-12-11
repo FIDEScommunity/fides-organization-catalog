@@ -70,19 +70,6 @@
   .fides-cx .fides-cx-news.is-collapsed > li:nth-child(n + 3) { display: none; }
   .fides-cx .fides-cx-wallets--all-narrow.is-collapsed > li:nth-child(n) { display: block; }
 }
-.fides-cx .fides-cx-btn__icon { display: none; flex: 0 0 auto; }
-/* Mobile: compact action buttons. Contact and Book a meeting become icon buttons (label stays for screen readers). */
-@media (max-width: 639.98px) {
-  .fides-cx .fides-cx-actionsrow { gap: 8px; }
-  .fides-cx .fides-cx-actionsrow .fides-cx-btn { min-height: 40px; padding: 0 12px; font-size: 0.875rem; }
-  .fides-cx .fides-cx-actionsrow .fides-cx-btn__icon { display: block; }
-  .fides-cx .fides-cx-actionsrow .fides-cx-btn__icon + .fides-cx-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .fides-cx .fides-cx-actionsrow .fides-cx-btn:has(.fides-cx-btn__icon) { width: 40px; padding: 0; justify-content: center; }
-  .fides-cx .fides-cx-actionsrow__end { gap: 8px; }
-  /* One row: no Ask FIDES here (the search bar has it), likes without the word and the sign-in hint. */
-  .fides-cx .fides-cx-actionsrow .fides-cx-ask { display: none; }
-  .fides-cx .fides-cx-actionsrow [data-cx-like-word], .fides-cx .fides-cx-actionsrow .fides-cx-likes__note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
 
 /* Certification sub options: nested under their parent, closed by default. */
 .fides-cx-suboptions { margin: 0 0 4px; }
