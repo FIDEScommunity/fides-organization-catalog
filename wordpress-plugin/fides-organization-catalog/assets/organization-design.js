@@ -27,7 +27,7 @@
       details.hidden = n === 0;
     });
   }
-  var SORT_KEY = "fides-org-sort-v2";
+  var SORT_KEY = "fides-org-sort-v3";
 
   function cssEscape(value) {
     if (window.CSS && CSS.escape) return CSS.escape(value);
@@ -112,7 +112,7 @@
         var values = st.sel[group] || [];
         if (values.length) params.set(group, values.join(","));
       });
-      if (st.sort && st.sort !== "useCases") params.set("sort", st.sort);
+      if (st.sort && st.sort !== "updatedAt") params.set("sort", st.sort);
       if (st.view === "list") params.set("view", "list");
       if (st.page > 1) params.set("catalog_page", String(st.page));
       var query = params.toString().replace(/%2C/g, ",");
@@ -126,7 +126,7 @@
       return {
         q: (data.get("q") || "").toString().trim(),
         sel: sel,
-        sort: (data.get("sort") || "useCases").toString(),
+        sort: (data.get("sort") || "updatedAt").toString(),
         view: data.get("view") === "list" ? "list" : "grid",
         page: Math.max(1, parseInt(page, 10) || 1)
       };
@@ -364,7 +364,7 @@
           : [];
         wanted[group].forEach(function (v) { if (!known[group + ":" + v]) ok = false; });
       });
-      var sort = params.get("sort") || "useCases";
+      var sort = params.get("sort") || "updatedAt";
       if (!ok || !sortField || !sortField.querySelector('option[value="' + cssEscape(sort) + '"]')) return null;
       var page = parseInt(params.get("catalog_page") || "1", 10);
       var st = {

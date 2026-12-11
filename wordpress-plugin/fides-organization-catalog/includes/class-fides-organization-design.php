@@ -20,10 +20,8 @@ final class Fides_Organization_Design {
     public const PAGE_SIZE     = 18;
 
     public const SORTS = array(
-        'useCases'  => 'Use cases',
-        'name'      => 'Name',
-        'country'   => 'Country',
         'updatedAt' => 'Recently updated',
+        'name'      => 'Name',
     );
 
     private const MONTHS = array('Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec');
@@ -1031,7 +1029,7 @@ final class Fides_Organization_Design {
         $page = (int) $get('catalog_page');
         return array(
             'q'       => $get('q'),
-            'sort'    => isset(self::SORTS[ $sort ]) ? $sort : 'useCases',
+            'sort'    => isset(self::SORTS[ $sort ]) ? $sort : 'updatedAt',
             'view'    => $view === 'list' ? 'list' : 'grid',
             'page'    => max(1, $page),
             'filters' => $filters,
@@ -1049,7 +1047,7 @@ final class Fides_Organization_Design {
                 $args[ $group ] = implode(',', $values);
             }
         }
-        if (($state['sort'] ?? 'useCases') !== 'useCases') {
+        if (($state['sort'] ?? 'updatedAt') !== 'updatedAt') {
             $args['sort'] = $state['sort'];
         }
         if (($state['view'] ?? 'grid') === 'list') {
@@ -1142,20 +1140,12 @@ final class Fides_Organization_Design {
      * @return list<array<string, mixed>>
      */
     public static function sort_items(array $items, array $state): array {
-        $sort = (string) ($state['sort'] ?? 'useCases');
+        $sort = (string) ($state['sort'] ?? 'updatedAt');
         usort($items, static function ($a, $b) use ($sort) {
             if ($sort === 'name') {
                 return strcasecmp((string) $a['name'], (string) $b['name']);
             }
-            if ($sort === 'country') {
-                $cmp = strcasecmp(self::country_label((string) ($a['country'] ?? '')), self::country_label((string) ($b['country'] ?? '')));
-                return $cmp !== 0 ? $cmp : strcasecmp((string) $a['name'], (string) $b['name']);
-            }
-            if ($sort === 'updatedAt') {
-                $cmp = strcmp((string) ($b['updatedAt'] ?? ''), (string) ($a['updatedAt'] ?? ''));
-                return $cmp !== 0 ? $cmp : strcasecmp((string) $a['name'], (string) $b['name']);
-            }
-            $cmp = self::use_case_count((string) $b['id']) <=> self::use_case_count((string) $a['id']);
+            $cmp = strcmp((string) ($b['updatedAt'] ?? ''), (string) ($a['updatedAt'] ?? ''));
             return $cmp !== 0 ? $cmp : strcasecmp((string) $a['name'], (string) $b['name']);
         });
         return $items;

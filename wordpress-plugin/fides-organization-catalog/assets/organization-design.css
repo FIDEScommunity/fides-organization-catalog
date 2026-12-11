@@ -9,10 +9,7 @@
 }
 
 
-/* Use cases on an organization page: cover, summary and three facts, two columns from 800px. */
-.fides-cx-usecases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 10px 0 0; padding: 0; list-style: none; }
-@media (min-width: 640px) { .fides-cx-usecases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1000px) { .fides-cx-usecases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Use cases on an organization page: cover, summary and three facts, shown in a slider row. */
 .fides-cx a.fides-cx-usecase, .fides-cx a.fides-cx-usecase:hover, .fides-cx a.fides-cx-usecase:focus, .fides-cx a.fides-cx-usecase:focus-visible { display: flex; flex-direction: column; height: 100%; overflow: clip; border: 1px solid #DCE5F0; border-radius: 8px; background: #fff; color: inherit; text-decoration: none !important; background-image: none; }
 .fides-cx-usecase:focus-visible { outline: 2px solid #0759BA; outline-offset: 2px; }
 .fides-cx-usecase__media { position: relative; overflow: hidden; min-height: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #F3F6FB; color: #465C7A; font-size: 0.875rem; line-height: 1.25rem; text-align: center; }
@@ -56,13 +53,9 @@
 
 /* Ecosystem groups and sub headings as on the organization artboard. */
 .fides-cx h3.fides-cx-h3 { margin: 18px 0 8px; color: #12213C; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 750; }
-.fides-cx-eco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
-@media (min-width: 800px) { .fides-cx-eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fides-cx-eco { display: block; }
 .fides-cx-eco__group { min-width: 0; }
 .fides-cx-eco__group .fides-cx-h3 { margin-top: 0; }
-.fides-cx .fides-cx-eco .fides-cx-wallets { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
-.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: block; }
-.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 6) { display: none; }
 
 /* Certification sub options: nested under their parent, closed by default. */
 .fides-cx-suboptions { margin: 0 0 4px; }

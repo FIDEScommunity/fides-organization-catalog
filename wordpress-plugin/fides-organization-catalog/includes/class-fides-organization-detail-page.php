@@ -59,17 +59,12 @@ final class Fides_Organization_Detail_Page {
         $certs = self::certifications($item);
         // Matomo attributes, same contract as the classic modal: the organization is its own provider.
         $analytics = Fides_CX_Shell::analytics_attrs('organization', (string) $item['id'], $name, (string) preg_replace('/^org:/i', '', (string) $item['id']), $name);
-        $offering_total = count($offerings) + count($offering_text);
-        $ecosystem_total = count($use_cases);
-        foreach ($ecosystem as $group) {
-            $ecosystem_total += count($group['items']);
-        }
         $sections = array(
-            'about'          => array('About', 0),
-            'offerings'      => array('Offerings', $offering_total),
-            'news'           => array('News', count($news)),
-            'ecosystem'      => array('Ecosystem', $ecosystem_total),
-            'certifications' => array('Certifications', count($certs)),
+            'about'          => 'About',
+            'offerings'      => 'Offerings',
+            'news'           => 'News',
+            'ecosystem'      => 'Ecosystem',
+            'certifications' => 'Certifications',
         );
 
         ob_start();
@@ -115,12 +110,10 @@ final class Fides_Organization_Detail_Page {
       </div>
     </div>
 
-    <?php echo self::summary_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-
     <nav class="fides-cx-tabs" aria-label="On this page" data-cx-tabs>
       <ul>
-        <?php $first = true; foreach ($sections as $anchor => $entry) : ?>
-          <li><a href="#<?php echo esc_attr($anchor); ?>"<?php echo $first ? ' aria-current="true"' : ''; ?>><?php echo esc_html($entry[0] . ($entry[1] > 0 ? ' · ' . $entry[1] : '')); ?></a></li>
+        <?php $first = true; foreach ($sections as $anchor => $title) : ?>
+          <li><a href="#<?php echo esc_attr($anchor); ?>"<?php echo $first ? ' aria-current="true"' : ''; ?>><?php echo esc_html($title); ?></a></li>
         <?php $first = false; endforeach; ?>
       </ul>
     </nav>
@@ -181,7 +174,7 @@ final class Fides_Organization_Detail_Page {
               <?php foreach ($ecosystem as $group) : ?>
                 <div class="fides-cx-eco__group">
                   <h3 class="fides-cx-h3"><?php echo esc_html($group['label']); ?></h3>
-                  <?php echo self::relation_list($group['items'], strtolower($group['label'])); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                  <?php echo self::slider_list($group['items'], $group['label']); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                 </div>
               <?php endforeach; ?>
             </div>
@@ -266,33 +259,6 @@ final class Fides_Organization_Detail_Page {
         return $html;
     }
 
-    /** Summary row under the actions: ecosystem roles, sectors and certifications, as recorded. */
-    private static function summary_html(array $item): string {
-        $roles = array_map(static function ($code) {
-            return Fides_Organization_Design::ROLE_LABELS[ $code ] ?? $code;
-        }, Fides_Organization_Design::role_codes($item));
-        $sectors = array_map(static function ($code) {
-            return Fides_Organization_Design::SECTOR_LABELS[ $code ] ?? $code;
-        }, Fides_Organization_Design::sector_codes($item));
-        $certs = array();
-        foreach ((array) ($item['certifications'] ?? array()) as $cert) {
-            if (is_array($cert) && is_string($cert['code'] ?? null)) {
-                $certs[] = Fides_Organization_Design::certification_label($cert['code']);
-            }
-        }
-        $rows = array(
-            'Ecosystem roles' => implode(' · ', $roles),
-            'Sector'          => implode(' · ', $sectors),
-            'Certifications'  => implode(' · ', $certs),
-            'FIDES Manifesto' => ! empty($item['fidesManifestoSupporter']) ? 'Supporter' : '',
-        );
-        $html = '';
-        foreach ($rows as $label => $value) {
-            $html .= '<div><dt>' . esc_html($label) . '</dt><dd>' . ($value !== '' ? esc_html($value) : '<span class="fides-cx-muted">' . esc_html(self::NOT_PROVIDED) . '</span>') . '</dd></div>';
-        }
-        return '<dl class="fides-cx-summary">' . $html . '</dl>';
-    }
-
     /** @param array<string, mixed> $item */
     private static function about_html(array $item): string {
         $description = trim((string) ($item['description'] ?? ''));
@@ -302,27 +268,37 @@ final class Fides_Organization_Detail_Page {
             : '<p class="fides-cx-muted">No description provided yet.</p>';
 
         $ids = isset($item['identifiers']) && is_array($item['identifiers']) ? $item['identifiers'] : array();
-        $details = array(
-            'Legal name' => trim((string) ($item['legalName'] ?? '')),
-            'Country'    => Fides_Organization_Design::country_label((string) ($item['country'] ?? '')),
-        );
-        $identifiers = array(
-            'Registration no.' => trim((string) ($ids['business_registration_number'] ?? '')),
-            'LEI'              => trim((string) ($ids['lei'] ?? '')),
-            'DID'              => trim((string) ($ids['did'] ?? '')),
-        );
-        foreach (array('vat_number' => 'VAT number', 'eori' => 'EORI', 'euid' => 'EUID', 'duns' => 'D-U-N-S', 'gln' => 'GLN') as $key => $label) {
+        $legal = trim((string) ($item['legalName'] ?? ''));
+        $sectors = array_map(static function ($code) {
+            return Fides_Organization_Design::SECTOR_LABELS[ $code ] ?? $code;
+        }, Fides_Organization_Design::sector_codes($item));
+        $details = array();
+        if ($legal !== '') {
+            $details['Legal name'] = $legal;
+        }
+        $details['Country'] = Fides_Organization_Design::country_label((string) ($item['country'] ?? ''));
+        $details['Sector'] = implode(' · ', $sectors);
+        if (! empty($item['fidesManifestoSupporter'])) {
+            $details['FIDES Manifesto'] = 'Supporter';
+        }
+        // Only identifiers that were entered. Without any, three placeholders keep the block recognisable on wide screens.
+        $identifiers = array();
+        foreach (array('business_registration_number' => 'Registration no.', 'vat_number' => 'VAT number', 'lei' => 'LEI', 'eori' => 'EORI', 'euid' => 'EUID', 'duns' => 'D-U-N-S', 'gln' => 'GLN', 'did' => 'DID') as $key => $label) {
             $value = trim((string) ($ids[ $key ] ?? ''));
             if ($value !== '') {
                 $identifiers[ $label ] = $value;
             }
+        }
+        $placeholders = ! $identifiers;
+        if ($placeholders) {
+            $identifiers = array('Registration no.' => '', 'VAT number' => '', 'LEI' => '');
         }
         $html = '<div class="fides-cx-about"><div class="fides-cx-about__text">' . $text . '</div>' . self::media_html($item) . '</div>';
         $html .= '<div class="fides-cx-specs fides-cx-specs--org"><section class="fides-cx-spec"><h3 class="fides-cx-spec__title">Organization details</h3><dl class="fides-cx-spec__rows">';
         foreach ($details as $label => $value) {
             $html .= self::row($label, $value);
         }
-        $html .= '</dl></section><section class="fides-cx-spec"><h3 class="fides-cx-spec__title">Business identifiers</h3><dl class="fides-cx-spec__rows">';
+        $html .= '</dl></section><section class="fides-cx-spec' . ($placeholders ? ' fides-cx-wide-only' : '') . '"><h3 class="fides-cx-spec__title">Business identifiers</h3><dl class="fides-cx-spec__rows">';
         foreach ($identifiers as $label => $value) {
             $html .= self::row($label, $value);
         }
@@ -452,6 +428,23 @@ final class Fides_Organization_Detail_Page {
         return $html;
     }
 
+    /**
+     * One row of relation cards: three visible on desktop, one on mobile, the rest by arrows or swipe.
+     * Every card stays in the HTML.
+     *
+     * @param list<array<string, mixed>> $rows
+     */
+    private static function slider_list(array $rows, string $label): string {
+        if (! $rows) {
+            return '';
+        }
+        $cards = '';
+        foreach ($rows as $row) {
+            $cards .= '<li>' . self::relation_card($row) . '</li>';
+        }
+        return Fides_CX_Shell::slider($cards, $label, 'fides-cx-slider--relations', 'fides-cx-wallets');
+    }
+
     /** @param array<string, mixed> $row */
     private static function relation_card(array $row): string {
         $label = (string) ($row['label'] ?? '');
@@ -559,7 +552,7 @@ final class Fides_Organization_Detail_Page {
 
     /** @param list<array{title:string, href:string, summary:string, image:string, country:string, flag:string, deployment:string, sector:string}> $cards */
     private static function use_cases_html(array $cards): string {
-        $html = '<ul class="fides-cx-usecases">';
+        $html = '';
         foreach ($cards as $card) {
             $media = $card['image'] !== ''
                 ? '<img src="' . esc_url($card['image']) . '" alt="" loading="lazy" decoding="async">'
@@ -575,7 +568,7 @@ final class Fides_Organization_Detail_Page {
                 . self::use_case_fact('Sector', $card['sector'])
                 . '</span><span class="fides-cx-usecase__cta">View use case <span aria-hidden="true">→</span></span></a></li>';
         }
-        return $html . '</ul>';
+        return Fides_CX_Shell::slider($html, 'Use cases', 'fides-cx-slider--usecases');
     }
 
     private static function use_case_fact(string $label, string $value): string {
@@ -649,11 +642,14 @@ final class Fides_Organization_Detail_Page {
         $email   = is_email($email) ? $email : '';
         $meeting = Fides_Organization_Design::http_url((string) ($contact['bookMeetingUrl'] ?? ''));
         $html    = '';
+        // Same Matomo contract as the classic modal: both buttons are link type "contact" of the organization itself.
+        $track   = Fides_CX_Shell::analytics_attrs('organization', (string) $item['id'], $name, (string) preg_replace('/^org:/i', '', (string) $item['id']), $name);
+        $track   = $track !== '' ? ' data-sales-track="org-link" data-link-type="contact" data-matomo-ignore="1"' . $track : '';
         if ($email !== '') {
-            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url('mailto:' . $email) . '"><span>Contact</span><span class="fides-ds-visually-hidden"> ' . esc_html($name) . ' by email</span></a>';
+            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url('mailto:' . $email) . '"' . $track . '><span>Contact</span><span class="fides-ds-visually-hidden"> ' . esc_html($name) . ' by email</span></a>';
         }
         if ($meeting !== '') {
-            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url($meeting) . '" rel="noopener" target="_blank"><span>Book a meeting</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
+            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url(Fides_Organization_Design::outbound_url($meeting)) . '" rel="noopener" target="_blank"' . $track . '><span>Book a meeting</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html;
     }

@@ -93,9 +93,6 @@ final class Fides_Organization_Overview {
           <?php if ($intro_attr !== '') : ?>
             <p class="fides-cx-intro__lead fides-cx-narrow-only"><?php echo esc_html($intro_attr); ?></p>
           <?php endif; ?>
-          <?php if ($learn !== null) : ?>
-            <a class="fides-cx-intro__more fides-cx-narrow-only" href="<?php echo esc_url($learn['url']); ?>" aria-label="<?php echo esc_attr($learn['label']); ?>"><span><?php esc_html_e('Learn more', 'fides-organization-catalog'); ?></span><?php echo self::ICON_RIGHT; // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
-          <?php endif; ?>
         </div>
         <div class="fides-cx-intro__actions fides-cx-wide-only">
           <?php if ($learn !== null) : ?>
@@ -300,7 +297,7 @@ final class Fides_Organization_Overview {
                 $counts[ $current['value'] ] = (int) $current['count'];
             }
             $selected = (array) ($state['filters'][ $group ] ?? array());
-            $open = $selected || $group === 'role';
+            $open = (bool) $selected;
             $html .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($label) . '</span>'
                 . '<span class="fides-cx-group__dot"' . ($selected ? '' : ' hidden') . ' aria-hidden="true"></span>' . self::ICON_CHEVRON . '</summary>'
@@ -388,7 +385,7 @@ final class Fides_Organization_Overview {
             . '<div class="fides-cx-card__body">'
             . '<h3 class="fides-cx-card__title"><a class="fides-cx-card__link" href="' . esc_url(Fides_Organization_Design::detail_url($id, $detail)) . '">' . esc_html($name) . '</a></h3>'
             . ($country !== '' ? '<p class="fides-cx-card__provider">' . esc_html($country) . '</p>' : '')
-            . ($roles ? '<p class="fides-cx-card__meta">' . esc_html(implode(' · ', $roles)) . '</p>' : '')
+            . ($roles ? '<p class="fides-cx-card__meta fides-cx-wide-only">' . esc_html(implode(' · ', $roles)) . '</p>' : '')
             . '</div>'
             . '<p class="fides-cx-card__likes"' . ($likes > 0 ? '' : ' hidden') . '><span aria-hidden="true">★</span> <span data-no-translation>' . esc_html((string) $likes) . '</span><span class="fides-ds-visually-hidden"> likes</span></p>'
             . '</article>';
@@ -463,7 +460,7 @@ final class Fides_Organization_Overview {
                 ))),
                 '_'       => array(
                     'id'     => $id,
-                    'rank'   => $ranks[ $id ] ?? array('useCases' => 0, 'name' => 0, 'country' => 0, 'updatedAt' => 0),
+                    'rank'   => $ranks[ $id ] ?? array('updatedAt' => 0, 'name' => 0),
                     'issuer' => in_array('issuer', $codes, true),
                     'wallet' => (bool) array_intersect($codes, array('personal_wallet_provider', 'business_wallet_provider')),
                     'rp'     => in_array('relying_party', $codes, true),
