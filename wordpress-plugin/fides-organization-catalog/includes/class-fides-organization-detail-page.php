@@ -278,9 +278,7 @@ final class Fides_Organization_Detail_Page {
         }
         $details['Country'] = Fides_Organization_Design::country_label((string) ($item['country'] ?? ''));
         $details['Sector'] = implode(' · ', $sectors);
-        if (! empty($item['fidesManifestoSupporter'])) {
-            $details['FIDES Manifesto'] = 'Supporter';
-        }
+        $details['FIDES Manifesto Supporter'] = ! empty($item['fidesManifestoSupporter']) ? 'Yes' : 'No';
         // Only identifiers that were entered. Without any, three placeholders keep the block recognisable on wide screens.
         $identifiers = array();
         foreach (array('business_registration_number' => 'Registration no.', 'vat_number' => 'VAT number', 'lei' => 'LEI', 'eori' => 'EORI', 'euid' => 'EUID', 'duns' => 'D-U-N-S', 'gln' => 'GLN', 'did' => 'DID') as $key => $label) {
@@ -403,7 +401,7 @@ final class Fides_Organization_Detail_Page {
         for ($i = 0; $i < 3; $i++) {
             $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
         }
-        return '<div class="fides-cx-media"><h3 class="fides-cx-h3">Media</h3><div class="fides-cx-gallery"><div class="fides-cx-media__empty">'
+        return '<div class="fides-cx-media fides-cx-wide-only"><h3 class="fides-cx-h3">Media</h3><div class="fides-cx-gallery"><div class="fides-cx-media__empty">'
             . self::ICON_IMAGE . '<p>No videos or images provided yet.</p></div>'
             . '<ul class="fides-ds-gallery__strip fides-cx-tiles" aria-hidden="true">' . $tiles . '</ul></div></div>';
     }
