@@ -57,7 +57,7 @@
 @media (min-width: 800px) { .fides-cx-eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fides-cx-eco__group { min-width: 0; }
 /* Space between the relying party / issuer columns and the use case cards. */
-.fides-cx .fides-cx-eco + h3.fides-cx-h3 { margin-top: 32px; }
+.fides-cx .fides-cx-eco + h3.fides-cx-h3 { margin-top: 14px; }
 .fides-cx-eco__group .fides-cx-h3 { margin-top: 0; }
 .fides-cx .fides-cx-eco .fides-cx-wallets { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: block; }
