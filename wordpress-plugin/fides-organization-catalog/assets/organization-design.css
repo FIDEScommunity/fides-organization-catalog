@@ -53,9 +53,23 @@
 
 /* Ecosystem groups and sub headings as on the organization artboard. */
 .fides-cx h3.fides-cx-h3 { margin: 18px 0 8px; color: #12213C; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 750; }
-.fides-cx-eco { display: block; }
+.fides-cx-eco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
+@media (min-width: 800px) { .fides-cx-eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fides-cx-eco__group { min-width: 0; }
 .fides-cx-eco__group .fides-cx-h3 { margin-top: 0; }
+.fides-cx .fides-cx-eco .fides-cx-wallets { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: block; }
+.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 6) { display: none; }
+.fides-cx .fides-cx-btn__icon { display: none; flex: 0 0 auto; }
+/* Mobile: compact action buttons. Contact and Book a meeting become icon buttons (label stays for screen readers). */
+@media (max-width: 639.98px) {
+  .fides-cx .fides-cx-actionsrow { gap: 8px; }
+  .fides-cx .fides-cx-actionsrow .fides-cx-btn { min-height: 40px; padding: 0 12px; font-size: 0.875rem; }
+  .fides-cx .fides-cx-actionsrow .fides-cx-btn__icon { display: block; }
+  .fides-cx .fides-cx-actionsrow .fides-cx-btn__icon + .fides-cx-btn__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .fides-cx .fides-cx-actionsrow .fides-cx-btn:has(.fides-cx-btn__icon) { width: 40px; padding: 0; justify-content: center; }
+  .fides-cx .fides-cx-actionsrow__end { gap: 8px; margin-left: 0; }
+}
 
 /* Certification sub options: nested under their parent, closed by default. */
 .fides-cx-suboptions { margin: 0 0 4px; }

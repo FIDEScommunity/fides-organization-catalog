@@ -18,6 +18,8 @@ final class Fides_Organization_Detail_Page {
     private const NOT_PROVIDED = 'Not provided';
 
     private const ICON_EDIT     = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+    private const ICON_MAIL     = '<svg class="fides-cx-btn__icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+    private const ICON_CALENDAR = '<svg class="fides-cx-btn__icon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>';
     private const ICON_SHARE    = '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>';
     private const ICON_LINKEDIN = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.59 0 4.26 2.36 4.26 5.43v6.31zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 1 1 0 4.12zM7.11 20.45H3.56V9h3.55v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg>';
     private const ICON_LINK     = '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
@@ -173,14 +175,14 @@ final class Fides_Organization_Detail_Page {
             <div class="fides-cx-eco">
               <?php foreach ($ecosystem as $group) : ?>
                 <div class="fides-cx-eco__group">
-                  <h3 class="fides-cx-h3"><?php echo esc_html($group['label']); ?></h3>
-                  <?php echo self::slider_list($group['items'], $group['label']); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+                  <h3 class="fides-cx-h3"><?php echo self::counted_title($group['label'], count($group['items'])); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>
+                  <?php echo self::relation_list($group['items'], strtolower($group['label'])); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                 </div>
               <?php endforeach; ?>
             </div>
           <?php endif; ?>
           <?php if ($use_cases) : ?>
-            <h3 class="fides-cx-h3">Use cases</h3>
+            <h3 class="fides-cx-h3"><?php echo self::counted_title('Use cases', count($use_cases)); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>
             <?php echo self::use_cases_html($use_cases); // phpcs:ignore WordPress.Security.EscapeOutput ?>
           <?php endif; ?>
         <?php endif; ?>
@@ -426,21 +428,9 @@ final class Fides_Organization_Detail_Page {
         return $html;
     }
 
-    /**
-     * One row of relation cards: three visible on desktop, one on mobile, the rest by arrows or swipe.
-     * Every card stays in the HTML.
-     *
-     * @param list<array<string, mixed>> $rows
-     */
-    private static function slider_list(array $rows, string $label): string {
-        if (! $rows) {
-            return '';
-        }
-        $cards = '';
-        foreach ($rows as $row) {
-            $cards .= '<li>' . self::relation_card($row) . '</li>';
-        }
-        return Fides_CX_Shell::slider($cards, $label, 'fides-cx-slider--relations', 'fides-cx-wallets');
+    /** Heading with the number behind it, as on the connector page ("Compatible wallets · 5"). */
+    private static function counted_title(string $label, int $count): string {
+        return '<span>' . esc_html($label) . '</span> <span aria-hidden="true">·</span> <span data-no-translation>' . esc_html((string) $count) . '</span>';
     }
 
     /** @param array<string, mixed> $row */
@@ -644,10 +634,10 @@ final class Fides_Organization_Detail_Page {
         $track   = Fides_CX_Shell::analytics_attrs('organization', (string) $item['id'], $name, (string) preg_replace('/^org:/i', '', (string) $item['id']), $name);
         $track   = $track !== '' ? ' data-sales-track="org-link" data-link-type="contact" data-matomo-ignore="1"' . $track : '';
         if ($email !== '') {
-            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url('mailto:' . $email) . '"' . $track . '><span>Contact</span><span class="fides-ds-visually-hidden"> ' . esc_html($name) . ' by email</span></a>';
+            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url('mailto:' . $email) . '"' . $track . '>' . self::ICON_MAIL . '<span class="fides-cx-btn__label">Contact</span><span class="fides-ds-visually-hidden"> ' . esc_html($name) . ' by email</span></a>';
         }
         if ($meeting !== '') {
-            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url(Fides_Organization_Design::outbound_url($meeting)) . '" rel="noopener" target="_blank"' . $track . '><span>Book a meeting</span> <span aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
+            $html .= '<a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url(Fides_Organization_Design::outbound_url($meeting)) . '" rel="noopener" target="_blank"' . $track . '>' . self::ICON_CALENDAR . '<span class="fides-cx-btn__label">Book a meeting <span aria-hidden="true">↗</span></span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>';
         }
         return $html;
     }
