@@ -136,7 +136,7 @@ final class Fides_Organization_Detail_Page {
               <?php foreach ($offering_text as $line) : ?><li><?php echo esc_html($line); ?></li><?php endforeach; ?>
             </ul>
           <?php endif; ?>
-          <?php echo self::relation_list($offerings, 'offerings'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          <?php echo self::relation_list($offerings, 'offerings', true); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         <?php endif; ?>
       </section>
 
@@ -147,7 +147,7 @@ final class Fides_Organization_Detail_Page {
         <?php if (! $news) : ?>
           <p class="fides-cx-wallets-empty">No news listed yet.</p>
         <?php else : ?>
-          <ul class="fides-cx-news">
+          <ul class="fides-cx-news" data-cx-wallets>
             <?php foreach ($news as $row) : ?>
               <li>
                 <a class="fides-cx-wallet fides-relation-card fides-cx-news__card" href="<?php echo esc_url(Fides_Organization_Design::outbound_url($row['url'])); ?>" rel="noopener" target="_blank">
@@ -163,6 +163,7 @@ final class Fides_Organization_Detail_Page {
               </li>
             <?php endforeach; ?>
           </ul>
+          <?php echo self::more_button(count($news), 'news items'); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         <?php endif; ?>
       </section>
 
@@ -411,21 +412,25 @@ final class Fides_Organization_Detail_Page {
     /**
      * @param list<array<string, mixed>> $rows
      */
-    private static function relation_list(array $rows, string $noun): string {
+    private static function relation_list(array $rows, string $noun, bool $all_on_narrow = false): string {
         if (! $rows) {
             return '';
         }
-        $html = '<ul class="fides-cx-wallets" data-cx-wallets>';
+        $html = '<ul class="fides-cx-wallets' . ($all_on_narrow ? ' fides-cx-wallets--all-narrow' : '') . '" data-cx-wallets>';
         foreach ($rows as $row) {
             $html .= '<li>' . self::relation_card($row) . '</li>';
         }
         $html .= '</ul>';
-        if (count($rows) > 2) {
-            $html .= '<button type="button" class="fides-cx-wallets-more" data-cx-wallets-more hidden aria-expanded="false">'
-                . '<span data-cx-wallets-more-label>View all&nbsp;<span data-no-translation>' . esc_html((string) count($rows)) . '</span>&nbsp;' . esc_html($noun) . '&nbsp;<span aria-hidden="true">→</span></span>'
-                . '<span data-cx-wallets-less-label hidden>View less</span></button>';
+        return $html . self::more_button(count($rows), $noun);
+    }
+
+    private static function more_button(int $count, string $noun): string {
+        if ($count <= 2) {
+            return '';
         }
-        return $html;
+        return '<button type="button" class="fides-cx-wallets-more" data-cx-wallets-more hidden aria-expanded="false">'
+            . '<span data-cx-wallets-more-label>View all&nbsp;<span data-no-translation>' . esc_html((string) $count) . '</span>&nbsp;' . esc_html($noun) . '&nbsp;<span aria-hidden="true">→</span></span>'
+            . '<span data-cx-wallets-less-label hidden>View less</span></button>';
     }
 
     /** Heading with the number behind it, as on the connector page ("Compatible wallets · 5"). */

@@ -62,6 +62,12 @@
 .fides-cx .fides-cx-eco .fides-cx-wallets { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
 .fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: block; }
 .fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 6) { display: none; }
+/* Narrow screens: offerings always complete; news and the ecosystem groups show two cards plus "View all". */
+@media (max-width: 1023.98px) {
+  .fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: none; }
+  .fides-cx .fides-cx-news.is-collapsed > li:nth-child(n + 3) { display: none; }
+  .fides-cx .fides-cx-wallets--all-narrow.is-collapsed > li:nth-child(n) { display: block; }
+}
 .fides-cx .fides-cx-btn__icon { display: none; flex: 0 0 auto; }
 /* Mobile: compact action buttons. Contact and Book a meeting become icon buttons (label stays for screen readers). */
 @media (max-width: 639.98px) {
