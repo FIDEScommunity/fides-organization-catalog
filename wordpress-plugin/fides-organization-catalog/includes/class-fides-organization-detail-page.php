@@ -127,7 +127,7 @@ final class Fides_Organization_Detail_Page {
       </section>
 
       <section class="fides-cx-section" id="offerings" aria-labelledby="offerings-title">
-        <h2 class="fides-cx-h2" id="offerings-title">Offerings</h2>
+        <h2 class="fides-cx-h2" id="offerings-title"><?php echo self::counted_title('Offerings', count($offering_text) + count($offerings), true); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
         <?php if (! $offering_text && ! $offerings) : ?>
           <p class="fides-cx-wallets-empty">No offerings listed yet.</p>
         <?php else : ?>
@@ -143,7 +143,7 @@ final class Fides_Organization_Detail_Page {
       <?php echo Fides_Organization_Design::learn_block(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
       <section class="fides-cx-section" id="news" aria-labelledby="news-title">
-        <h2 class="fides-cx-h2" id="news-title">News</h2>
+        <h2 class="fides-cx-h2" id="news-title"><?php echo self::counted_title('News', count($news), true); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
         <?php if (! $news) : ?>
           <p class="fides-cx-wallets-empty">No news listed yet.</p>
         <?php else : ?>
@@ -189,7 +189,7 @@ final class Fides_Organization_Detail_Page {
       </section>
 
       <section class="fides-cx-section" id="certifications" aria-labelledby="certifications-title">
-        <h2 class="fides-cx-h2" id="certifications-title">Certifications</h2>
+        <h2 class="fides-cx-h2" id="certifications-title"><?php echo self::counted_title('Certifications', count($certs), true); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
         <?php if (! $certs) : ?>
           <p class="fides-cx-wallets-empty">No certifications listed yet.</p>
         <?php else : ?>
@@ -429,7 +429,10 @@ final class Fides_Organization_Detail_Page {
     }
 
     /** Heading with the number behind it, as on the connector page ("Compatible wallets · 5"). */
-    private static function counted_title(string $label, int $count): string {
+    private static function counted_title(string $label, int $count, bool $hide_zero = false): string {
+        if ($hide_zero && $count < 1) {
+            return esc_html($label);
+        }
         return '<span>' . esc_html($label) . '</span> <span aria-hidden="true">·</span> <span data-no-translation>' . esc_html((string) $count) . '</span>';
     }
 
