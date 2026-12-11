@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-09T15:36:41+00:00",
+    "generatedAt": "2026-12-11T11:51:55+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -1905,6 +1905,33 @@
             },
             "publishedAt": "2026-11-23 13:52:12",
             "updatedAt": "2026-11-23 13:52:12"
+        },
+        {
+            "itemId": "org:romania",
+            "slug": "romania",
+            "filename": "organization-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/organization-catalog/v1",
+                "organization": {
+                    "id": "org:romania",
+                    "name": "Ministry of Internal Affairs",
+                    "sectors": [
+                        "public_sector"
+                    ],
+                    "description": "Romanian Ministry of Internal Affairs",
+                    "website": "https://www.mai.gov.ro/",
+                    "country": "RO",
+                    "tags": [
+                        "RO Wallet"
+                    ],
+                    "fidesManifestoSupporter": false,
+                    "catalogTier": "Community"
+                },
+                "lastUpdated": "2026-12-11T11:51:54+00:00"
+            },
+            "publishedAt": "2026-12-11 11:51:54",
+            "updatedAt": "2026-12-11 11:51:54"
         },
         {
             "itemId": "org:sapio-gmbh",
