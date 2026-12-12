@@ -6,22 +6,52 @@
     "sectors": [
       "digital"
     ],
-    "legalName": "Nedmod Information Technologies",
-    "description": "Nedmod develops open-standards digital trust solutions under the Credenid product family for issuing, holding, presenting and verifying credentials, including EUDI-aligned wallets.",
+    "legalName": "Nedmod Bilgi Teknolojileri A.Ş.",
+    "description": "Nedmod Bilgi Teknolojileri A.Ş. is a software company in Türkiye. It develops Credenid, a product family for the European Digital Identity Wallet ecosystem: a mobile EUDI Wallet with its own Wallet Provider, which presents credentials remotely with OpenID4VP and in proximity with ISO/IEC 18013-5, and a platform that issues SD-JWT VC and mdoc credentials with OpenID4VCI 1.0 and verifies presentations with OpenID4VP 1.0. The products follow HAIP 1.0 and the EUDI Architecture and Reference Framework, and run as a multi-tenant service or on premises.",
+    "website": "https://nedmod.com",
     "logo": "https://nedmod.com/assets/logo.png",
     "country": "TR",
+    "tags": [
+      "EUDI Wallet",
+      "OpenID4VCI",
+      "OpenID4VP",
+      "HAIP",
+      "SD-JWT VC",
+      "mdoc",
+      "ISO 18013-5",
+      "Wallet Provider"
+    ],
+    "offerings": [
+      "EUDI Wallet",
+      "Wallet Provider with wallet and key attestations",
+      "Credential issuance with OpenID4VCI",
+      "Credential verification with OpenID4VP",
+      "SD-JWT VC and mdoc credentials",
+      "Proximity presentation with ISO/IEC 18013-5",
+      "Credential revocation with Token Status Lists",
+      "Identity proofing before issuance",
+      "Multi-tenant SaaS and on-premises deployment",
+      "Digital identity advisory"
+    ],
+    "contact": {
+      "email": "info@nedmod.com"
+    },
+    "identifiers": {
+      "vat_number": "TR6301078209",
+      "did": "did:web:nedmod.com"
+    },
     "ecosystemRoleCodes": [
+      "personal_wallet_provider",
       "business_wallet_provider",
-      "vc_type_authority",
+      "wallet_connector_provider",
       "issuer",
       "relying_party",
       "idv_provider",
       "software_vendor",
-      "eudi_wallet_intermediary",
       "trust_infrastructure_provider"
     ],
     "fidesManifestoSupporter": true,
     "catalogTier": "Community"
   },
-  "lastUpdated": "2026-08-23T14:57:55+00:00"
+  "lastUpdated": "2026-12-12T18:38:50+00:00"
 }
