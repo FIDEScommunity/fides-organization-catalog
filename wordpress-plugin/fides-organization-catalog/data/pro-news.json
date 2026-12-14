@@ -1,12 +1,26 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-07T06:06:26.775916Z",
+  "generatedAt": "2026-12-14T06:07:48.985948Z",
   "windowDays": 90,
   "maxItemsPerOrg": 5,
   "notes": "Weekly listing-news harvest. Official (Pro) listings use the 90-day/5-item policy; explicitly allowlisted curated Community full-listing pilots use first-party sources, a 60-day window, max 3 items, and mandatory PR review. Titles and URLs were opened; full article text is not stored. walletIds is only for wallet-specific news.",
   "organizations": {
     "org:credenco": {
       "items": [
+        {
+          "title": "WE BUILD Interoperability Event",
+          "url": "https://www.credenco.com/news/we-build-interoperability-event-paris",
+          "publishedAt": "2026-12-11",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
+        {
+          "title": "European Business Wallet in Action",
+          "url": "https://www.credenco.com/news/european-business-wallet-in-action-tip-event",
+          "publishedAt": "2026-12-08",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
         {
           "title": "Credenco Newsletter: December 2026 edition",
           "url": "https://www.credenco.com/news/credenco-newsletter-december-2026",
@@ -25,20 +39,6 @@
           "title": "Credenco at the first Nederland Digitaal Festival",
           "url": "https://www.credenco.com/news/credenco-at-nederland-digitaal-festival",
           "publishedAt": "2026-11-18",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Is your company ready for the EUDI Wallet?",
-          "url": "https://www.credenco.com/news/is-your-company-ready-for-the-eudi-wallet",
-          "publishedAt": "2026-11-17",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Who can act on behalf of your business?",
-          "url": "https://www.credenco.com/news/who-acts-on-behalf-of-your-business",
-          "publishedAt": "2026-11-12",
           "sourceLabel": "credenco.com",
           "sourceKind": "site"
         }
@@ -101,29 +101,18 @@
           "publishedAt": "2026-10-31",
           "sourceLabel": "sphereon.com",
           "sourceKind": "site"
-        },
-        {
-          "title": "Trusted Business Transactions",
-          "url": "https://sphereon.com/trusted-business-transactions/",
-          "publishedAt": "2026-09-14",
-          "sourceLabel": "sphereon.com",
-          "sourceKind": "site"
-        }
-      ]
-    },
-    "org:swiyu": {
-      "items": [
-        {
-          "title": "WTO tender published for the launch communication campaign for e-ID and the swiyu ecosystem",
-          "url": "https://www.eid.admin.ch/en/20260915-wto-ausschreibung-zur-einfuehrungskommunikation-e-id-und-swiyu-oekosystem-publiziert-e",
-          "publishedAt": "2026-09-15",
-          "sourceLabel": "eid.admin.ch",
-          "sourceKind": "site"
         }
       ]
     },
     "org:webuild": {
       "items": [
+        {
+          "title": "European Business Wallets: Council and Parliament strike deal on digital tools to simplify interactions with public authorities",
+          "url": "https://www.webuildconsortium.eu/news/european-business-wallets-council-and-parliament-strike-deal-on-digital-tools-to-simplify-interactions-with-public-authorities",
+          "publishedAt": "2026-12-11",
+          "sourceLabel": "webuildconsortium.eu",
+          "sourceKind": "site"
+        },
         {
           "title": "Simplifying cross-border business: WE BUILD Consortium meets in Bucharest to take stock of its first year and plan the road ahead",
           "url": "https://www.webuildconsortium.eu/news/simplifying-cross-border-business-we-build-consortium-meets-in-bucharest-to-take-stock-of-its-first-year-and-plan-the-road-ahead",
@@ -136,6 +125,13 @@
     "org:netherlands": {
       "items": [
         {
+          "title": "Beproeving Dezi en NL Wallet van start: zorgidentiteit als digitaal bewijs in de NL Wallet",
+          "url": "https://edi.pleio.nl/news/view/e00a8768-c0e2-48f9-82ef-b32f19d72fe7/beproeving-dezi-en-nl-wallet-van-start-zorgidentiteit-als-digitaal-bewijs-in-de-nl-wallet",
+          "publishedAt": "2026-12-09",
+          "sourceLabel": "edi.pleio.nl",
+          "sourceKind": "site"
+        },
+        {
           "title": "Op weg met de NL Wallet, van mobiliteit tot zorg",
           "url": "https://edi.pleio.nl/news/view/852ce90e-fafd-4629-95c2-11d2979928c4/op-weg-met-de-nl-wallet-van-mobiliteit-tot-zorg",
           "publishedAt": "2026-12-02",
@@ -146,13 +142,6 @@
           "title": "Identity matching: toekomstige situatie met EDI-wallets",
           "url": "https://edi.pleio.nl/news/view/321c7239-d9d6-4187-b8c9-11fd1ae57fec/identity-matching-toekomstige-situatie-met-edi-wallets",
           "publishedAt": "2026-11-18",
-          "sourceLabel": "edi.pleio.nl",
-          "sourceKind": "site"
-        },
-        {
-          "title": "eIDAS en wallets: events in november en december",
-          "url": "https://edi.pleio.nl/news/view/c6f76f19-3497-44aa-a9ea-b3c1e258f527/eidas-en-wallets-events-in-november-en-december",
-          "publishedAt": "2026-11-17",
           "sourceLabel": "edi.pleio.nl",
           "sourceKind": "site"
         }
