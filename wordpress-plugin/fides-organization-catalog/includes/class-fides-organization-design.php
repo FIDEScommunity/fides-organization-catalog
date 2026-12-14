@@ -471,6 +471,10 @@ final class Fides_Organization_Design {
                 break;
             }
         }
+        $filtered = apply_filters('fides_organization_overview_url', $cached);
+        if (is_string($filtered) && $filtered !== '') {
+            $cached = $filtered;
+        }
         return $cached;
     }
 

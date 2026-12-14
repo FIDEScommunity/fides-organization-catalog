@@ -67,6 +67,7 @@ final class Fides_Organization_Detail_Page {
             'news'           => 'News',
             'ecosystem'      => 'Ecosystem',
             'certifications' => 'Certifications',
+            'recognitions'   => 'Recognitions',
         );
 
         ob_start();
@@ -131,12 +132,12 @@ final class Fides_Organization_Detail_Page {
         <?php if (! $offering_text && ! $offerings) : ?>
           <p class="fides-cx-wallets-empty">No offerings listed yet.</p>
         <?php else : ?>
-          <?php if ($offering_text) : ?>
-            <ul class="fides-cx-offering-text">
-              <?php foreach ($offering_text as $line) : ?><li><?php echo esc_html($line); ?></li><?php endforeach; ?>
-            </ul>
-          <?php endif; ?>
           <?php echo self::relation_list($offerings, 'offerings', true); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          <?php if ($offering_text) : ?>
+            <div class="fides-cx-meta">
+              <p><strong><?php echo $offerings ? 'Other offerings:' : 'Offerings:'; ?></strong> <?php echo esc_html(implode(' · ', $offering_text)); ?></p>
+            </div>
+          <?php endif; ?>
         <?php endif; ?>
       </section>
 
@@ -189,6 +190,7 @@ final class Fides_Organization_Detail_Page {
         <?php endif; ?>
       </section>
 
+      <div class="fides-cx-bottom">
       <section class="fides-cx-section" id="certifications" aria-labelledby="certifications-title">
         <h2 class="fides-cx-h2" id="certifications-title"><?php echo self::counted_title('Certifications', count($certs), true); // phpcs:ignore WordPress.Security.EscapeOutput ?></h2>
         <?php if (! $certs) : ?>
@@ -200,6 +202,9 @@ final class Fides_Organization_Detail_Page {
           </div>
         <?php endif; ?>
       </section>
+
+      <?php echo self::recognitions_html($item); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+      </div>
 
       <?php echo self::closing_html($item, $name); // phpcs:ignore WordPress.Security.EscapeOutput ?>
     </div>
@@ -305,34 +310,42 @@ final class Fides_Organization_Detail_Page {
         }
         $html .= '</dl></section></div>';
 
-        $tags = isset($item['tags']) && is_array($item['tags']) ? array_filter(array_map('strval', $item['tags'])) : array();
+        // Tags: one quiet line, as on the use case record page (no heading, no chips).
+        $tags = isset($item['tags']) && is_array($item['tags']) ? array_values(array_filter(array_map('strval', $item['tags']))) : array();
         if ($tags) {
-            $html .= '<h3 class="fides-cx-h2 fides-cx-h2--sub">Tags</h3><ul class="fides-cx-offering-text">';
-            foreach ($tags as $tag) {
-                $html .= '<li>' . esc_html($tag) . '</li>';
-            }
-            $html .= '</ul>';
+            $html .= '<div class="fides-cx-meta"><p><strong>Tags:</strong> ' . esc_html(implode(' · ', $tags)) . '</p></div>';
         }
 
+        return $html;
+    }
+
+    /** @param array<string, mixed> $item */
+    private static function recognitions_html(array $item): string {
         $recognitions = isset($item['recognitions']) && is_array($item['recognitions']) ? $item['recognitions'] : array();
-        $awards = array();
-        foreach (array('awardsAndRecognitions', 'customerStories') as $key) {
+        $groups = array('awardsAndRecognitions' => 'Awards & recognitions', 'customerStories' => 'Customer stories');
+        $body = '';
+        $count = 0;
+        foreach ($groups as $key => $label) {
+            $cards = '';
             foreach ((array) ($recognitions[ $key ] ?? array()) as $entry) {
-                if (is_array($entry) && trim((string) ($entry['title'] ?? '')) !== '') {
-                    $awards[] = $entry;
+                if (! is_array($entry) || trim((string) ($entry['title'] ?? '')) === '') {
+                    continue;
                 }
-            }
-        }
-        if ($awards) {
-            $html .= '<h3 class="fides-cx-h2 fides-cx-h2--sub">Awards and recognitions</h3><ul class="fides-cx-news">';
-            foreach ($awards as $entry) {
                 $title = trim((string) $entry['title']);
                 $url = Fides_Organization_Design::http_url((string) ($entry['url'] ?? ''));
-                $html .= '<li><p class="fides-cx-news__title">' . ($url !== '' ? '<a href="' . esc_url(Fides_Organization_Design::outbound_url($url)) . '" rel="noopener" target="_blank">' . esc_html($title) . ' <span aria-hidden="true">↗</span></a>' : esc_html($title)) . '</p></li>';
+                $count++;
+                $cards .= '<li class="fides-cx-recognition">' . ($url !== ''
+                    ? '<a href="' . esc_url(Fides_Organization_Design::outbound_url($url)) . '" rel="noopener" target="_blank"><span>' . esc_html($title) . '</span> <span class="fides-cx-recognition__arrow" aria-hidden="true">↗</span><span class="fides-ds-visually-hidden"> (opens in a new tab)</span></a>'
+                    : '<span>' . esc_html($title) . '</span>') . '</li>';
             }
-            $html .= '</ul>';
+            if ($cards !== '') {
+                $body .= '<h3 class="fides-cx-recognitions__title">' . esc_html($label) . '</h3><ul class="fides-cx-recognitions">' . $cards . '</ul>';
+            }
         }
-        return $html;
+        $html = '<section class="fides-cx-section" id="recognitions" aria-labelledby="recognitions-title">'
+            . '<h2 class="fides-cx-h2" id="recognitions-title">' . self::counted_title('Recognitions', $count, true) . '</h2>';
+        $html .= $body !== '' ? $body : '<p class="fides-cx-wallets-empty">No customer stories or recognitions listed yet.</p>';
+        return $html . '</section>';
     }
 
     private static function row(string $label, string $value): string {
@@ -394,7 +407,7 @@ final class Fides_Organization_Detail_Page {
             for ($i = count($items); $i < 3; $i++) {
                 $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
             }
-            return '<div class="fides-cx-media"><h3 class="fides-cx-h3">' . esc_html($title) . '</h3>'
+            return '<div class="fides-cx-media" role="group" aria-label="' . esc_attr($title) . '">'
                 . '<div class="fides-ds-gallery fides-cx-gallery" data-fides-ds-gallery>'
                 . '<div class="fides-ds-gallery__stage" aria-live="polite">' . Fides_DS_Gallery::stage_html($items[0]) . '</div>'
                 . '<ul class="fides-ds-gallery__strip fides-cx-tiles" aria-label="' . esc_attr($title) . '">' . $tiles . '</ul></div></div>';
@@ -404,7 +417,7 @@ final class Fides_Organization_Detail_Page {
         for ($i = 0; $i < 3; $i++) {
             $tiles .= '<li class="fides-cx-tile fides-cx-tile--empty" aria-hidden="true">' . self::ICON_IMAGE . '</li>';
         }
-        return '<div class="fides-cx-media fides-cx-wide-only"><h3 class="fides-cx-h3">Media</h3><div class="fides-cx-gallery"><div class="fides-cx-media__empty">'
+        return '<div class="fides-cx-media fides-cx-wide-only" role="group" aria-label="Media"><div class="fides-cx-gallery"><div class="fides-cx-media__empty">'
             . self::ICON_IMAGE . '<p>No videos or images provided yet.</p></div>'
             . '<ul class="fides-ds-gallery__strip fides-cx-tiles" aria-hidden="true">' . $tiles . '</ul></div></div>';
     }
