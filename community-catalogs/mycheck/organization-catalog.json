@@ -1,0 +1,17 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:mycheck",
+    "name": "MyCheck",
+    "sectors": [
+      "digital"
+    ],
+    "description": "Dutch coalition developing MyCheck, a personal digital identity wallet. The initiative brings together ABN AMRO, Achmea, ASN Bank, Deloitte, KPN and Rabobank. The app is still in development and not available yet.",
+    "website": "https://mycheck.id/",
+    "logo": "https://mycheck.id/apple-touch-icon.png",
+    "country": "NL",
+    "contact": {
+      "email": "info@mycheck.id"
+    }
+  }
+}
