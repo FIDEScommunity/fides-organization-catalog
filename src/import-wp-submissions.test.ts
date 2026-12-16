@@ -12,6 +12,7 @@ import {
   loadCommittedExportPayload,
   mergePreservedCertifications,
   mergeQtspCertifications,
+  encodeNonAsciiHttpUrl,
   normalizeDocument,
   preserveMissingWpEntries,
   type WpExportEntry,
@@ -67,6 +68,48 @@ test('loadCommittedExportPayload throws a clear error on malformed JSON', async 
   await fs.writeFile(file, '{ not json', 'utf8');
   await assert.rejects(loadCommittedExportPayload(file), /Invalid committed export/);
   await fs.rm(dir, { recursive: true, force: true });
+});
+
+test('encodeNonAsciiHttpUrl percent-encodes unicode in http URLs only', () => {
+  const raw = 'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-\u2013-Gataca-app-1.png';
+  const encoded = 'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app-1.png';
+  assert.equal(encodeNonAsciiHttpUrl(raw), encoded);
+  assert.equal(encodeNonAsciiHttpUrl(encoded), encoded);
+  assert.equal(encodeNonAsciiHttpUrl('https://gataca.io'), 'https://gataca.io');
+  assert.equal(encodeNonAsciiHttpUrl('Gataca \u2013 identity'), 'Gataca \u2013 identity');
+});
+
+test('normalizeDocument encodes unicode media URLs and leaves prose unchanged', () => {
+  const entry: WpExportEntry = {
+    itemId: 'org:gataca',
+    slug: 'gataca',
+    filename: 'organization-catalog.json',
+    source: 'wordpress',
+    document: {
+      organization: {
+        name: 'Gataca',
+        description: 'Identity company \u2013 since 2018.',
+        website: 'https://gataca.io',
+        media: {
+          images: [
+            'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-\u2013-Gataca-app-1.png',
+          ],
+        },
+      },
+    },
+  };
+  const doc = normalizeDocument(entry);
+  const org = doc.organization as {
+    description: string;
+    website: string;
+    media: { images: string[] };
+  };
+  assert.equal(org.description, 'Identity company \u2013 since 2018.');
+  assert.equal(org.website, 'https://gataca.io');
+  assert.equal(
+    org.media.images[0],
+    'https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app-1.png',
+  );
 });
 
 test('normalizeDocument sets organization.id from itemId', () => {
