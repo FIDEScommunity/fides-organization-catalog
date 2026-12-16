@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-12T18:38:50+00:00",
+    "generatedAt": "2026-12-16T12:15:32+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -1000,24 +1000,100 @@
                 "$schema": "https://fides.community/schemas/organization-catalog/v1",
                 "organization": {
                     "id": "org:gataca",
-                    "name": "Gataca Labs",
+                    "name": "Gataca",
                     "sectors": [
                         "digital"
                     ],
-                    "description": "Gataca is a cybersecurity company that provides decentralized digital identity technology, also known as self-sovereign identity (SSI).",
+                    "legalName": "Gataca Labs S.L.",
+                    "description": "Gataca is a cybersecurity company specialized in digital identity. Its platform helps regulated organizations verify customers faster using real time identity intelligence built on top of digital identity wallets.\n\nGataca offers two products. Gataca Studio lets organizations verify and issue verifiable credentials with EUDI Wallets and other ID wallets through one API, certified by the OpenID Foundation for OpenID4VCI and OpenID4VP. Gataca Wallet is a mobile ID wallet for iOS and Android that lets people store and share credentials such as national IDs, driver's licenses or diplomas.\n\nOn top of verification, Gataca adds an identity intelligence layer that scores trust per transaction, so legitimate users get through with less friction and higher risk cases get stronger checks. The result is higher conversion, less fraud and automated compliance, built on respect for user privacy.\n\nGataca serves regulated sectors such as finance, iGaming and public services, holds ISO/IEC 27001 and ISO/IEC 27566 certifications, and has worked with verifiable credentials since 2018.",
                     "website": "https://gataca.io",
                     "logo": "https://www.google.com/s2/favicons?domain=gataca.io&sz=128",
                     "country": "ES",
+                    "tags": [
+                        "EUDI Wallet",
+                        "eIDAS 2.0",
+                        "Verifiable Credentials",
+                        "OpenID4VC",
+                        "Digital Identity",
+                        "KYC",
+                        "Age Verification"
+                    ],
+                    "offerings": [
+                        "Business wallets",
+                        "Digital Wallet",
+                        "EUDI Wallet integration",
+                        "Verifiable Credentials",
+                        "Digital identity advisory",
+                        "Issuer"
+                    ],
                     "contact": {
-                        "email": "samuel@gataca.io"
+                        "email": "irene@gataca.io"
+                    },
+                    "certifications": [
+                        {
+                            "code": "iso27001"
+                        },
+                        {
+                            "code": "iso27701"
+                        },
+                        {
+                            "code": "diacc",
+                            "details": {
+                                "components": [
+                                    {
+                                        "component": "digital_wallet"
+                                    },
+                                    {
+                                        "component": "privacy"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
+                        "business_wallet_provider",
+                        "wallet_connector_provider",
+                        "issuer",
+                        "kyb_provider",
+                        "system_integrator",
+                        "software_vendor",
+                        "eidas_trust_service_provider",
+                        "trust_infrastructure_provider"
+                    ],
+                    "media": {
+                        "videos": [
+                            "https://youtu.be/7PbWkmcK0nM?si=sS52GkeUEC8Dmo4D"
+                        ],
+                        "images": [
+                            "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-–-Gataca-app-1.png"
+                        ]
+                    },
+                    "recognitions": {
+                        "customerStories": [
+                            {
+                                "title": "FNMT (Spanish Royal Mint): verifiable credentials pilot with Spanish universities",
+                                "url": "https://gataca.io/resources/blog/spain-pilot-decentralized-identity"
+                            },
+                            {
+                                "title": "INCM (Portugal): verifiable credentials pilot with Universidade Lusófona",
+                                "url": "https://gataca.io/resources/blog/incm-lusofona-pilot"
+                            }
+                        ],
+                        "awardsAndRecognitions": [
+                            {
+                                "title": "AEPD Data Protection Award 2024",
+                                "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-ganadores-premios-proteccion-de-datos"
+                            }
+                        ]
                     },
                     "fidesManifestoSupporter": false,
                     "catalogTier": "Community"
                 },
-                "lastUpdated": "2026-07-02T10:13:13+00:00"
+                "lastUpdated": "2026-12-16T12:15:04+00:00"
             },
-            "publishedAt": "2026-07-02 10:13:13",
-            "updatedAt": "2026-07-02 10:13:13"
+            "publishedAt": "2026-12-16 12:15:04",
+            "updatedAt": "2026-12-16 12:15:04"
         },
         {
             "itemId": "org:helixid",
