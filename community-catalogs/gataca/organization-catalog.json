@@ -13,8 +13,13 @@
     "contact": {
       "email": "samuel@gataca.io"
     },
+    "media": {
+      "images": [
+        "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app-1.png"
+      ]
+    },
     "fidesManifestoSupporter": false,
     "catalogTier": "Community"
   },
-  "lastUpdated": "2026-07-02T10:13:13+00:00"
+  "lastUpdated": "2026-12-16T12:26:44+00:00"
 }
