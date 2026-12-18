@@ -6,22 +6,22 @@
     "sectors": [
       "digital"
     ],
+    "description": "Development and consultancy on verifiable credentials, with an expertise in open source. Creators of the Paradym platform. Here to build. Animo is making it easy to build self-sovereign identity solutions. Whether it is through our SSI demo, development tools like Siera CLI & Siera Desktop, or our open-source development work. Animo is the maintainer of Aries Framework Javascript and contributor to ACA-Py, AATH, Anoncreds, Askar, vdr and the Aries RFC'S. Animo is an industry leader in open-source self-sovereign identity development and available for dev services and consultancy.",
     "website": "https://animo.id",
     "logo": "https://www.google.com/s2/favicons?domain=animo.id&sz=128",
     "country": "NL",
-    "fidesManifestoSupporter": true,
-    "description": "Development and consultancy on verifiable credentials, with an expertise in open source. Creators of the Paradym platform. Here to build. Animo is making it easy to build self-sovereign identity solutions. Whether it is through our SSI demo, development tools like Siera CLI & Siera Desktop, or our open-source development work. Animo is the maintainer of Aries Framework Javascript and contributor to ACA-Py, AATH, Anoncreds, Askar, vdr and the Aries RFC'S. Animo is an industry leader in open-source self-sovereign identity development and available for dev services and consultancy.",
     "certifications": [
       {
         "code": "iso27001"
       }
     ],
     "ecosystemRoleCodes": [
-      "issuer",
       "personal_wallet_provider",
-      "business_wallet_provider"
+      "business_wallet_provider",
+      "issuer"
     ],
+    "fidesManifestoSupporter": true,
     "catalogTier": "Community"
   },
-  "lastUpdated": "2026-07-02T08:46:59.649Z"
+  "lastUpdated": "2026-12-18T06:50:13+00:00"
 }
