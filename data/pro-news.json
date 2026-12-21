@@ -1,12 +1,26 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-12-14T06:07:48.985948Z",
+  "generatedAt": "2026-12-21T06:11:40.001716Z",
   "windowDays": 90,
   "maxItemsPerOrg": 5,
   "notes": "Weekly listing-news harvest. Official (Pro) listings use the 90-day/5-item policy; explicitly allowlisted curated Community full-listing pilots use first-party sources, a 60-day window, max 3 items, and mandatory PR review. Titles and URLs were opened; full article text is not stored. walletIds is only for wallet-specific news.",
   "organizations": {
     "org:credenco": {
       "items": [
+        {
+          "title": "WE BUILD Paris recap",
+          "url": "https://www.credenco.com/news/we-build-paris-recap-2026",
+          "publishedAt": "2026-12-17",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
+        {
+          "title": "Provisional agreement on the European Business Wallet",
+          "url": "https://www.credenco.com/news/european-business-wallet-provisional-agreement",
+          "publishedAt": "2026-12-14",
+          "sourceLabel": "credenco.com",
+          "sourceKind": "site"
+        },
         {
           "title": "WE BUILD Interoperability Event",
           "url": "https://www.credenco.com/news/we-build-interoperability-event-paris",
@@ -25,20 +39,6 @@
           "title": "Credenco Newsletter: December 2026 edition",
           "url": "https://www.credenco.com/news/credenco-newsletter-december-2026",
           "publishedAt": "2026-12-03",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Nederland Digitaal Festival recap",
-          "url": "https://www.credenco.com/news/nederland-digitaal-festival-recap",
-          "publishedAt": "2026-11-27",
-          "sourceLabel": "credenco.com",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Credenco at the first Nederland Digitaal Festival",
-          "url": "https://www.credenco.com/news/credenco-at-nederland-digitaal-festival",
-          "publishedAt": "2026-11-18",
           "sourceLabel": "credenco.com",
           "sourceKind": "site"
         }
@@ -125,23 +125,23 @@
     "org:netherlands": {
       "items": [
         {
+          "title": "Kamerbrief over het stelsel voor Europese Digitale Identiteit",
+          "url": "https://edi.pleio.nl/news/view/85203fb1-fab2-4677-919f-9670fa6702ad/kamerbrief-over-het-stelsel-voor-europese-digitale-identiteit",
+          "publishedAt": "2026-12-18",
+          "sourceLabel": "edi.pleio.nl",
+          "sourceKind": "site"
+        },
+        {
+          "title": "Gezamenlijke verklaring: wallets in de praktijk",
+          "url": "https://edi.pleio.nl/news/view/f54c8c00-78b5-4173-bf00-92f25f7ae55a/gezamenlijke-verklaring-wallets-in-de-praktijk",
+          "publishedAt": "2026-12-11",
+          "sourceLabel": "edi.pleio.nl",
+          "sourceKind": "site"
+        },
+        {
           "title": "Beproeving Dezi en NL Wallet van start: zorgidentiteit als digitaal bewijs in de NL Wallet",
           "url": "https://edi.pleio.nl/news/view/e00a8768-c0e2-48f9-82ef-b32f19d72fe7/beproeving-dezi-en-nl-wallet-van-start-zorgidentiteit-als-digitaal-bewijs-in-de-nl-wallet",
           "publishedAt": "2026-12-09",
-          "sourceLabel": "edi.pleio.nl",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Op weg met de NL Wallet, van mobiliteit tot zorg",
-          "url": "https://edi.pleio.nl/news/view/852ce90e-fafd-4629-95c2-11d2979928c4/op-weg-met-de-nl-wallet-van-mobiliteit-tot-zorg",
-          "publishedAt": "2026-12-02",
-          "sourceLabel": "edi.pleio.nl",
-          "sourceKind": "site"
-        },
-        {
-          "title": "Identity matching: toekomstige situatie met EDI-wallets",
-          "url": "https://edi.pleio.nl/news/view/321c7239-d9d6-4187-b8c9-11fd1ae57fec/identity-matching-toekomstige-situatie-met-edi-wallets",
-          "publishedAt": "2026-11-18",
           "sourceLabel": "edi.pleio.nl",
           "sourceKind": "site"
         }
