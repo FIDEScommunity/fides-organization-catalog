@@ -379,7 +379,6 @@ final class Fides_Organization_Overview {
         $name = (string) $item['name'];
         $country = Fides_Organization_Design::country_label((string) ($item['country'] ?? ''));
         $roles = array_slice(Fides_Organization_Design::role_labels($item), 0, 3);
-        $likes = Fides_Organization_Design::likes($id);
         return '<article class="fides-cx-card" data-org-id="' . esc_attr($id) . '">'
             . '<div class="fides-cx-card__logo">' . self::logo_html($item, $eager) . '</div>'
             . '<div class="fides-cx-card__body">'
@@ -387,7 +386,6 @@ final class Fides_Organization_Overview {
             . ($country !== '' ? '<p class="fides-cx-card__provider">' . esc_html($country) . '</p>' : '')
             . ($roles ? '<p class="fides-cx-card__meta fides-cx-wide-only">' . esc_html(implode(' · ', $roles)) . '</p>' : '')
             . '</div>'
-            . '<p class="fides-cx-card__likes"' . ($likes > 0 ? '' : ' hidden') . '><span aria-hidden="true">★</span> <span data-no-translation>' . esc_html((string) $likes) . '</span><span class="fides-ds-visually-hidden"> likes</span></p>'
             . '</article>';
     }
 

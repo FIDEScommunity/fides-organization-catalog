@@ -158,9 +158,6 @@ final class Fides_Organization_Design {
     /** @var array<string, mixed>|null */
     private static ?array $access = null;
 
-    /** @var array<string, int>|null */
-    private static ?array $likes = null;
-
     /** Permalink of the pilot organization detail page, or '' when that page is absent. */
     private static ?string $pilot_detail_base = null;
 
@@ -178,7 +175,6 @@ final class Fides_Organization_Design {
         self::$use_cases          = null;
         self::$news               = null;
         self::$access             = null;
-        self::$likes              = null;
         self::$pilot_detail_base  = null;
     }
 
@@ -232,7 +228,7 @@ final class Fides_Organization_Design {
         if (wp_script_is('fides-design-system', 'registered')) {
             wp_enqueue_script('fides-design-system');
         }
-        // Shared shell first (its script also carries the REST config for likes), then the organization files.
+        // Shared shell first (its script also carries the shared REST config), then the organization files.
         if (class_exists('Fides_CX_Shell')) {
             Fides_CX_Shell::enqueue();
         }
@@ -987,20 +983,6 @@ final class Fides_Organization_Design {
             'utm_medium'   => 'referral',
             'utm_campaign' => 'organization_catalog',
         ), $url);
-    }
-
-    /** Like count for one organization; 0 when the ratings table is unavailable. */
-    public static function likes(string $id): int {
-        if (self::$likes === null) {
-            self::$likes = array();
-            if (class_exists('Fides_Catalog_Ratings') && method_exists('Fides_Catalog_Ratings', 'like_counts_for_ids')) {
-                $counts = Fides_Catalog_Ratings::like_counts_for_ids('organization', array_map(static function ($item) {
-                    return (string) $item['id'];
-                }, self::items()));
-                self::$likes = is_array($counts) ? array_map('intval', $counts) : array();
-            }
-        }
-        return (int) (self::$likes[ $id ] ?? 0);
     }
 
     /** @return array{q:string, sort:string, view:string, page:int, filters:array<string, list<string>>} */

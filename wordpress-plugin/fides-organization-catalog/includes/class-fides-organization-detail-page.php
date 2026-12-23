@@ -3,7 +3,7 @@
  * Organization record page for the design pilot.
  *
  * Header matches the approved connector page: Back, breadcrumb, listing tier, Visit website,
- * Edit from 1024px, Ask FIDES, likes and Share. Sections follow the organization artboards.
+ * Edit from 1024px, Ask FIDES and Share. Sections follow the organization artboards.
  * Contact, book a meeting and claim stay at the bottom. Blue Pages is not rendered here.
  *
  * @package fides-organization-catalog
@@ -45,7 +45,6 @@ final class Fides_Organization_Detail_Page {
         $page_url = Fides_Organization_Design::detail_url((string) $item['id'], (string) get_permalink());
         $website = Fides_Organization_Design::http_url((string) ($item['website'] ?? ''));
         $update = Fides_Organization_Design::update_url($item);
-        $likes = Fides_Organization_Design::likes((string) $item['id']);
         $ask = has_action('fides_assistant_enqueue_headless') !== false;
         if ($ask) {
             // Ask FIDES needs the headless assistant loaded on the record page too (as on the connector record page).
@@ -108,7 +107,6 @@ final class Fides_Organization_Detail_Page {
         <?php if ($ask) : ?>
           <button type="button" class="fides-cx-btn fides-cx-btn--primary fides-cx-ask" data-cx-ask-fides="record" data-cx-ask-prefill="<?php echo esc_attr(sprintf(Fides_CX_Shell::translated('What services does %s offer?'), $name)); ?>" data-cx-ask-placeholder="<?php echo esc_attr(Fides_CX_Shell::translated('Ask anything about organizations…')); ?>"><span>Ask FIDES</span><span class="fides-ds-visually-hidden"> about this organization</span></button>
         <?php endif; ?>
-        <?php echo self::likes_html((string) $item['id'], $likes, $page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
         <?php echo self::share_html($page_url); // phpcs:ignore WordPress.Security.EscapeOutput ?>
       </div>
     </div>
@@ -250,21 +248,6 @@ final class Fides_Organization_Detail_Page {
             . '<a class="fides-cx-share__option" role="menuitem" href="' . esc_url($linkedin) . '" target="_blank" rel="noopener noreferrer">' . self::ICON_LINKEDIN . '<span>Share on LinkedIn</span></a>'
             . '<button type="button" class="fides-cx-share__option" role="menuitem" data-cx-share-copy><span data-cx-share-copy-text>Copy link</span></button>'
             . '</div></div>';
-    }
-
-    private static function likes_html(string $id, int $likes, string $page_url): string {
-        $count = '<span class="fides-cx-likes__count"><span aria-hidden="true" data-cx-like-star>☆</span> <span data-no-translation data-cx-like-count>'
-            . esc_html((string) $likes) . '</span> <span data-cx-like-word>' . ($likes === 1 ? 'like' : 'likes') . '</span></span>';
-        $html = '<div class="fides-cx-likes" data-cx-like="' . esc_attr($id) . '" data-cx-like-type="organization">';
-        if (is_user_logged_in()) {
-            $html .= '<button type="button" class="fides-cx-like" aria-pressed="false" data-cx-like-toggle>' . $count
-                . '<span class="fides-ds-visually-hidden"> Like this organization</span></button>';
-        } else {
-            $html .= $count . '<a class="fides-cx-likes__note" href="' . esc_url(wp_login_url($page_url)) . '">Sign in to like</a>';
-        }
-        $html .= '<template data-cx-like-parts><span data-part="one">like</span><span data-part="many">likes</span>'
-            . '<span data-part="error">Your like could not be saved. Please try again.</span></template></div>';
-        return $html;
     }
 
     /** @param array<string, mixed> $item */

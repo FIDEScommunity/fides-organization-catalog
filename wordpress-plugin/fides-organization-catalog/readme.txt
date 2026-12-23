@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0-pilot.1
+Stable tag: 1.20.0-pilot.2
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,10 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.2 =
+* Organizations can no longer be liked: the like button and like counts for organizations are gone from the record page and overview cards. Stored rating data is kept.
+* Wallet and connector cards on the record page show their like counts.
 
 = 1.20.0-pilot.1 =
 * Design pilot: `[fides_organization_catalog design="pilot"]` and `[fides_organization_detail]` render the connector shell (filters, KPIs, About / Offerings / News / Ecosystem / Certifications). The classic catalog stays in place without `design="pilot"`. Forms are unchanged. Blue Pages is not shown on the new page. Contact, book a meeting and claim stay at the bottom.
