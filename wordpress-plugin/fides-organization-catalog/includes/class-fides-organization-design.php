@@ -1312,7 +1312,8 @@ final class Fides_Organization_Design {
             if ($label === '' || $ref === '' || $href === '') {
                 continue;
             }
-            $likes = 0;
+            // Only wallets and connectors carry a like count on their card; null means no count.
+            $likes = null;
             if (($key === 'personalWallets' || $key === 'businessWallets') && class_exists('Fides_Wallet_Design')) {
                 $likes = (int) Fides_Wallet_Design::likes($ref);
             } elseif ($key === 'walletConnectors' && class_exists('Fides_Connector_Design')) {
