@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-09T15:36:41+00:00",
+    "generatedAt": "2026-12-18T12:47:28+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -171,6 +171,41 @@
             "updatedAt": "2026-12-04 18:36:23"
         },
         {
+            "itemId": "org:animo",
+            "slug": "animo",
+            "filename": "organization-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/organization-catalog/v1",
+                "organization": {
+                    "id": "org:animo",
+                    "name": "Animo Solutions",
+                    "sectors": [
+                        "digital"
+                    ],
+                    "description": "Development and consultancy on verifiable credentials, with an expertise in open source. Creators of the Paradym platform. Here to build. Animo is making it easy to build self-sovereign identity solutions. Whether it is through our SSI demo, development tools like Siera CLI & Siera Desktop, or our open-source development work. Animo is the maintainer of Aries Framework Javascript and contributor to ACA-Py, AATH, Anoncreds, Askar, vdr and the Aries RFC'S. Animo is an industry leader in open-source self-sovereign identity development and available for dev services and consultancy.",
+                    "website": "https://animo.id",
+                    "logo": "https://www.google.com/s2/favicons?domain=animo.id&sz=128",
+                    "country": "NL",
+                    "certifications": [
+                        {
+                            "code": "iso27001"
+                        }
+                    ],
+                    "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
+                        "business_wallet_provider",
+                        "issuer"
+                    ],
+                    "fidesManifestoSupporter": true,
+                    "catalogTier": "Community"
+                },
+                "lastUpdated": "2026-12-18T06:50:13+00:00"
+            },
+            "publishedAt": "2026-12-18 06:50:13",
+            "updatedAt": "2026-12-18 06:50:13"
+        },
+        {
             "itemId": "org:aqta",
             "slug": "aqta",
             "filename": "organization-catalog.json",
@@ -305,6 +340,66 @@
             },
             "publishedAt": "2026-07-02 09:53:51",
             "updatedAt": "2026-07-02 09:53:51"
+        },
+        {
+            "itemId": "org:banfico",
+            "slug": "banfico",
+            "filename": "organization-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/organization-catalog/v1",
+                "organization": {
+                    "id": "org:banfico",
+                    "name": "Banfico",
+                    "sectors": [
+                        "finance"
+                    ],
+                    "legalName": "Banfico Europe GmbH",
+                    "description": "Founded in 2017, Banfico gives banks and financial service providers regulatory technology they can rely on. Our financial services experts have delivered Open Banking and Open Finance solutions in the UK, Europe and Brazil. Through Confirmation of Payee and Verification of Payee, we help institutions stay compliant and reduce fraud. With eIDAS 2.0 rolling out, we also help the finance industry accept EUDI Wallets and make full use of them.",
+                    "website": "https://banfico.com/",
+                    "logo": "https://banfico.com/wp-content/uploads/2021/11/Logo.svg",
+                    "country": "DE",
+                    "offerings": [
+                        "EUDI Wallet integration",
+                        "Identity verification",
+                        "Open Banking",
+                        "Open Finance",
+                        "Verification of Payee",
+                        "Credential Issuing",
+                        "Credential Verification",
+                        "Digital Signing",
+                        "QES"
+                    ],
+                    "contact": {
+                        "email": "info@banfico.com",
+                        "bookMeetingUrl": "https://banfico.com/demo/"
+                    },
+                    "identifiers": {
+                        "business_registration_number": "HRB 134038",
+                        "lei": "391200SKS4DKW0QZWS19"
+                    },
+                    "certifications": [
+                        {
+                            "code": "iso27001",
+                            "evidence": {
+                                "kind": "url",
+                                "url": "https://trust.banfico.com/"
+                            }
+                        }
+                    ],
+                    "ecosystemRoleCodes": [
+                        "wallet_connector_provider",
+                        "relying_party",
+                        "software_vendor",
+                        "eudi_wallet_intermediary"
+                    ],
+                    "fidesManifestoSupporter": false,
+                    "catalogTier": "Community"
+                },
+                "lastUpdated": "2026-12-18T12:47:27+00:00"
+            },
+            "publishedAt": "2026-12-18 12:47:27",
+            "updatedAt": "2026-12-18 12:47:27"
         },
         {
             "itemId": "org:banqup",
@@ -1000,24 +1095,92 @@
                 "$schema": "https://fides.community/schemas/organization-catalog/v1",
                 "organization": {
                     "id": "org:gataca",
-                    "name": "Gataca Labs",
+                    "name": "Gataca",
                     "sectors": [
                         "digital"
                     ],
-                    "description": "Gataca is a cybersecurity company that provides decentralized digital identity technology, also known as self-sovereign identity (SSI).",
+                    "legalName": "Gataca Labs S.L.",
+                    "description": "Gataca is a cybersecurity company specialized in digital identity. Its platform helps regulated organizations verify customers faster using real time identity intelligence built on top of digital identity wallets.\n\nGataca offers two products. Gataca Studio lets organizations verify and issue verifiable credentials with EUDI Wallets and other ID wallets through one API, certified by the OpenID Foundation for OpenID4VCI and OpenID4VP. Gataca Wallet is a mobile ID wallet for iOS and Android that lets people store and share credentials such as national IDs, driver's licenses or diplomas.\n\nOn top of verification, Gataca adds an identity intelligence layer that scores trust per transaction, so legitimate users get through with less friction and higher risk cases get stronger checks. The result is higher conversion, less fraud and automated compliance, built on respect for user privacy.\n\nGataca serves regulated sectors such as finance, iGaming and public services, holds ISO/IEC 27001 and ISO/IEC 27566 certifications, and has worked with verifiable credentials since 2018.",
                     "website": "https://gataca.io",
                     "logo": "https://www.google.com/s2/favicons?domain=gataca.io&sz=128",
                     "country": "ES",
+                    "tags": [
+                        "Age Verification",
+                        "Digital Identity",
+                        "EUDI Wallet",
+                        "KYC",
+                        "OpenID4VC",
+                        "Verifiable Credentials",
+                        "eIDAS 2.0"
+                    ],
                     "contact": {
-                        "email": "samuel@gataca.io"
+                        "email": "irene@gataca.io"
+                    },
+                    "certifications": [
+                        {
+                            "code": "iso27001"
+                        },
+                        {
+                            "code": "iso27701"
+                        },
+                        {
+                            "code": "diacc",
+                            "details": {
+                                "components": [
+                                    {
+                                        "component": "digital_wallet"
+                                    },
+                                    {
+                                        "component": "privacy"
+                                    }
+                                ]
+                            }
+                        }
+                    ],
+                    "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
+                        "business_wallet_provider",
+                        "wallet_connector_provider",
+                        "issuer",
+                        "kyb_provider",
+                        "system_integrator",
+                        "software_vendor",
+                        "eidas_trust_service_provider",
+                        "trust_infrastructure_provider"
+                    ],
+                    "media": {
+                        "videos": [
+                            "https://youtu.be/7PbWkmcK0nM?si=sS52GkeUEC8Dmo4D"
+                        ],
+                        "images": [
+                            "https://fides.community/app/uploads/2026/12/FIDES-catalog-media-%E2%80%93-Gataca-app-1.png"
+                        ]
+                    },
+                    "recognitions": {
+                        "customerStories": [
+                            {
+                                "title": "FNMT (Spanish Royal Mint): verifiable credentials pilot with Spanish universities",
+                                "url": "https://gataca.io/resources/blog/spain-pilot-decentralized-identity"
+                            },
+                            {
+                                "title": "INCM (Portugal): verifiable credentials pilot with Universidade Lusófona",
+                                "url": "https://gataca.io/resources/blog/incm-lusofona-pilot"
+                            }
+                        ],
+                        "awardsAndRecognitions": [
+                            {
+                                "title": "AEPD Data Protection Award 2024",
+                                "url": "https://www.aepd.es/prensa-y-comunicacion/notas-de-prensa/aepd-publica-ganadores-premios-proteccion-de-datos"
+                            }
+                        ]
                     },
                     "fidesManifestoSupporter": false,
                     "catalogTier": "Community"
                 },
-                "lastUpdated": "2026-07-02T10:13:13+00:00"
+                "lastUpdated": "2026-12-16T12:42:11+00:00"
             },
-            "publishedAt": "2026-07-02 10:13:13",
-            "updatedAt": "2026-07-02 10:13:13"
+            "publishedAt": "2026-12-16 12:42:11",
+            "updatedAt": "2026-12-16 12:42:11"
         },
         {
             "itemId": "org:helixid",
@@ -1640,27 +1803,57 @@
                     "sectors": [
                         "digital"
                     ],
-                    "legalName": "Nedmod Information Technologies",
-                    "description": "Nedmod develops open-standards digital trust solutions under the Credenid product family for issuing, holding, presenting and verifying credentials, including EUDI-aligned wallets.",
+                    "legalName": "Nedmod Bilgi Teknolojileri A.Ş.",
+                    "description": "Nedmod Bilgi Teknolojileri A.Ş. is a software company in Türkiye. It develops Credenid, a product family for the European Digital Identity Wallet ecosystem: a mobile EUDI Wallet with its own Wallet Provider, which presents credentials remotely with OpenID4VP and in proximity with ISO/IEC 18013-5, and a platform that issues SD-JWT VC and mdoc credentials with OpenID4VCI 1.0 and verifies presentations with OpenID4VP 1.0. The products follow HAIP 1.0 and the EUDI Architecture and Reference Framework, and run as a multi-tenant service or on premises.",
+                    "website": "https://nedmod.com",
                     "logo": "https://nedmod.com/assets/logo.png",
                     "country": "TR",
+                    "tags": [
+                        "EUDI Wallet",
+                        "OpenID4VCI",
+                        "OpenID4VP",
+                        "HAIP",
+                        "SD-JWT VC",
+                        "mdoc",
+                        "ISO 18013-5",
+                        "Wallet Provider"
+                    ],
+                    "offerings": [
+                        "EUDI Wallet",
+                        "Wallet Provider with wallet and key attestations",
+                        "Credential issuance with OpenID4VCI",
+                        "Credential verification with OpenID4VP",
+                        "SD-JWT VC and mdoc credentials",
+                        "Proximity presentation with ISO/IEC 18013-5",
+                        "Credential revocation with Token Status Lists",
+                        "Identity proofing before issuance",
+                        "Multi-tenant SaaS and on-premises deployment",
+                        "Digital identity advisory"
+                    ],
+                    "contact": {
+                        "email": "info@nedmod.com"
+                    },
+                    "identifiers": {
+                        "vat_number": "TR6301078209",
+                        "did": "did:web:nedmod.com"
+                    },
                     "ecosystemRoleCodes": [
+                        "personal_wallet_provider",
                         "business_wallet_provider",
-                        "vc_type_authority",
+                        "wallet_connector_provider",
                         "issuer",
                         "relying_party",
                         "idv_provider",
                         "software_vendor",
-                        "eudi_wallet_intermediary",
                         "trust_infrastructure_provider"
                     ],
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Community"
                 },
-                "lastUpdated": "2026-08-23T14:57:55+00:00"
+                "lastUpdated": "2026-12-12T18:38:50+00:00"
             },
-            "publishedAt": "2026-08-23 14:57:55",
-            "updatedAt": "2026-08-23 14:57:55"
+            "publishedAt": "2026-12-12 18:38:50",
+            "updatedAt": "2026-12-12 18:38:50"
         },
         {
             "itemId": "org:obserwatorium-biz",
@@ -1905,6 +2098,33 @@
             },
             "publishedAt": "2026-11-23 13:52:12",
             "updatedAt": "2026-11-23 13:52:12"
+        },
+        {
+            "itemId": "org:romania",
+            "slug": "romania",
+            "filename": "organization-catalog.json",
+            "source": "wordpress",
+            "document": {
+                "$schema": "https://fides.community/schemas/organization-catalog/v1",
+                "organization": {
+                    "id": "org:romania",
+                    "name": "Ministry of Internal Affairs",
+                    "sectors": [
+                        "public_sector"
+                    ],
+                    "description": "Romanian Ministry of Internal Affairs",
+                    "website": "https://www.mai.gov.ro/",
+                    "country": "RO",
+                    "tags": [
+                        "RO Wallet"
+                    ],
+                    "fidesManifestoSupporter": false,
+                    "catalogTier": "Community"
+                },
+                "lastUpdated": "2026-12-11T11:51:54+00:00"
+            },
+            "publishedAt": "2026-12-11 11:51:54",
+            "updatedAt": "2026-12-11 11:51:54"
         },
         {
             "itemId": "org:sapio-gmbh",

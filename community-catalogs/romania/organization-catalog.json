@@ -2,20 +2,18 @@
   "$schema": "https://fides.community/schemas/organization-catalog/v1",
   "organization": {
     "id": "org:romania",
-    "name": "Authority for the Digitalization of Romania",
+    "name": "Ministry of Internal Affairs",
     "sectors": [
       "public_sector"
     ],
-    "website": "https://www.adr.gov.ro/",
+    "description": "Romanian Ministry of Internal Affairs",
+    "website": "https://www.mai.gov.ro/",
     "country": "RO",
-    "description": "Authority for the Digitalization of Romania (ADR); leads RoEUDIW with MEDAT, MAI, and STS, adopting Germany's open-source EUDI Wallet solution. QTSP partners include certSIGN and Trans Sped.",
     "tags": [
-      "RoEUDIW",
-      "EUDI Wallet"
+      "RO Wallet"
     ],
-    "logo": "https://flagcdn.com/w80/ro.png",
-    "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "fidesManifestoSupporter": false,
+    "catalogTier": "Community"
   },
-  "lastUpdated": "2026-07-08T19:54:46.000Z"
+  "lastUpdated": "2026-12-11T11:51:54+00:00"
 }

@@ -21,6 +21,10 @@
             {
               "code": "Q_CERT_ESIG",
               "name": "Qualified cert esig"
+            },
+            {
+              "code": "Q_REM_MANAGE_Q_SIG_CD",
+              "name": "Qualified rem manage q sig cd"
             }
           ]
         }

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:banfico",
+    "name": "Banfico",
+    "sectors": [
+      "finance"
+    ],
+    "legalName": "Banfico Europe GmbH",
+    "description": "Founded in 2017, Banfico gives banks and financial service providers regulatory technology they can rely on. Our financial services experts have delivered Open Banking and Open Finance solutions in the UK, Europe and Brazil. Through Confirmation of Payee and Verification of Payee, we help institutions stay compliant and reduce fraud. With eIDAS 2.0 rolling out, we also help the finance industry accept EUDI Wallets and make full use of them.",
+    "website": "https://banfico.com/",
+    "logo": "https://banfico.com/wp-content/uploads/2021/11/Logo.svg",
+    "country": "DE",
+    "offerings": [
+      "EUDI Wallet integration",
+      "Identity verification",
+      "Open Banking",
+      "Open Finance",
+      "Verification of Payee",
+      "Credential Issuing",
+      "Credential Verification",
+      "Digital Signing",
+      "QES"
+    ],
+    "contact": {
+      "email": "info@banfico.com",
+      "bookMeetingUrl": "https://banfico.com/demo/"
+    },
+    "identifiers": {
+      "business_registration_number": "HRB 134038",
+      "lei": "391200SKS4DKW0QZWS19"
+    },
+    "certifications": [
+      {
+        "code": "iso27001",
+        "evidence": {
+          "kind": "url",
+          "url": "https://trust.banfico.com/"
+        }
+      }
+    ],
+    "ecosystemRoleCodes": [
+      "wallet_connector_provider",
+      "relying_party",
+      "software_vendor",
+      "eudi_wallet_intermediary"
+    ],
+    "fidesManifestoSupporter": false,
+    "catalogTier": "Community"
+  },
+  "lastUpdated": "2026-12-18T12:47:27+00:00"
+}
