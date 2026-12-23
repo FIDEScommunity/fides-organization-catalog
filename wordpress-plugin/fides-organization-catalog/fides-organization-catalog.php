@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Organization Catalog
  * Description: Displays the FIDES Community Organization Catalog with filters, search, and ecosystem explorer. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.3) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and an Organization JSON-LD payload so organization detail URLs become indexable by search engines.
- * Version: 1.20.0-pilot.2
+ * Version: 1.20.0-pilot.3
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-organization-catalog
@@ -10,7 +10,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('FIDES_ORG_CATALOG_VERSION', '1.20.0-pilot.2');
+define('FIDES_ORG_CATALOG_VERSION', '1.20.0-pilot.3');
 define('FIDES_ORG_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_ORG_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -896,5 +896,39 @@ add_filter('fides_catalog_find_item_fallback', static function ($item, $id, $typ
     }
     return Fides_Organization_Design::find('org:' . $id);
 }, 10, 3);
+
+/**
+ * Organization overview, record and forms use the same 1440px frame as the wallet views.
+ * The theme content width would otherwise keep those pages narrower.
+ */
+function fides_org_catalog_is_organization_view(string $content): bool {
+    return has_shortcode($content, 'fides_organization_detail')
+        || has_shortcode($content, 'fides_organization_submit_form')
+        || has_shortcode($content, 'fides_organization_update_form')
+        || (has_shortcode($content, 'fides_organization_catalog') && strpos($content, 'design="pilot"') !== false);
+}
+
+add_filter('body_class', static function (array $classes): array {
+    $post = is_singular() ? get_post() : null;
+    if ($post instanceof WP_Post && fides_org_catalog_is_organization_view((string) $post->post_content)) {
+        $classes[] = 'fides-organization-view';
+    }
+    return $classes;
+});
+
+add_action('wp_head', static function (): void {
+    $post = is_singular() ? get_post() : null;
+    if (! $post instanceof WP_Post || ! fides_org_catalog_is_organization_view((string) $post->post_content)) {
+        return;
+    }
+    echo '<style id="fides-organization-view">'
+        . 'body.fides-organization-view main#main{display:flow-root;background:var(--theme-palette-color-5,#fff)}'
+        . 'body.fides-organization-view main#main .entry-content>.wp-block-stackable-spacer:first-child{margin-top:0;margin-bottom:0;'
+        . 'background:var(--theme-palette-color-1,#0a6ef3);box-shadow:0 0 0 100vmax var(--theme-palette-color-1,#0a6ef3);clip-path:inset(0 -100vmax)}'
+        . 'body.fides-organization-view .entry-content>:is(.fides-ds.fides-cx,.fides-org-submission-root,.fides-org-form-intro,.fides-use-case-card)'
+        . '{max-width:none!important;width:auto!important;margin-inline:0!important}'
+        . 'body.fides-organization-view .fides-org-form-intro{max-width:1440px;margin-inline:auto;padding:28px var(--fides-ds-space-6,32px) 0}'
+        . "</style>\n";
+}, 100);
 
 Fides_Organization_Catalog::get_instance();

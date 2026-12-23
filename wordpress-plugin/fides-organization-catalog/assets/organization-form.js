@@ -1134,7 +1134,7 @@
 
   root.innerHTML = `
     <div class="fides-cxf-small" role="note">
-      <h2 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h2>
+      <h1 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h1>
       <p>Adding and updating an organization works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.</p>
       ${backHref ? `<p><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
     </div>
@@ -1144,12 +1144,12 @@
         ${crumbsHtml}
       </div>
       <header class="fides-cxf-intro">
-        <h2 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h2>
+        <h1 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h1>
         <p class="fides-cxf-intro__lead">${escapeHtml(pageLead)}</p>
       </header>
       <section id="fides-cxf-done" class="fides-cxf-done" tabindex="-1" aria-labelledby="fides-cxf-done-title" hidden>
         <span class="fides-cxf-done__icon" aria-hidden="true">&#10003;</span>
-        <h2 class="fides-cxf-done__title" id="fides-cxf-done-title"></h2>
+        <h1 class="fides-cxf-done__title" id="fides-cxf-done-title"></h1>
         <p class="fides-cxf-done__text" id="fides-cxf-done-text"></p>
         <div class="fides-cxf-done__actions">
           ${overviewUrl ? `<a class="fides-cxf-done__primary" href="${escapeHtml(overviewUrl)}">Back to Organizations</a>` : ""}

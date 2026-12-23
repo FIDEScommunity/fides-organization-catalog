@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0-pilot.2
+Stable tag: 1.20.0-pilot.3
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,10 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.3 =
+* Organization overview, record and forms use the 1440px frame of the wallet views. The theme content width no longer narrows those pages.
+* Add and Update show one H1 in every state, including signed out.
 
 = 1.20.0-pilot.2 =
 * Organizations can no longer be liked: the like button and like counts for organizations are gone from the record page and overview cards. Stored rating data is kept.
