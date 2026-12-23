@@ -463,11 +463,12 @@ final class Fides_Organization_Detail_Page {
         $mark = $logo !== ''
             ? '<img src="' . esc_url($logo) . '" alt="" loading="lazy" decoding="async" data-cx-logo><span class="fides-cx-logo-fallback" aria-hidden="true" hidden>' . esc_html($initial) . '</span>'
             : '<span class="fides-cx-logo-fallback" aria-hidden="true">' . esc_html($initial) . '</span>';
+        $like = class_exists('Fides_CX_Shell') ? Fides_CX_Shell::relation_likes((int) ($row['likes'] ?? 0)) : '';
         return '<a class="fides-cx-wallet fides-relation-card" href="' . esc_url((string) ($row['href'] ?? '')) . '">'
             . '<span class="fides-cx-wallet__logo">' . $mark . '</span>'
             . '<span class="fides-cx-wallet__text"><span class="fides-cx-wallet__name fides-relation-card__title">' . esc_html($label) . '</span>'
             . ($meta !== '' ? '<span class="fides-cx-wallet__provider">' . esc_html($meta) . '</span>' : '')
-            . '</span><span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
+            . '</span>' . $like . '<span class="fides-cx-wallet__arrow fides-relation-card__arrow" aria-hidden="true">→</span></a>';
     }
 
     /** @return list<string> */
@@ -510,7 +511,7 @@ final class Fides_Organization_Detail_Page {
             if ($rows) {
                 $items = array();
                 foreach ($rows as $row) {
-                    $items[] = array('label' => $row['label'], 'href' => $row['href'], 'meta' => $row['kind'], 'logo' => $row['logo'] ?? '');
+                    $items[] = array('label' => $row['label'], 'href' => $row['href'], 'meta' => $row['kind'], 'logo' => $row['logo'] ?? '', 'likes' => (int) ($row['likes'] ?? 0));
                 }
                 $groups[] = array('label' => $spec[0], 'items' => $items);
             }

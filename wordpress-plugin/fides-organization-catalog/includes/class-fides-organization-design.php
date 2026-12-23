@@ -1330,11 +1330,18 @@ final class Fides_Organization_Design {
             if ($label === '' || $ref === '' || $href === '') {
                 continue;
             }
+            $likes = 0;
+            if (($key === 'personalWallets' || $key === 'businessWallets') && class_exists('Fides_Wallet_Design')) {
+                $likes = (int) Fides_Wallet_Design::likes($ref);
+            } elseif ($key === 'walletConnectors' && class_exists('Fides_Connector_Design')) {
+                $likes = (int) Fides_Connector_Design::likes($ref);
+            }
             $rows[] = array(
                 'label' => $label,
                 'href'  => $href,
                 'kind'  => $kind,
                 'logo'  => self::relation_logo($key, $ref),
+                'likes' => $likes,
             );
         }
         return $rows;
