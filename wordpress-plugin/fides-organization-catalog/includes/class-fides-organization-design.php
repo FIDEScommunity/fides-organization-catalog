@@ -152,6 +152,12 @@ final class Fides_Organization_Design {
     /** @var array<string, list<array<string, mixed>>>|null org id => linked use cases */
     private static ?array $use_cases = null;
 
+    /** False when the active use-case source could not be read. */
+    private static ?bool $use_cases_available = null;
+
+    /** @var array<string, int>|null */
+    private static ?array $connector_likes = null;
+
     /** @var array<string, mixed>|null */
     private static ?array $news = null;
 
@@ -176,6 +182,8 @@ final class Fides_Organization_Design {
     public static function flush_cache(): void {
         self::$items              = null;
         self::$use_cases          = null;
+        self::$use_cases_available = null;
+        self::$connector_likes    = null;
         self::$news               = null;
         self::$access             = null;
         self::$pilot_detail_base  = null;
@@ -439,13 +447,46 @@ final class Fides_Organization_Design {
      * (/fides-design-pilot/learn) and the live path (/learn) both resolve; the plain /learn/ path otherwise.
      */
     public static function learn_base(): string {
-        if (class_exists('Fides_DS_Editorial_Links')) {
-            $resolved = Fides_DS_Editorial_Links::resolved('organization-overview:roles');
-            if (is_array($resolved) && preg_match('#^(.*?)/topics/ecosystem-roles/?$#', (string) ($resolved['url'] ?? ''), $m)) {
-                return untrailingslashit($m[1]);
-            }
+        $learn = self::overview_learn_link();
+        if (is_array($learn) && preg_match('#^(.*?)/topics/ecosystem-roles/?$#', (string) ($learn['url'] ?? ''), $m)) {
+            return untrailingslashit($m[1]);
         }
         return untrailingslashit(home_url('/learn'));
+    }
+
+    /**
+     * Intro Learn more button. The editorial choice wins when its target is published.
+     * Otherwise the published ecosystem-roles page of this site, including the pilot Learn tree.
+     *
+     * @return array{url:string, label:string}|null
+     */
+    public static function overview_learn_link(): ?array {
+        if (class_exists('Fides_DS_Editorial_Links')) {
+            $resolved = Fides_DS_Editorial_Links::resolved('organization-overview:roles');
+            if (is_array($resolved) && trim((string) ($resolved['url'] ?? '')) !== '') {
+                $label = trim((string) ($resolved['label'] ?? ''));
+                return array(
+                    'url'   => (string) $resolved['url'],
+                    'label' => $label !== '' ? $label : 'Learn more about organization roles',
+                );
+            }
+        }
+        $paths = array();
+        if (function_exists('fides_design_review_prefix')) {
+            $paths[] = trim((string) fides_design_review_prefix(), '/') . '/learn/topics/ecosystem-roles';
+        }
+        $paths[] = 'fides-design-pilot/learn/topics/ecosystem-roles';
+        $paths[] = 'learn/topics/ecosystem-roles';
+        foreach ($paths as $path) {
+            $page = get_page_by_path($path);
+            if ($page instanceof WP_Post && $page->post_status === 'publish') {
+                return array(
+                    'url'   => (string) get_permalink($page),
+                    'label' => 'Learn more about organization roles',
+                );
+            }
+        }
+        return null;
     }
 
     /**
@@ -829,7 +870,7 @@ final class Fides_Organization_Design {
     public static function use_cases_for(string $org_id): array {
         if (self::$use_cases === null) {
             self::$use_cases = array();
-            $items = class_exists('Fides_Use_Case_Design') ? Fides_Use_Case_Design::items() : array();
+            $items = self::use_case_items();
             foreach ($items as $use_case) {
                 $links = isset($use_case['links']['organizations']) && is_array($use_case['links']['organizations']) ? $use_case['links']['organizations'] : array();
                 foreach ($links as $link) {
@@ -859,6 +900,68 @@ final class Fides_Organization_Design {
     /** Linked use-case count per organization id (overview facts line). */
     public static function use_case_count(string $org_id): int {
         return count(self::use_cases_for($org_id));
+    }
+
+    /** True when the active use-case catalog could be read, including an empty catalog. */
+    public static function use_case_source_ready(): bool {
+        self::use_cases_for('');
+        return self::$use_cases_available === true;
+    }
+
+    /**
+     * Published use cases from the active catalog. The design class wins when that plugin is loaded.
+     * Otherwise the shared catalog source, then the installed catalog file.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private static function use_case_items(): array {
+        if (class_exists('Fides_Use_Case_Design')) {
+            self::$use_cases_available = true;
+            return Fides_Use_Case_Design::items();
+        }
+        if (class_exists('Fides_Catalog_Source')) {
+            $source = Fides_Catalog_Source::for('usecase');
+            if ($source) {
+                $items = $source->all();
+                if (is_array($items) && $items !== array()) {
+                    self::$use_cases_available = true;
+                    return array_values(array_filter($items, 'is_array'));
+                }
+            }
+        }
+        $path = defined('WP_PLUGIN_DIR') ? WP_PLUGIN_DIR . '/fides-use-case-catalog/data/aggregated.json' : '';
+        if ($path !== '' && is_readable($path)) {
+            $data = json_decode((string) file_get_contents($path), true);
+            if (is_array($data) && isset($data['useCases']) && is_array($data['useCases'])) {
+                self::$use_cases_available = true;
+                return array_values(array_filter($data['useCases'], 'is_array'));
+            }
+        }
+        self::$use_cases_available = false;
+        return array();
+    }
+
+    /**
+     * Like count for a connector card, or null when the active catalog cannot provide one.
+     */
+    public static function connector_likes(string $id): ?int {
+        if ($id === '') {
+            return null;
+        }
+        if (class_exists('Fides_Connector_Design')) {
+            return (int) Fides_Connector_Design::likes($id);
+        }
+        if (! class_exists('Fides_Catalog_Ratings') || ! method_exists('Fides_Catalog_Ratings', 'like_counts_for_ids')) {
+            return null;
+        }
+        if (self::$connector_likes === null) {
+            self::$connector_likes = array();
+        }
+        if (! array_key_exists($id, self::$connector_likes)) {
+            $counts = Fides_Catalog_Ratings::like_counts_for_ids('connector', array($id));
+            self::$connector_likes[ $id ] = is_array($counts) ? (int) ($counts[ $id ] ?? 0) : 0;
+        }
+        return (int) self::$connector_likes[ $id ];
     }
 
     /**
@@ -1348,8 +1451,8 @@ final class Fides_Organization_Design {
             $likes = null;
             if (($key === 'personalWallets' || $key === 'businessWallets') && class_exists('Fides_Wallet_Design')) {
                 $likes = (int) Fides_Wallet_Design::likes($ref);
-            } elseif ($key === 'walletConnectors' && class_exists('Fides_Connector_Design')) {
-                $likes = (int) Fides_Connector_Design::likes($ref);
+            } elseif ($key === 'walletConnectors') {
+                $likes = self::connector_likes($ref);
             }
             $rows[] = array(
                 'label' => $label,

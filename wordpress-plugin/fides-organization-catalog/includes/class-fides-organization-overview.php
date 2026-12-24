@@ -62,7 +62,7 @@ final class Fides_Organization_Overview {
         $intro_attr = trim((string) ($atts['intro'] ?? ''));
         $body    = trim((string) ($atts['content'] ?? ''));
         // The editor-chosen Learn link (shared editorial links); no link without a published target.
-        $learn   = class_exists('Fides_DS_Editorial_Links') ? Fides_DS_Editorial_Links::resolved('organization-overview:roles') : null;
+        $learn   = Fides_Organization_Design::overview_learn_link();
 
         ob_start();
         ?>

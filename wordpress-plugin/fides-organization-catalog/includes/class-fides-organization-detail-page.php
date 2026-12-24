@@ -57,6 +57,7 @@ final class Fides_Organization_Detail_Page {
         $news = Fides_Organization_Design::news_for($item);
         $ecosystem = self::ecosystem($item);
         $use_cases = self::use_cases($item, $use_case_base);
+        $use_case_source_ready = Fides_Organization_Design::use_case_source_ready();
         $certs = self::certifications($item);
         // Matomo attributes, same contract as the classic modal: the organization is its own provider.
         $analytics = Fides_CX_Shell::analytics_attrs('organization', (string) $item['id'], $name, (string) preg_replace('/^org:/i', '', (string) $item['id']), $name);
@@ -168,7 +169,7 @@ final class Fides_Organization_Detail_Page {
 
       <section class="fides-cx-section" id="ecosystem" aria-labelledby="ecosystem-title">
         <h2 class="fides-cx-h2" id="ecosystem-title">Ecosystem</h2>
-        <?php if (! $ecosystem && ! $use_cases) : ?>
+        <?php if (! $ecosystem && ! $use_cases && $use_case_source_ready) : ?>
           <p class="fides-cx-wallets-empty">No linked ecosystem entries yet.</p>
         <?php else : ?>
           <?php if ($ecosystem) : ?>
@@ -184,6 +185,11 @@ final class Fides_Organization_Detail_Page {
           <?php if ($use_cases) : ?>
             <h3 class="fides-cx-h3"><?php echo self::counted_title('Use cases', count($use_cases)); // phpcs:ignore WordPress.Security.EscapeOutput ?></h3>
             <?php echo self::use_cases_html($use_cases); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+          <?php elseif (! $use_case_source_ready) : ?>
+            <h3 class="fides-cx-h3">Use cases</h3>
+            <p class="fides-cx-wallets-empty">Use cases could not be loaded right now.</p>
+          <?php elseif (! $ecosystem) : ?>
+            <p class="fides-cx-wallets-empty">No linked ecosystem entries yet.</p>
           <?php endif; ?>
         <?php endif; ?>
       </section>
@@ -502,6 +508,68 @@ final class Fides_Organization_Detail_Page {
         return $groups;
     }
 
+    /** Existing use-case detail route: the design catalog when loaded, otherwise the active catalog share path. */
+    private static function use_case_href(string $id, string $use_case_base): string {
+        if ($id === '') {
+            return '';
+        }
+        if (class_exists('Fides_Use_Case_Design')) {
+            return Fides_Use_Case_Design::detail_url($id, $use_case_base);
+        }
+        if (function_exists('fides_use_case_catalog_share_path')) {
+            return home_url(fides_use_case_catalog_share_path() . rawurlencode($id) . '/');
+        }
+        $urls = class_exists('Fides_Organization_Catalog') ? Fides_Organization_Catalog::linked_catalog_urls() : array();
+        $base = rtrim((string) ($urls['useCaseCatalogUrl'] ?? ''), '/');
+        return $base !== '' ? $base . '/?usecase=' . rawurlencode($id) : '';
+    }
+
+    /** @param array<string, mixed> $use_case */
+    private static function use_case_country(array $use_case): string {
+        if (class_exists('Fides_Use_Case_Design')) {
+            return Fides_Use_Case_Design::country_label($use_case);
+        }
+        $code = trim((string) ($use_case['country'] ?? ''));
+        if ($code === '') {
+            return '';
+        }
+        if (function_exists('fides_use_case_catalog_country_display_name')) {
+            return (string) fides_use_case_catalog_country_display_name($code);
+        }
+        return Fides_Organization_Design::country_label($code);
+    }
+
+    /** @param array<string, mixed> $use_case */
+    private static function use_case_sector(array $use_case): string {
+        if (class_exists('Fides_Use_Case_Design')) {
+            return Fides_Use_Case_Design::sector_label($use_case);
+        }
+        $sector = trim((string) ($use_case['sector'] ?? ''));
+        if ($sector === '') {
+            return '';
+        }
+        if (function_exists('fides_use_case_catalog_sector_label')) {
+            return (string) fides_use_case_catalog_sector_label($sector);
+        }
+        return Fides_Organization_Design::SECTOR_LABELS[ $sector ] ?? $sector;
+    }
+
+    /** @param array<string, mixed> $use_case */
+    private static function use_case_image(array $use_case): string {
+        if (class_exists('Fides_Use_Case_Design')) {
+            return Fides_Use_Case_Design::image_url($use_case);
+        }
+        $image = trim((string) ($use_case['imageUrl'] ?? ''));
+        if ($image !== '') {
+            return $image;
+        }
+        $video = isset($use_case['video']) && is_array($use_case['video']) ? $use_case['video'] : array();
+        if (! empty($video['url']) && (($video['provider'] ?? '') === 'youtube') && function_exists('fides_use_case_catalog_youtube_thumbnail_url')) {
+            return (string) fides_use_case_catalog_youtube_thumbnail_url((string) $video['url']);
+        }
+        return '';
+    }
+
     /**
      * Use cases as the large cards from the organization artboard: cover, summary,
      * country, production deployment and sector.
@@ -514,16 +582,13 @@ final class Fides_Organization_Detail_Page {
             if (! is_array($use_case) || empty($use_case['id'])) {
                 continue;
             }
-            $href = class_exists('Fides_Use_Case_Design')
-                ? Fides_Use_Case_Design::detail_url((string) $use_case['id'], $use_case_base)
-                : '';
+            $href = self::use_case_href((string) $use_case['id'], $use_case_base);
             if ($href === '') {
                 continue;
             }
-            $country = class_exists('Fides_Use_Case_Design') ? Fides_Use_Case_Design::country_label($use_case) : '';
-            $sector = class_exists('Fides_Use_Case_Design') ? Fides_Use_Case_Design::sector_label($use_case) : '';
-            $image = class_exists('Fides_Use_Case_Design') ? Fides_Use_Case_Design::image_url($use_case) : '';
-            $image = Fides_Organization_Design::http_url($image);
+            $country = self::use_case_country($use_case);
+            $sector = self::use_case_sector($use_case);
+            $image = Fides_Organization_Design::http_url(self::use_case_image($use_case));
             $deployed = strtolower(trim((string) ($use_case['productionDeployment'] ?? '')));
             $summary = str_replace("\r\n", "\n", trim((string) ($use_case['summary'] ?? '')));
             $parts = preg_split("/\n\s*\n/", $summary) ?: array();

@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0-pilot.4
+Stable tag: 1.20.0-pilot.5
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,11 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.5 =
+* Organization records show linked use cases from the active use-case catalog when the new use-case design class is not loaded.
+* The overview Learn more button uses the editorial link when present, otherwise the published ecosystem-roles page of this site.
+* Connector cards show like counts from the shared ratings table when the connector design class is not loaded. Organizations still have no likes.
 
 = 1.20.0-pilot.4 =
 * The overview keeps the catalog data note, the GitHub contribution line and catalog@fides.community next to Add and Update.
