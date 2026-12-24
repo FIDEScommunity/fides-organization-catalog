@@ -1575,3 +1575,8 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf .fides-media-col > label,
 .fides-cxf .fides-media-col > .fides-media-col-help { display: block; margin: 0; }
 .fides-cxf .fides-media-col > .fides-media-rows { margin: 0; }
+
+/* Breadcrumb: one line, without the theme's list numbering. Same rules as the wallet form. */
+.fides-cxf-top .fides-cxf-crumbs ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cxf-top .fides-cxf-crumbs li { margin: 0; padding: 0; }
+.fides-cxf-top .fides-cxf-crumbs li + li::before { content: "/"; margin: 0 8px; color: #51647C; }
