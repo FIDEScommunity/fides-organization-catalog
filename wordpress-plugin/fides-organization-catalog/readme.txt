@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0-pilot.5
+Stable tag: 1.20.0-pilot.6
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,9 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.6 =
+* Filter groups on the overview have the same side inset and divider lines as the other catalogs. Checkboxes and counts no longer sit against the panel edges on desktop.
 
 = 1.20.0-pilot.5 =
 * Organization records show linked use cases from the active use-case catalog when the new use-case design class is not loaded.

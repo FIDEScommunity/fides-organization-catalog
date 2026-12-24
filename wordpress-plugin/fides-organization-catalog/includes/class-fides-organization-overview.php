@@ -301,7 +301,8 @@ final class Fides_Organization_Overview {
             }
             $selected = (array) ($state['filters'][ $group ] ?? array());
             $open = (bool) $selected;
-            $html .= '<details class="fides-cx-group"' . ($open ? ' open' : '') . ' data-cx-group="' . esc_attr($group) . '">'
+            // The group head wrapper carries the shared panel inset and divider line, as in the other catalogs.
+            $html .= '<div class="fides-cx-grouphead"><details class="fides-cx-group"' . ($open ? ' open' : '') . ' data-cx-group="' . esc_attr($group) . '">'
                 . '<summary class="fides-cx-group__title"><span>' . esc_html($label) . '</span>'
                 . '<span class="fides-cx-group__dot"' . ($selected ? '' : ' hidden') . ' aria-hidden="true"></span>' . self::ICON_CHEVRON . '</summary>'
                 . '<fieldset class="fides-cx-group__options"><legend class="fides-ds-visually-hidden">' . esc_html($label) . '</legend>';
@@ -344,7 +345,7 @@ final class Fides_Organization_Overview {
                     $html .= '</div></details>';
                 }
             }
-            $html .= '</fieldset></details>';
+            $html .= '</fieldset></details></div>';
         }
         return $html;
     }
