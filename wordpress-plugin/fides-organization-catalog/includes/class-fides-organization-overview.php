@@ -248,6 +248,9 @@ final class Fides_Organization_Overview {
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Organizations catalog up to date. You can submit an organization or suggest changes to an existing listing. You need a FIDES Community account. Submissions are reviewed before publication.</p>
+        <p>The catalog combines publicly available sources and information submitted by organizations themselves. FIDES Labs BV does not guarantee completeness, accuracy, or timeliness of the information shown.</p>
+        <p>Logged-in users can also use Edit in an organization’s detail view.</p>
+        <p>Advanced contributors may still update data via the <a href="https://github.com/FIDEScommunity/fides-organization-catalog">public GitHub repository</a>. For questions or entries you cannot submit through the form, contact <a href="mailto:catalog@fides.community">catalog@fides.community</a>.</p>
         <div class="fides-cx-contribute__actions">
           <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span>Add an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>
           <?php if ($update !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($update); ?>"><span>Update an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>

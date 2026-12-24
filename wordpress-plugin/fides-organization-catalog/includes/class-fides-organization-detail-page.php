@@ -37,7 +37,7 @@ final class Fides_Organization_Detail_Page {
             $listing = function_exists('fides_org_catalog_listing_path') ? home_url(fides_org_catalog_listing_path()) : home_url('/organizations/');
         }
         if ($item === null) {
-            return '<div class="fides-ds fides-cx"><div class="fides-ds-page fides-cx__page"><p class="fides-cx-state" role="status">This organization is not in the catalog.</p><p><a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url($listing) . '">Back to organizations</a></p></div></div>';
+            return '<div class="fides-ds fides-cx"><div class="fides-ds-page fides-cx__page"><div class="fides-cx-state fides-cx-state--missing"><h1 class="fides-cx-state__title">This organization is not in the catalog.</h1><p><a class="fides-cx-btn fides-cx-btn--outline" href="' . esc_url($listing) . '">Back to organizations</a></p></div></div></div>';
         }
 
         $name = (string) $item['name'];

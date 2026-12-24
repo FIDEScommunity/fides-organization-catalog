@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0-pilot.3
+Stable tag: 1.20.0-pilot.4
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,11 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.0-pilot.4 =
+* The overview keeps the catalog data note, the GitHub contribution line and catalog@fides.community next to Add and Update.
+* Linked issuer, connector and relying party pages use this site's catalog when no catalog URL is saved.
+* An unknown organization shows a clear H1 and no canonical to the record template. The empty template stays noindex.
 
 = 1.20.0-pilot.3 =
 * Organization overview, record and forms use the 1440px frame of the wallet views. The theme content width no longer narrows those pages.

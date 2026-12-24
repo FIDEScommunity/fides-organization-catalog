@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FIDES Organization Catalog
  * Description: Displays the FIDES Community Organization Catalog with filters, search, and ecosystem explorer. When the master fides_catalog_ssr_enabled flag (provided by FIDES Community Tools Tiles ≥ 1.6.3) is enabled, the plugin also emits a server-rendered listing fallback, per-deeplink SEO meta tags and an Organization JSON-LD payload so organization detail URLs become indexable by search engines.
- * Version: 1.20.0-pilot.3
+ * Version: 1.20.0-pilot.4
  * Author: FIDES Community
  * License: Apache-2.0
  * Text Domain: fides-organization-catalog
@@ -10,7 +10,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('FIDES_ORG_CATALOG_VERSION', '1.20.0-pilot.3');
+define('FIDES_ORG_CATALOG_VERSION', '1.20.0-pilot.4');
 define('FIDES_ORG_CATALOG_PATH', plugin_dir_path(__FILE__));
 define('FIDES_ORG_CATALOG_URL', plugin_dir_url(__FILE__));
 /** Bump this when share rewrite rules change so existing sites flush once. */
@@ -479,28 +479,34 @@ class Fides_Organization_Catalog {
             'cacheDataUrl'            => rest_url('fides-catalog/v1/aggregated/organization'),
             'aggregatedDataVersion'     => $aggregated_version,
             'proNewsDataVersion'        => $pro_news_version,
-            'issuerCatalogUrl'        => get_option(
+            'issuerCatalogUrl'        => self::catalog_page_url(
                 'fides_org_catalog_issuer_catalog_url',
+                '/ecosystem-explorer/issuer-catalog/',
                 'https://fides.community/ecosystem-explorer/issuer-catalog/'
             ),
-            'credentialCatalogUrl'      => get_option(
+            'credentialCatalogUrl'      => self::catalog_page_url(
                 'fides_org_catalog_credential_catalog_url',
+                '/ecosystem-explorer/credential-catalog/',
                 'https://fides.community/ecosystem-explorer/credential-catalog/'
             ),
-            'walletCatalogUrl'          => get_option(
+            'walletCatalogUrl'          => self::catalog_page_url(
                 'fides_org_catalog_wallet_catalog_url',
+                '/community-tools/personal-wallets/',
                 'https://fides.community/community-tools/personal-wallets/'
             ),
-            'connectorCatalogUrl'       => get_option(
+            'connectorCatalogUrl'       => self::catalog_page_url(
                 'fides_org_catalog_connector_catalog_url',
+                '/ecosystem-explorer/wallet-connectors/',
                 'https://fides.community/ecosystem-explorer/wallet-connectors/'
             ),
-            'rpCatalogUrl'              => get_option(
+            'rpCatalogUrl'              => self::catalog_page_url(
                 'fides_org_catalog_rp_catalog_url',
+                '/ecosystem-explorer/relying-party-catalog/',
                 'https://fides.community/ecosystem-explorer/relying-party-catalog/'
             ),
-            'useCaseCatalogUrl'         => get_option(
+            'useCaseCatalogUrl'         => self::catalog_page_url(
                 'fides_org_catalog_use_case_catalog_url',
+                '/ecosystem-explorer/use-cases/',
                 'https://fides.community/ecosystem-explorer/use-cases/'
             ),
             'useCaseAggregatedDataUrl'  => get_option(
@@ -541,13 +547,35 @@ class Fides_Organization_Catalog {
      */
     public static function linked_catalog_urls(): array {
         return [
-            'issuerCatalogUrl'     => (string) get_option('fides_org_catalog_issuer_catalog_url', 'https://fides.community/ecosystem-explorer/issuer-catalog/'),
-            'credentialCatalogUrl' => (string) get_option('fides_org_catalog_credential_catalog_url', 'https://fides.community/ecosystem-explorer/credential-catalog/'),
-            'walletCatalogUrl'     => (string) get_option('fides_org_catalog_wallet_catalog_url', 'https://fides.community/community-tools/personal-wallets/'),
-            'connectorCatalogUrl'  => (string) get_option('fides_org_catalog_connector_catalog_url', 'https://fides.community/ecosystem-explorer/wallet-connectors/'),
-            'rpCatalogUrl'         => (string) get_option('fides_org_catalog_rp_catalog_url', 'https://fides.community/ecosystem-explorer/relying-party-catalog/'),
-            'useCaseCatalogUrl'    => (string) get_option('fides_org_catalog_use_case_catalog_url', 'https://fides.community/ecosystem-explorer/use-cases/'),
+            'issuerCatalogUrl'     => self::catalog_page_url('fides_org_catalog_issuer_catalog_url', '/ecosystem-explorer/issuer-catalog/', 'https://fides.community/ecosystem-explorer/issuer-catalog/'),
+            'credentialCatalogUrl' => self::catalog_page_url('fides_org_catalog_credential_catalog_url', '/ecosystem-explorer/credential-catalog/', 'https://fides.community/ecosystem-explorer/credential-catalog/'),
+            'walletCatalogUrl'     => self::catalog_page_url('fides_org_catalog_wallet_catalog_url', '/community-tools/personal-wallets/', 'https://fides.community/community-tools/personal-wallets/'),
+            'connectorCatalogUrl'  => self::catalog_page_url('fides_org_catalog_connector_catalog_url', '/ecosystem-explorer/wallet-connectors/', 'https://fides.community/ecosystem-explorer/wallet-connectors/'),
+            'rpCatalogUrl'         => self::catalog_page_url('fides_org_catalog_rp_catalog_url', '/ecosystem-explorer/relying-party-catalog/', 'https://fides.community/ecosystem-explorer/relying-party-catalog/'),
+            'useCaseCatalogUrl'    => self::catalog_page_url('fides_org_catalog_use_case_catalog_url', '/ecosystem-explorer/use-cases/', 'https://fides.community/ecosystem-explorer/use-cases/'),
         ];
+    }
+
+    /**
+     * A saved catalog page wins. Otherwise use this site's published catalog page.
+     * When that page is absent, keep the production address. Design-review record links
+     * still prefer the local detail URL when that catalog plugin is loaded.
+     */
+    public static function catalog_page_url(string $option, string $path, string $production): string {
+        static $cache = [];
+        $key = $option . '|' . $path;
+        if (isset($cache[$key])) {
+            return $cache[$key];
+        }
+        $saved = trim((string) get_option($option, ''));
+        if ($saved !== '') {
+            return $cache[$key] = $saved;
+        }
+        $page = get_page_by_path(trim($path, '/'));
+        if ($page instanceof WP_Post && $page->post_status === 'publish') {
+            return $cache[$key] = home_url($path);
+        }
+        return $cache[$key] = $production;
     }
 
     /** Page with [fides_organization_update_form]: settings option, else the site default. */
@@ -586,28 +614,34 @@ class Fides_Organization_Catalog {
                 'fides_org_catalog_github_data_url',
                 'https://raw.githubusercontent.com/FIDEScommunity/fides-organization-catalog/main/data/aggregated.json'
             ),
-            'issuer_catalog_url' => get_option(
+            'issuer_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_issuer_catalog_url',
+                '/ecosystem-explorer/issuer-catalog/',
                 'https://fides.community/ecosystem-explorer/issuer-catalog/'
             ),
-            'credential_catalog_url' => get_option(
+            'credential_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_credential_catalog_url',
+                '/ecosystem-explorer/credential-catalog/',
                 'https://fides.community/ecosystem-explorer/credential-catalog/'
             ),
-            'wallet_catalog_url' => get_option(
+            'wallet_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_wallet_catalog_url',
+                '/community-tools/personal-wallets/',
                 'https://fides.community/community-tools/personal-wallets/'
             ),
-            'connector_catalog_url' => get_option(
+            'connector_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_connector_catalog_url',
+                '/ecosystem-explorer/wallet-connectors/',
                 'https://fides.community/ecosystem-explorer/wallet-connectors/'
             ),
-            'rp_catalog_url' => get_option(
+            'rp_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_rp_catalog_url',
+                '/ecosystem-explorer/relying-party-catalog/',
                 'https://fides.community/ecosystem-explorer/relying-party-catalog/'
             ),
-            'use_case_catalog_url' => get_option(
+            'use_case_catalog_url' => self::catalog_page_url(
                 'fides_org_catalog_use_case_catalog_url',
+                '/ecosystem-explorer/use-cases/',
                 'https://fides.community/ecosystem-explorer/use-cases/'
             ),
             /** Base URL for “Open full profile” (trailing slash optional). Empty = settings option or home_url('/community-tools/blue-pages/'). */

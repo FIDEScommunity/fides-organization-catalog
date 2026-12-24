@@ -165,7 +165,10 @@ final class Fides_Organization_Design {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'register_assets'), 22);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 23);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 10, 2);
+        add_filter('wpseo_canonical', array(__CLASS__, 'filter_seo_canonical'), 20);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
+        add_filter('wpseo_robots', array(__CLASS__, 'filter_seo_robots'), 20);
+        add_filter('wpseo_robots_array', array(__CLASS__, 'filter_robots'), 20);
         add_action('wp_head', array(__CLASS__, 'render_og_locale'), 100);
     }
 
@@ -249,9 +252,38 @@ final class Fides_Organization_Design {
         }
         $id = self::requested_id();
         if ($id === '' || self::find($id) === null) {
-            return $canonical_url;
+            // The empty template and an unknown record must not claim /organization-record/.
+            return '';
         }
         return self::detail_url($id, (string) get_permalink($post));
+    }
+
+    /**
+     * Yoast prints its own canonical. Keep the same empty or short address as WordPress core.
+     *
+     * @param string $canonical_url
+     * @return string
+     */
+    public static function filter_seo_canonical($canonical_url) {
+        if (! is_singular()) {
+            return $canonical_url;
+        }
+        $post = get_post();
+        return self::filter_canonical_url($canonical_url, $post instanceof WP_Post ? $post : null);
+    }
+
+    /**
+     * Yoast robots string for the empty template and an unknown record.
+     *
+     * @param string $robots
+     * @return string
+     */
+    public static function filter_seo_robots($robots) {
+        $filtered = self::filter_robots(array());
+        if (! empty($filtered['noindex'])) {
+            return 'noindex, follow';
+        }
+        return $robots;
     }
 
     /**
