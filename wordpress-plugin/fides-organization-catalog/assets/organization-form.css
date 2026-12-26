@@ -1343,6 +1343,9 @@ span.fides-pro-plan-badge:hover {
 .fides-cxf-picker { margin: 0 0 28px; max-width: 640px; }
 .fides-cxf--revealed .fides-cxf-picker { max-width: none; }
 .fides-cxf-picker__title { margin: 0 0 8px; color: var(--cxf-ink); font-size: 1.375rem; font-weight: 700; line-height: 1.75rem; }
+.fides-cxf h2.fides-cxf-picker__title,
+.fides-cxf h2.fides-cxf-section__title,
+.fides-cxf h2.fides-cxf-overview__title { font-family: inherit; }
 .fides-cxf .fides-cxf-editing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding: 14px 18px; border: 1px solid var(--cxf-line); border-radius: 8px; background: #fff; }
 .fides-cxf .fides-cxf-editing[hidden] { display: none; }
 .fides-cxf .fides-cxf-editing .fides-update-banner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; padding: 0; border: 0; background: none; }

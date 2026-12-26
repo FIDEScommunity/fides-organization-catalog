@@ -93,6 +93,9 @@ final class Fides_Organization_Overview {
           <?php if ($intro_attr !== '') : ?>
             <p class="fides-cx-intro__lead fides-cx-narrow-only"><?php echo esc_html($intro_attr); ?></p>
           <?php endif; ?>
+          <?php if ($learn !== null) : ?>
+            <a class="fides-cx-intro__more fides-cx-narrow-only" href="<?php echo esc_url($learn['url']); ?>" aria-label="<?php echo esc_attr($learn['label']); ?>"><span><?php esc_html_e('Learn more', 'fides-organization-catalog'); ?></span> <span aria-hidden="true">→</span></a>
+          <?php endif; ?>
         </div>
         <div class="fides-cx-intro__actions fides-cx-wide-only">
           <?php if ($learn !== null) : ?>

@@ -448,8 +448,8 @@ final class Fides_Organization_Design {
      */
     public static function learn_base(): string {
         $learn = self::overview_learn_link();
-        if (is_array($learn) && preg_match('#^(.*?)/topics/ecosystem-roles/?$#', (string) ($learn['url'] ?? ''), $m)) {
-            return untrailingslashit($m[1]);
+        if (is_array($learn) && preg_match('#^(.*?)/learn/topics/ecosystem-roles/?$#', (string) ($learn['url'] ?? ''), $m)) {
+            return untrailingslashit($m[1]) . '/learn';
         }
         return untrailingslashit(home_url('/learn'));
     }
@@ -465,8 +465,13 @@ final class Fides_Organization_Design {
             $resolved = Fides_DS_Editorial_Links::resolved('organization-overview:roles');
             if (is_array($resolved) && trim((string) ($resolved['url'] ?? '')) !== '') {
                 $label = trim((string) ($resolved['label'] ?? ''));
+                $url   = (string) $resolved['url'];
+                // The old topics page is replaced by the current Learn roles page.
+                if (preg_match('#/topics/ecosystem-roles/?$#', $url) && strpos($url, '/learn/topics/ecosystem-roles') === false) {
+                    $url = home_url('/learn/topics/ecosystem-roles/');
+                }
                 return array(
-                    'url'   => (string) $resolved['url'],
+                    'url'   => $url,
                     'label' => $label !== '' ? $label : 'Learn more about organization roles',
                 );
             }
