@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.0
+Stable tag: 1.20.1
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,9 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.1 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="organizations"].
 
 = 1.20.0 =
 * Add and update forms use H2 for Overview, Find an organization and the accordion sections. The hidden Media heading is gone.

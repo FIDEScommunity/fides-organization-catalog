@@ -41,6 +41,20 @@ final class Fides_Organization_Overview {
         $detail  = trim((string) ($atts['detail_url'] ?? ''));
         $add     = Fides_Organization_Design::local_url(trim((string) ($atts['add_url'] ?? '')));
         $update  = class_exists('Fides_Organization_Catalog') ? Fides_Organization_Catalog::update_form_url() : '';
+        if (class_exists('Fides_Catalog_Closing')) {
+            Fides_Catalog_Closing::register('organizations', array(
+                'title'       => 'Add or update a listing',
+                'about_title' => 'About this catalog',
+            ));
+            $closing_actions = array();
+            if ($add !== '') {
+                $closing_actions[] = array('url' => $add, 'label' => 'Add an organization');
+            }
+            if ($update !== '') {
+                $closing_actions[] = array('url' => $update, 'label' => 'Update an organization');
+            }
+            Fides_Catalog_Closing::set_actions('organizations', $closing_actions);
+        }
         $filtered = Fides_Organization_Design::sort_items(Fides_Organization_Design::filter_items($items, $state), $state);
         $total   = count($filtered);
         $pages   = max(1, (int) ceil($total / Fides_Organization_Design::PAGE_SIZE));
@@ -247,7 +261,7 @@ final class Fides_Organization_Overview {
 
     <?php echo Fides_Organization_Design::learn_block(); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 
-    <?php if ($add !== '' || $update !== '') : ?>
+    <?php if (($add !== '' || $update !== '') && ! (class_exists('Fides_Catalog_Closing') && Fides_Catalog_Closing::replaces('contribute', 'organizations'))) : ?>
       <section class="fides-cx-contribute" aria-labelledby="fides-cx-contribute-title">
         <h2 class="fides-cx-contribute__title" id="fides-cx-contribute-title">Add or update a listing</h2>
         <p>Help keep the Organizations catalog up to date. You can submit an organization or suggest changes to an existing listing. You need a FIDES Community account. Submissions are reviewed before publication.</p>
