@@ -5,6 +5,20 @@
   "maxItemsPerOrg": 5,
   "notes": "Weekly listing-news harvest. Official (Pro) listings use the 90-day/5-item policy; explicitly allowlisted curated Community full-listing pilots use first-party sources, a 60-day window, max 3 items, and mandatory PR review. Titles and URLs were opened; full article text is not stored. walletIds is only for wallet-specific news.",
   "organizations": {
+    "org:germany": {
+      "items": [
+        {
+          "title": "Warum d-you in Etappen startet",
+          "url": "https://eudi-wallet.gov.de/blog/warum-d-you-in-etappen-startet",
+          "publishedAt": "2026-12-23",
+          "sourceLabel": "eudi-wallet.gov.de",
+          "sourceKind": "site",
+          "walletIds": [
+            "national-eudi-wallet-germany"
+          ]
+        }
+      ]
+    },
     "org:credenco": {
       "items": [
         {
