@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-28T07:08:12+00:00",
+    "generatedAt": "2026-12-28T07:13:23+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -999,12 +999,13 @@
                     "sectors": [
                         "digital"
                     ],
-                    "description": "FIDES Labs is a neutral facilitator of international innovation and interoperability tracks related to verifiable data. It also facilitates the FIDES Community, developing the Ecosystem Explorer and Manifesto and supporting global collaboration around digital wallets, verifiable credentials, and trusted data flows..",
+                    "description": "FIDES Labs is an independent Dutch company that develops and operates FIDES, a global platform for exploring and connecting the digital trust ecosystem.\n\nTogether with the FIDES Community, FIDES Labs makes digital wallets, verifiable credentials and trusted data flows easier to understand, discover and use. The FIDES Ecosystem Explorer brings together organizations, technologies and real-world use cases, helping people see how different parts of the ecosystem connect.\n\nFIDES Labs advises organizations and supports innovation and implementation projects in the field of digital trust and interoperability. It also brings people together through events, training and workshops.\n\nThe FIDES Manifesto provides the shared principles that guide the development of FIDES and collaboration within the community.",
                     "website": "https://fides.community",
                     "logo": "https://avatars.githubusercontent.com/u/119322214?v=4",
                     "country": "NL",
                     "contact": {
-                        "email": "info@fides-labs.io"
+                        "email": "info@fides-labs.io",
+                        "bookMeetingUrl": "https://fides.community/about-fides/contact/"
                     },
                     "identifiers": {
                         "business_registration_number": "97159174",
@@ -1027,10 +1028,10 @@
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Pro"
                 },
-                "lastUpdated": "2026-12-28T07:08:12+00:00"
+                "lastUpdated": "2026-12-28T07:13:21+00:00"
             },
-            "publishedAt": "2026-12-28 07:08:12",
-            "updatedAt": "2026-12-28 07:08:12"
+            "publishedAt": "2026-12-28 07:13:21",
+            "updatedAt": "2026-12-28 07:13:21"
         },
         {
             "itemId": "org:fido-alliance",
