@@ -48,10 +48,10 @@ final class Fides_Organization_Overview {
             ));
             $closing_actions = array();
             if ($add !== '') {
-                $closing_actions[] = array('url' => $add, 'label' => 'Add an organization');
+                $closing_actions[] = array('url' => $add, 'label' => 'Add an organization', 'form' => '1');
             }
             if ($update !== '') {
-                $closing_actions[] = array('url' => $update, 'label' => 'Update an organization');
+                $closing_actions[] = array('url' => $update, 'label' => 'Update an organization', 'form' => '1');
             }
             Fides_Catalog_Closing::set_actions('organizations', $closing_actions);
         }
@@ -268,9 +268,10 @@ final class Fides_Organization_Overview {
         <p>The catalog combines publicly available sources and information submitted by organizations themselves. FIDES Labs BV does not guarantee completeness, accuracy, or timeliness of the information shown.</p>
         <p>Logged-in users can also use Edit in an organization’s detail view.</p>
         <p>Advanced contributors may still update data via the <a href="https://github.com/FIDEScommunity/fides-organization-catalog">public GitHub repository</a>. For questions or entries you cannot submit through the form, contact <a href="mailto:catalog@fides.community">catalog@fides.community</a>.</p>
+        <?php if ($add !== '' || $update !== '') : ?><p class="fides-cx-contribute__note fides-cx-narrow-only">To add or update a listing, please use a desktop or laptop.</p><?php endif; ?>
         <div class="fides-cx-contribute__actions">
-          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($add); ?>"><span>Add an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>
-          <?php if ($update !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline" href="<?php echo esc_url($update); ?>"><span>Update an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($add !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($add); ?>"><span>Add an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>
+          <?php if ($update !== '') : ?><a class="fides-cx-btn fides-cx-btn--outline fides-cx-wide-only" href="<?php echo esc_url($update); ?>"><span>Update an organization</span> <span aria-hidden="true">→</span></a><?php endif; ?>
         </div>
       </section>
     <?php endif; ?>
