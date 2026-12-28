@@ -109,16 +109,17 @@
     "org:germany": {
       "name": "German Government",
       "website": "https://eudi-wallet.gov.de/en",
-      "indexUrl": "https://eudi-wallet.gov.de/en/news",
+      "indexUrl": "https://eudi-wallet.gov.de/blog",
       "kind": "html-index",
       "listingMode": "curated-full-pilot",
       "allowedHosts": [
         "eudi-wallet.gov.de"
       ],
       "allowedPathPrefixes": [
-        "/en/news/"
+        "/en/news/",
+        "/blog/"
       ],
-      "notes": "Pilot source is dedicated to Germany's EUDI Wallet programme. Reject the generic /en/news/article CMS placeholder and LinkedIn-only destinations."
+      "notes": "Use dated first-party articles about Germany's d-you/EUDI Wallet from the official German blog or the English news section. Reject index pages, the generic /en/news/article CMS placeholder and LinkedIn-only destinations."
     },
     "org:ilabs": {
       "name": "iLabs",
