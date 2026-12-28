@@ -1,7 +1,7 @@
 {
     "schemaVersion": "1.0.0",
     "catalogType": "organization",
-    "generatedAt": "2026-12-26T06:33:10+00:00",
+    "generatedAt": "2026-12-28T07:08:12+00:00",
     "entries": [
         {
             "itemId": "org:2060",
@@ -999,7 +999,7 @@
                     "sectors": [
                         "digital"
                     ],
-                    "description": "FIDES Labs is a neutral facilitator of international innovation and interoperability tracks related to verifiable data. It also facilitates the FIDES Community, developing the Ecosystem Explorer and Manifesto and supporting global collaboration around digital wallets, verifiable credentials, and trusted data flows.",
+                    "description": "FIDES Labs is a neutral facilitator of international innovation and interoperability tracks related to verifiable data. It also facilitates the FIDES Community, developing the Ecosystem Explorer and Manifesto and supporting global collaboration around digital wallets, verifiable credentials, and trusted data flows..",
                     "website": "https://fides.community",
                     "logo": "https://avatars.githubusercontent.com/u/119322214?v=4",
                     "country": "NL",
@@ -1027,10 +1027,10 @@
                     "fidesManifestoSupporter": true,
                     "catalogTier": "Pro"
                 },
-                "lastUpdated": "2026-11-23T15:32:03+00:00"
+                "lastUpdated": "2026-12-28T07:08:12+00:00"
             },
-            "publishedAt": "2026-11-23 15:32:03",
-            "updatedAt": "2026-11-23 15:32:03"
+            "publishedAt": "2026-12-28 07:08:12",
+            "updatedAt": "2026-12-28 07:08:12"
         },
         {
             "itemId": "org:fido-alliance",
