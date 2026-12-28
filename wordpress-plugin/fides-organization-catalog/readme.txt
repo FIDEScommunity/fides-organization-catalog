@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.20.2
+Stable tag: 1.20.3
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,9 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.3 =
+* Logged-out Add and Update forms show a compact sign-in card with a visible heading and button.
 
 = 1.20.2 =
 * Below 1024px the overview hides Add an organization and Update an organization and shows a short note to use a desktop or laptop. Contribute buttons stay on one row when they fit and otherwise stack at the same width.

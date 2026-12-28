@@ -172,13 +172,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
             }
 
             if (! is_user_logged_in()) {
-                $login_url = self::form_login_url();
-                return self::state_intro($mode) . sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit organization catalog changes.', 'fides-organization-catalog'),
-                    esc_url($login_url),
-                    esc_html__('Sign in to continue', 'fides-organization-catalog')
-                );
+                return self::signin_notice($mode);
             }
 
             $user = wp_get_current_user();
@@ -267,6 +261,23 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
         }
 
         /** The one heading for states that do not render the form itself. */
+        private static function signin_notice(string $mode): string {
+            $title = $mode === 'update' ? __('Update organization', 'fides-organization-catalog') : __('Add an organization', 'fides-organization-catalog');
+            $account = $mode === 'update'
+                ? __('You need a FIDES Community account to suggest an organization update.', 'fides-organization-catalog')
+                : __('You need a FIDES Community account to submit an organization.', 'fides-organization-catalog');
+            $args = array(
+                'title'     => $title,
+                'account'   => $account,
+                'login_url' => self::form_login_url(),
+                'narrow'    => __('Adding and updating an organization works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-organization-catalog'),
+            );
+            if (class_exists('Fides_CX_Shell')) {
+                return Fides_CX_Shell::signin_notice($args);
+            }
+            return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html($account) . '</p><p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-organization-catalog') . '</a></p></div>';
+        }
+
         private static function state_intro(string $mode): string {
             $title = $mode === 'update' ? __('Update organization', 'fides-organization-catalog') : __('Add an organization', 'fides-organization-catalog');
             $lead  = $mode === 'update'
