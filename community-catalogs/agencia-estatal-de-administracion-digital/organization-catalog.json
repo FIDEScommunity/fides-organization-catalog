@@ -17,6 +17,8 @@
     "country": "ES",
     "ecosystemRoleCodes": [
       "personal_wallet_provider"
-    ]
+    ],
+    "catalogTier": "Community",
+    "catalogListingDepth": "full"
   }
 }
