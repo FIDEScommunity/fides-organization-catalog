@@ -15,7 +15,8 @@
       "Mini-Wallet"
     ],
     "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "catalogListingDepth": "full",
+    "newsSourceUrl": "https://wallet.minisuomi.fi/"
   },
   "lastUpdated": "2026-04-01T20:56:26.000Z"
 }

@@ -2,7 +2,7 @@
 Contributors: fidescommunity
 Requires at least: 5.0
 Tested up to: 6.7
-Stable tag: 1.19.2
+Stable tag: 1.20.3
 License: Apache-2.0
 License URI: https://www.apache.org/licenses/LICENSE-2.0
 
@@ -35,6 +35,48 @@ cases. Supports `cards`, `catalog_url`, and `show_profile_cta` attributes.
 * Sync shared catalog UI for credential attestation-type alias resolution (tiles ≥ 1.13.32).
 
 == Changelog ==
+
+= 1.20.3 =
+* Logged-out Add and Update forms show a compact sign-in card with a visible heading and button.
+
+= 1.20.2 =
+* Below 1024px the overview hides Add an organization and Update an organization and shows a short note to use a desktop or laptop. Contribute buttons stay on one row when they fit and otherwise stack at the same width.
+
+= 1.20.1 =
+* The overview hides its generated Add or update card when the page has [fides_catalog_contribute catalog="organizations"].
+
+= 1.20.0 =
+* Add and update forms use H2 for Overview, Find an organization and the accordion sections. The hidden Media heading is gone.
+* On a narrow screen the overview shows the same Learn more destination as on desktop.
+
+= 1.20.0-pilot.7 =
+* Add and update forms: the breadcrumb is one horizontal line again on themes that number lists.
+
+= 1.20.0-pilot.6 =
+* Filter groups on the overview have the same side inset and divider lines as the other catalogs. Checkboxes and counts no longer sit against the panel edges on desktop.
+
+= 1.20.0-pilot.5 =
+* Organization records show linked use cases from the active use-case catalog when the new use-case design class is not loaded.
+* The overview Learn more button uses the editorial link when present, otherwise the published ecosystem-roles page of this site.
+* Connector cards show like counts from the shared ratings table when the connector design class is not loaded. Organizations still have no likes.
+
+= 1.20.0-pilot.4 =
+* The overview keeps the catalog data note, the GitHub contribution line and catalog@fides.community next to Add and Update.
+* Linked issuer, connector and relying party pages use this site's catalog when no catalog URL is saved.
+* An unknown organization shows a clear H1 and no canonical to the record template. The empty template stays noindex.
+
+= 1.20.0-pilot.3 =
+* Organization overview, record and forms use the 1440px frame of the wallet views. The theme content width no longer narrows those pages.
+* Add and Update show one H1 in every state, including signed out.
+
+= 1.20.0-pilot.2 =
+* Organizations can no longer be liked: the like button and like counts for organizations are gone from the record page and overview cards. Stored rating data is kept.
+* Wallet and connector cards on the record page show their like counts.
+
+= 1.20.0-pilot.1 =
+* Design pilot: `[fides_organization_catalog design="pilot"]` and `[fides_organization_detail]` render the connector shell (filters, KPIs, About / Offerings / News / Ecosystem / Certifications). The classic catalog stays in place without `design="pilot"`. Forms are unchanged. Blue Pages is not shown on the new page. Contact, book a meeting and claim stay at the bottom.
+* Design pilot: with the pilot record page the canonical address is `/organization/{slug}/` (id without `org:`). `/organization/org%3A{slug}/` and `?org=` answer 301 to it. Without the pilot page the classic address stays.
+* Design pilot: Add and Update forms use the connector form layout (same fields, rules and requests). Learn more block between Offerings and News and below the overview. Contact and Book a meeting sit in the actions row; the claim band shows for listings that are not official.
 
 = 1.19.2 =
 * Sync shared catalog UI (tiles 1.13.76): outbound links in the modal now carry utm_source=fides.community, utm_medium=referral and utm_campaign=<type>_catalog so receiving sites can see FIDES as the source. Links that already have a utm_source, links to fides.community and mailto links are left alone. Set window.fidesCatalogOutboundUtm = false to switch it off.

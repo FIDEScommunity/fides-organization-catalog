@@ -15,7 +15,8 @@
     ],
     "logo": "https://www.nldigitalgovernment.nl/wp-content/themes/ictuwp-theme-rijkshuisstijl/images/apple-touch-icon.png",
     "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "catalogListingDepth": "full",
+    "newsSourceUrl": "https://edi.pleio.nl/news"
   },
   "lastUpdated": "2026-04-26T04:53:55.000Z"
 }

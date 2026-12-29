@@ -207,6 +207,12 @@
       checkbox.classList.toggle("fides-input-pro-locked", locked);
       if (locked) checkbox.checked = true;
     }
+    const sourceInput = root.querySelector("#fides-org-news-source-url");
+    if (sourceInput) {
+      sourceInput.disabled = locked;
+      sourceInput.classList.toggle("fides-input-pro-locked", locked);
+      if (locked) sourceInput.value = "";
+    }
   }
 
   function normalizeOfferingLabel(value) {
@@ -623,22 +629,33 @@
     return match && match.label ? String(match.label) : "DIACC Certified";
   }
 
-  function accordionSection(title, intro, bodyHtml) {
-    const introHtml = intro ? `<p class="fides-form-section-intro">${escapeHtml(intro)}</p>` : "";
+  const overviewUrl = String(config.overviewUrl || "").trim();
+  const listingUrlBase = String(config.listingUrlBase || "").trim();
+  /** Update opened from a record page (?org=): Back and Cancel return to that record. */
+  const enteredFromRecord = mode === "update" && Boolean(selectedOrgId);
+
+  /** Public record address /organization/{id}/ (the id keeps its colon, encoded as in the shared links). */
+  function recordUrl(orgId) {
+    const id = String(orgId || "").trim();
+    return listingUrlBase && /^org:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) ? `${listingUrlBase}${encodeURIComponent(id)}/` : "";
+  }
+
+  /** Collapsible form section; `<details>` keeps its values when closed and exposes open/closed to assistive tech. */
+  function formSection(key, title, summary, bodyHtml, options) {
+    const opts = options || {};
+    const introHtml = opts.intro ? `<p class="fides-form-section-intro">${escapeHtml(opts.intro)}</p>` : "";
     return `
-      <details class="fides-form-section fides-form-accordion">
-        <summary class="fides-form-accordion-summary">
-          <span class="fides-form-accordion-heading">
-            <span class="fides-form-section-title">${escapeHtml(title)}</span>
-            <span class="fides-form-accordion-badge">Optional</span>
+      <details class="fides-form-section fides-form-accordion fides-cxf-section${opts.extraClass ? ` ${opts.extraClass}` : ""}" id="fides-cxf-section-${key}" data-cxf-section="${key}"${opts.open ? " open" : ""}>
+        <summary class="fides-form-accordion-summary fides-cxf-section__summary">
+          <span class="fides-cxf-section__heading">
+            <h2 class="fides-form-section-title fides-cxf-section__title" id="fides-cxf-section-${key}-title"${opts.proLabel ? ` data-pro-label="${escapeHtml(title)}"` : ""}>${opts.proLabel ? labelWithProIfNeeded(title, true) : escapeHtml(title)}</h2>
+            <span class="fides-cxf-section__summary-text">${escapeHtml(summary)}</span>
           </span>
           <span class="fides-form-accordion-chevron" aria-hidden="true"></span>
         </summary>
-        <div class="fides-form-accordion-panel">
+        <div class="fides-form-accordion-panel fides-cxf-section__panel">
           ${introHtml}
-          <div class="fides-form-section-body">
-            ${bodyHtml}
-          </div>
+          ${opts.raw ? bodyHtml : `<div class="fides-form-section-body">${bodyHtml}</div>`}
         </div>
       </details>`;
   }
@@ -730,31 +747,46 @@
     return `<div class="fides-form-grid fides-form-grid-pair fides-org-identifiers-grid">${identifierFieldsHtml()}</div>`;
   }
 
-  function formAccordionSectionsHtml() {
+  /** Sections after the overview; the same order as the section navigation (NAV). */
+  function formOptionalSectionsHtml() {
     return `
-      ${accordionSection(
-        "Ecosystem roles",
-        helpText("ecosystemRoleCodes") ||
-          "Optional roles your organization plays in the digital identity ecosystem.",
-        ecosystemRolesPanelHtml()
-      )}
-      ${accordionSection(
+      ${formSection("media", "Media", "Cover images and demo videos", formMediaSectionHtml(), { proLabel: true, raw: true })}
+      ${formSection("roles", "Ecosystem roles", "Roles in the digital identity ecosystem", ecosystemRolesPanelHtml())}
+      ${formSection(
+        "certifications",
         "Certifications",
-        helpText("certificationsIntro") ||
-          "Select certifications your organization holds. These may be reviewed before publication.",
-        certificationsPanelHtml()
+        "Certifications your organization holds",
+        certificationsPanelHtml(),
+        {
+          intro:
+            helpText("certificationsIntro") ||
+            "Select certifications your organization holds. These may be reviewed before publication.",
+        }
       )}
-      ${accordionSection(
+      ${formSection(
+        "recognitions",
         "Recognitions",
-        "Trust signals about this organization: customer references and awards. Each row needs a title; a link is optional.",
-        recognitionsPanelHtml()
+        "Customer stories, awards and recognitions",
+        recognitionsPanelHtml(),
+        { intro: "Each row needs a title; a link is optional." }
       )}
-      ${accordionSection(
+      ${formSection(
+        "identifiers",
         "Business & technical identifiers",
-        "Include only identifiers you want published in the catalog.",
-        identifiersPanelHtml()
+        "Registration numbers and other identifiers",
+        identifiersPanelHtml(),
+        { intro: "Include only identifiers you want published in the catalog." }
       )}`;
   }
+
+  const NAV = [
+    ["overview", "Overview"],
+    ["media", "Media"],
+    ["roles", "Ecosystem roles"],
+    ["certifications", "Certifications"],
+    ["recognitions", "Recognitions"],
+    ["identifiers", "Identifiers"],
+  ];
 
   function updateSimpleCertRow(row) {
     if (!row) return;
@@ -911,11 +943,7 @@
 
   function formMediaSectionHtml() {
     return `
-        <section class="fides-form-section fides-form-section--pro-tier fides-org-media-section" aria-labelledby="fides-org-media-section-title"${mode === "update" ? " hidden" : ""}>
-          <div class="fides-form-accordion-heading">
-            <h3 id="fides-org-media-section-title" class="fides-form-section-title" data-pro-label="Media">${labelWithProIfNeeded("Media", true)}</h3>
-          </div>
-          <p class="fides-form-section-intro">Visuals shown on your public organization listing — add cover images and optional demo videos.</p>
+        <section class="fides-form-section fides-form-section--pro-tier fides-org-media-section" aria-labelledby="fides-cxf-section-media-title">
           <div class="fides-form-section-body fides-media-section-body">
             <div class="fides-form-grid fides-media-grid">
               <div class="fides-media-col">
@@ -1044,7 +1072,17 @@
               <span>Allow FIDES to add recent public headlines from our website to this listing</span>
             </label>
           </div>
+          <label class="fides-form-label" for="fides-org-news-source-url">News page or feed URL</label>
+          ${helpHtml("newsSourceUrl")}
+          <input id="fides-org-news-source-url" name="newsSourceUrl" type="url" placeholder="https://…/news or https://…/feed.xml" maxlength="500" />
         </div>
+      </div>
+    `;
+  }
+
+  /** Account email (and, when updating, the Official-listing request); shown above the consent in the form footer. */
+  function submitterHtml() {
+    return `
         ${
           contactEmail
             ? `<div class="fides-submitter-block">
@@ -1072,66 +1110,119 @@
         </div>`
             : `<p class="fides-form-message is-error">Your WordPress profile must have a valid email address before you can submit.</p>`
         }
-      </div>
     `;
   }
 
-  const sectionTitle = mode === "update" ? "Suggest an update" : "Organization details";
-  const sectionIntroHtml = sectionIntro
-    ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>`
-    : "";
+  const pageTitle = mode === "update" ? "Update organization" : "Add an organization";
+  const pageLead =
+    mode === "update"
+      ? "Propose changes to an existing catalog listing. Every change is reviewed before publication."
+      : "Submit a new organization for review before it appears in the catalog.";
+  const backHref = enteredFromRecord ? recordUrl(selectedOrgId) || overviewUrl : overviewUrl;
+  const backLabel = enteredFromRecord && recordUrl(selectedOrgId) ? "Back to the organization" : "Back to Organizations";
+
+  // Same trail and markup as the catalog and detail pages (Fides_DS_Page_Header::crumbs).
+  const explorerUrl = String(config.explorerUrl || "").trim();
+  const crumbsHtml =
+    explorerUrl && overviewUrl
+      ? `<nav class="fides-ph__crumbs fides-cxf-crumbs" aria-label="Breadcrumb"><ol><li><a href="${escapeHtml(explorerUrl)}">Ecosystem Explorer</a></li><li><a href="${escapeHtml(overviewUrl)}">Organizations</a></li><li><span aria-current="page">${escapeHtml(pageTitle)}</span></li></ol></nav>`
+      : "";
+  root.classList.add("fides-cxf", `fides-cxf--${mode}`);
+  // Adding shows every section at once; updating shows them after an organization is chosen.
+  if (mode === "create") root.classList.add("fides-cxf--revealed");
 
   root.innerHTML = `
-    <section class="fides-use-case-card">
+    <div class="fides-cxf-small" role="note">
+      <h1 class="fides-cxf-small__title">${escapeHtml(pageTitle)}</h1>
+      <p>Adding and updating an organization works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.</p>
+      ${backHref ? `<p><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
+    </div>
+    <div class="fides-cxf-page">
+      <div class="fides-cxf-top">
+        ${backHref ? `<p class="fides-cxf-back"><a href="${escapeHtml(backHref)}">${escapeHtml(backLabel)}</a></p>` : ""}
+        ${crumbsHtml}
+      </div>
+      <header class="fides-cxf-intro">
+        <h1 class="fides-cxf-intro__title">${escapeHtml(pageTitle)}</h1>
+        <p class="fides-cxf-intro__lead">${escapeHtml(pageLead)}</p>
+      </header>
+      <section id="fides-cxf-done" class="fides-cxf-done" tabindex="-1" aria-labelledby="fides-cxf-done-title" hidden>
+        <span class="fides-cxf-done__icon" aria-hidden="true">&#10003;</span>
+        <h1 class="fides-cxf-done__title" id="fides-cxf-done-title"></h1>
+        <p class="fides-cxf-done__text" id="fides-cxf-done-text"></p>
+        <div class="fides-cxf-done__actions">
+          ${overviewUrl ? `<a class="fides-cxf-done__primary" href="${escapeHtml(overviewUrl)}">Back to Organizations</a>` : ""}
+          <button type="button" class="fides-cxf-cancel" id="fides-cxf-done-again">${mode === "update" ? "Update another organization" : "Add another organization"}</button>
+        </div>
+      </section>
       <form id="fides-org-form" class="fides-use-case-form fides-org-form">
-        <section class="fides-form-section fides-form-section-first" aria-labelledby="fides-org-section-title">
-          <div class="fides-form-accordion-heading">
-            <h3 id="fides-org-section-title" class="fides-form-section-title">${escapeHtml(sectionTitle)}</h3>
-          </div>
-          ${sectionIntroHtml}
-          ${
-            mode === "update"
-              ? `<div id="fides-org-update-picker" class="fides-form-section-body fides-org-update-picker-body">
-            <div id="fides-org-search-block" class="fides-linked-field">
-              <label for="fides-org-search">Find organization *</label>
-              ${helpHtml("search")}
-              <div class="fides-linked-inputs">
-                <input id="fides-org-search" type="text" autocomplete="off" placeholder="Start typing…" />
-              </div>
-              <div class="fides-lookup-panel">
-                <p id="fides-org-lookup-hint" class="fides-lookup-hint" hidden></p>
-                <ul id="fides-org-lookup-results" class="fides-lookup-results" role="listbox" aria-label="Search results"></ul>
-              </div>
+        ${
+          mode === "update"
+            ? `<div id="fides-org-update-picker" class="fides-cxf-picker fides-org-update-picker-body">
+          <div id="fides-org-search-block" class="fides-linked-field">
+            <h2 class="fides-cxf-picker__title">Find an organization</h2>
+            ${sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}
+            <label for="fides-org-search">Find organization *</label>
+            ${helpHtml("search")}
+            <div class="fides-linked-inputs">
+              <input id="fides-org-search" type="text" autocomplete="off" placeholder="Start typing…" />
             </div>
-            <div id="fides-org-update-banner" class="fides-update-banner-row" hidden>
-              <div class="fides-update-banner">
-                <span class="fides-update-banner-label">Updating:</span>
-                <strong id="fides-org-update-name"></strong>
-                <code id="fides-org-update-id"></code>
-                <span id="fides-org-plan-tier-badge" class="fides-update-banner-plan" hidden></span>
-              </div>
+            <div class="fides-lookup-panel">
+              <p id="fides-org-lookup-hint" class="fides-lookup-hint" hidden></p>
+              <ul id="fides-org-lookup-results" class="fides-lookup-results" role="listbox" aria-label="Search results"></ul>
+            </div>
+          </div>
+          <div id="fides-org-update-banner" class="fides-update-banner-row fides-cxf-editing" hidden>
+            <div class="fides-update-banner">
+              <span class="fides-update-banner-label">Editing</span>
+              <strong id="fides-org-update-name"></strong>
+              <code id="fides-org-update-id"></code>
+              <span id="fides-org-plan-tier-badge" class="fides-update-banner-plan" hidden></span>
+            </div>
+            <div class="fides-cxf-editing__actions">
+              <a id="fides-cxf-listing-link" class="fides-cxf-link" href="#" target="_blank" rel="noopener" hidden>View current listing<span class="fides-cxf-visually-hidden"> (opens in a new tab)</span></a>
               <button type="button" class="fides-secondary-btn" id="fides-org-change">Choose different</button>
             </div>
-          </div>`
-              : ""
-          }
-          ${formFieldsHtml()}
-        </section>
-        ${formMediaSectionHtml()}
-        <div class="fides-org-optional-sections"${mode === "update" ? " hidden" : ""}>
-          ${formAccordionSectionsHtml()}
+          </div>
+        </div>`
+            : ""
+        }
+        <div class="fides-cxf-layout">
+          <nav class="fides-cxf-nav" aria-label="Form sections">
+            <ul>
+              ${NAV.map(([key, label]) => `<li${key === "overview" ? "" : " data-cxf-optional"}><a href="#fides-cxf-section-${key}" class="fides-cxf-nav__link" data-cxf-nav="${key}">${escapeHtml(label)}</a></li>`).join("")}
+            </ul>
+          </nav>
+          <div class="fides-cxf-main">
+            <section class="fides-form-section fides-cxf-section fides-cxf-section--static" id="fides-cxf-section-overview" data-cxf-section="overview" aria-labelledby="fides-cxf-section-overview-title">
+              <h2 class="fides-form-section-title fides-cxf-section__title fides-cxf-overview__title" id="fides-cxf-section-overview-title" tabindex="-1">Overview</h2>
+              <p class="fides-cxf-required">Fields marked * are required.</p>
+              ${mode === "update" ? "" : sectionIntro ? `<p class="fides-form-section-intro">${escapeHtml(sectionIntro)}</p>` : ""}${formFieldsHtml()}
+            </section>
+            <div class="fides-org-optional-sections"${mode === "update" ? " hidden" : ""}>
+              ${formOptionalSectionsHtml()}
+            </div>
+            <div id="fides-org-submit-block" class="fides-org-submit-block fides-cxf-submit"${mode === "update" ? " hidden" : ""}>
+              ${submitterHtml()}
+              <div class="fides-consent">
+                <label><input type="checkbox" name="consentPublish" required /> I confirm this information may be published *</label>
+              </div>
+              <div class="fides-form-actions fides-cxf-actions">
+                ${
+                  mode === "update" && !enteredFromRecord
+                    ? `<button type="button" class="fides-cxf-cancel" data-cxf-cancel>Cancel</button>`
+                    : backHref
+                      ? `<a class="fides-cxf-cancel" href="${escapeHtml(backHref)}">Cancel</a>`
+                      : ""
+                }
+                <button type="submit">${mode === "update" ? "Submit update proposal" : "Submit organization"}</button>
+              </div>
+            </div>
+            <p id="fides-org-form-message" class="fides-form-message" aria-live="polite"></p>
+          </div>
         </div>
-        <div id="fides-org-submit-block" class="fides-org-submit-block"${mode === "update" ? " hidden" : ""}>
-        <div class="fides-consent">
-          <label><input type="checkbox" name="consentPublish" required /> I confirm this information may be published *</label>
-        </div>
-        <div class="fides-form-actions">
-          <button type="submit">${mode === "update" ? "Submit update proposal" : "Submit organization"}</button>
-        </div>
-        </div>
-        <p id="fides-org-form-message" class="fides-form-message" aria-live="polite"></p>
       </form>
-    </section>
+    </div>
   `;
 
   const form = root.querySelector("#fides-org-form");
@@ -1148,6 +1239,7 @@
   const updateNameEl = root.querySelector("#fides-org-update-name");
   const updateIdEl = root.querySelector("#fides-org-update-id");
   const changeBtn = root.querySelector("#fides-org-change");
+  const listingLink = root.querySelector("#fides-cxf-listing-link");
   const submitBlock = root.querySelector("#fides-org-submit-block");
   const imageRowsEl = root.querySelector("#fides-org-image-rows");
   const videoRowsEl = root.querySelector("#fides-org-video-rows");
@@ -1467,6 +1559,8 @@
     if (manifestoEl) manifestoEl.checked = payload.fidesManifestoSupporter === true;
     const listingNewsEl = root.querySelector("#fides-org-listing-news-enabled");
     if (listingNewsEl) listingNewsEl.checked = payload.listingNewsEnabled !== false;
+    const newsSourceEl = root.querySelector("#fides-org-news-source-url");
+    if (newsSourceEl) newsSourceEl.value = payload.newsSourceUrl ? String(payload.newsSourceUrl) : "";
     fillCertificationsFromPayload(payload.certifications);
     setRecognitionRowsFromPayload(payload);
     setCheckedSectors(payload.sectors || []);
@@ -1526,6 +1620,8 @@
     if (listingNewsOptInEditable()) {
       const listingNewsEl = root.querySelector("#fides-org-listing-news-enabled");
       payload.listingNewsEnabled = Boolean(listingNewsEl && listingNewsEl.checked);
+      const newsSourceEl = root.querySelector("#fides-org-news-source-url");
+      payload.newsSourceUrl = newsSourceEl ? String(newsSourceEl.value || "").trim() : "";
     }
     const officialClaimEl = root.querySelector("#fides-org-request-official-claim");
     if (mode === "update" && officialClaimEl && officialClaimEl.checked) {
@@ -1560,19 +1656,24 @@
     if (!hasSelection) {
       if (updateNameEl) updateNameEl.textContent = "";
       if (updateIdEl) updateIdEl.textContent = "";
+      if (listingLink) listingLink.hidden = true;
       return;
     }
     if (updateNameEl) updateNameEl.textContent = selectedOrgLabel || selectedOrgId;
     if (updateIdEl) updateIdEl.textContent = selectedOrgId;
+    if (listingLink) {
+      const href = recordUrl(selectedOrgId);
+      listingLink.hidden = !href;
+      if (href) listingLink.href = href;
+    }
     updatePlanTierBanner();
   }
 
   function revealFields(show) {
     if (fieldsWrap) fieldsWrap.hidden = !show;
-    const mediaSection = root.querySelector(".fides-org-media-section");
-    if (mediaSection) mediaSection.hidden = !show;
     const optionalSections = root.querySelector(".fides-org-optional-sections");
     if (optionalSections) optionalSections.hidden = !show;
+    root.classList.toggle("fides-cxf--revealed", Boolean(show));
   }
 
   async function loadItemPayload(itemId) {
@@ -1633,6 +1734,80 @@
   }
 
   wireCertificationControls();
+
+  /* ------------------------------------------------------ section navigation */
+
+  const navLinks = Array.from(root.querySelectorAll("[data-cxf-nav]"));
+
+  let navLockUntil = 0;
+  function setCurrentSection(key) {
+    navLinks.forEach((link) => {
+      if (link.getAttribute("data-cxf-nav") === key) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  navLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const key = link.getAttribute("data-cxf-nav");
+      const section = root.querySelector(`#fides-cxf-section-${key}`);
+      if (!section) return;
+      event.preventDefault();
+      if (section instanceof HTMLDetailsElement) section.open = true;
+      navLockUntil = Date.now() + 1200;
+      setCurrentSection(key);
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+      const focusTarget = section.querySelector(":scope > summary") || section.querySelector(".fides-cxf-overview__title");
+      if (focusTarget) focusTarget.focus({ preventScroll: true });
+    });
+  });
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < navLockUntil) return;
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setCurrentSection(visible[0].target.getAttribute("data-cxf-section"));
+      },
+      { rootMargin: "0px 0px -60% 0px" }
+    );
+    root.querySelectorAll("[data-cxf-section]").forEach((section) => observer.observe(section));
+  }
+  setCurrentSection("overview");
+
+  /* ------------------------------------------------------ confirmation */
+
+  const doneEl = root.querySelector("#fides-cxf-done");
+  const introEl = root.querySelector(".fides-cxf-intro");
+  function showConfirmation(ref) {
+    if (!doneEl) return;
+    doneEl.querySelector("#fides-cxf-done-title").textContent = mode === "update" ? "Update received" : "Listing received";
+    doneEl.querySelector("#fides-cxf-done-text").textContent =
+      mode === "update"
+        ? `We have received your proposed changes${ref ? ` for ${ref}` : ""}. They will be reviewed before publication; the current listing stays visible until the update is published.`
+        : `We have received your new organization listing${ref ? ` (${ref})` : ""}. It will be reviewed before publication and appears in the catalog once published.`;
+    form.hidden = true;
+    if (introEl) introEl.hidden = true;
+    doneEl.hidden = false;
+    doneEl.focus();
+    window.scrollTo(0, 0);
+  }
+  const doneAgain = root.querySelector("#fides-cxf-done-again");
+  if (doneAgain) {
+    doneAgain.addEventListener("click", () => {
+      doneEl.hidden = true;
+      form.hidden = false;
+      if (introEl) introEl.hidden = false;
+    });
+  }
+
+  const cancelBtn = root.querySelector("[data-cxf-cancel]");
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      resetUpdateSelection();
+    });
+  }
 
   if (nameInput && idPreviewEl) {
     nameInput.addEventListener("input", () => {
@@ -1788,12 +1963,8 @@
         return;
       }
       const ref = json.itemId || json.id || "";
-      setMessage(
-        mode === "update"
-          ? `Update proposal received${ref ? ` for ${ref}` : ""}. It will be reviewed before publication.`
-          : `Submission received${ref ? ` (${ref})` : ""}. It will be reviewed before publication.`,
-        "success"
-      );
+      setMessage("", "");
+      showConfirmation(ref);
       if (mode === "create") {
         form.reset();
         if (idPreviewEl) idPreviewEl.textContent = orgIdPreview("");

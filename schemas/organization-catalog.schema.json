@@ -461,6 +461,13 @@
           "type": "boolean",
           "description": "Official/Pro only. When false, FIDES does not harvest or show Latest news for this listing. Omitted or true means news is allowed (the form default)."
         },
+        "newsSourceUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "maxLength": 500,
+          "description": "Official/Pro listings and curated full-listing news pilots only. Public https page or RSS/Atom feed where the organization publishes its news. The weekly news agent reads headlines from here. Ignored when listingNewsEnabled is false."
+        },
         "contact": {
           "type": "object",
           "additionalProperties": false,

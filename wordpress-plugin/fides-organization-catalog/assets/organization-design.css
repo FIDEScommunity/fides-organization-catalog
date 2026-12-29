@@ -1,0 +1,114 @@
+/*
+ * Organization pilot: only what is specific to organizations (about + media, specs in two columns, use case cards,
+ * offerings text, news, certifications, closing). The shared shell is fides-community-tools-tiles/assets/cx-shell.css.
+ */
+
+.fides-cx-about + .fides-cx-specs { margin-top: 22px; }
+@media (min-width: 1024px) {
+  .fides-cx .fides-cx-specs.fides-cx-specs--org { grid-template-areas: none; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Use cases on an organization page: cover, summary and three facts, shown in a slider row. */
+.fides-cx a.fides-cx-usecase, .fides-cx a.fides-cx-usecase:hover, .fides-cx a.fides-cx-usecase:focus, .fides-cx a.fides-cx-usecase:focus-visible { display: flex; flex-direction: column; height: 100%; overflow: clip; border: 1px solid #DCE5F0; border-radius: 8px; background: #fff; color: inherit; text-decoration: none !important; background-image: none; }
+.fides-cx-usecase:focus-visible { outline: 2px solid #0759BA; outline-offset: 2px; }
+.fides-cx-usecase__media { position: relative; overflow: hidden; min-height: 0; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; background: #F3F6FB; color: #465C7A; font-size: 0.875rem; line-height: 1.25rem; text-align: center; }
+.fides-cx-usecase__media img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.fides-cx-usecase__body { display: flex; flex: 1 1 auto; flex-direction: column; gap: 8px; padding: 12px; }
+.fides-cx-usecase__title { color: #12213C; font-size: 1rem; line-height: 1.375rem; font-weight: 750; }
+.fides-cx-usecase__summary { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; color: #465C7A; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-usecase__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 10px 12px; background: #F3F6FB; }
+.fides-cx-usecase__fact { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fides-cx-usecase__fact-label { color: #465C7A; font-size: 0.75rem; line-height: 1rem; }
+.fides-cx-usecase__fact-value { color: #12213C; font-size: 0.8125rem; line-height: 1rem; font-weight: 650; overflow-wrap: anywhere; }
+.fides-cx-usecase__cta { padding: 10px 14px; color: #0759BA; font-size: 0.875rem; line-height: 1.125rem; font-weight: 650; }
+.fides-cx-usecase:hover .fides-cx-usecase__title, .fides-cx-usecase:hover .fides-cx-usecase__cta { text-decoration: underline; text-underline-offset: 3px; }
+
+.fides-cx .fides-cx-meta { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.fides-cx .fides-cx-meta p { margin: 0; color: var(--cx-text); font-size: 0.875rem; line-height: 1.375rem; }
+.fides-cx .fides-cx-meta strong { font-weight: 700; color: var(--cx-ink); }
+.fides-cx-offering-text { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.fides-cx-offering-text li { margin: 0; padding: 4px 10px; border: 1px solid var(--cx-line); border-radius: 999px; }
+.fides-cx-news { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 800px) { .fides-cx-news { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fides-cx-news li { margin: 0; min-width: 0; }
+.fides-ds .fides-cx a.fides-cx-news__card { height: auto; min-height: 72px; align-items: center; }
+.fides-cx-news__card .fides-cx-wallet__text { display: flex; flex-direction: column; gap: 3px; min-width: 0; overflow: visible; }
+.fides-cx-news__meta { color: #465C7A; font-size: 0.8125rem; line-height: 1.125rem; }
+.fides-ds .fides-cx-news__card .fides-cx-news__title { white-space: normal; display: block; overflow: visible; }
+.fides-cx-certs { overflow: clip; border: 1px solid #DCE5F0; border-radius: 8px; background: #fff; }
+.fides-cx-cert { display: flex; align-items: center; gap: 16px; box-sizing: border-box; min-height: 44px; padding: 12px 14px; border-bottom: 1px solid #DCE5F0; }
+.fides-cx-cert:last-child { border-bottom: 0; }
+.fides-cx-cert--head { background: #F3F6FB; color: #12213C; font-size: 0.9375rem; line-height: 1.375rem; font-weight: 650; }
+.fides-cx-cert--head .fides-cx-cert__proof { color: #465C7A; font-weight: 400; }
+.fides-cx-cert__name { display: flex; flex: 1 1 0; flex-direction: column; gap: 3px; min-width: 0; }
+.fides-cx-cert__title { color: #12213C; font-size: 0.9375rem; line-height: 1.375rem; font-weight: 650; }
+.fides-cx-certs ul.fides-cx-cert__subs { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.fides-cx-cert__subs li { margin: 0; color: #465C7A; font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-cert__proof { flex: 0 0 225px; min-width: 0; font-size: 0.9375rem; line-height: 1.375rem; }
+.fides-cx-cert__proof a { color: #0759BA; text-decoration: none; }
+.fides-cx-cert__proof a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fides-cx-cert__none { color: #465C7A; }
+@media (max-width: 599.98px) { .fides-cx-cert__proof { flex-basis: 110px; } }
+.fides-cx-closing { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--cx-line); }
+.fides-cx-desc__body.is-clamped { overflow: hidden; }
+.fides-cx .fides-cx-spec__rows { margin: 0 0 16px; }
+
+/* Ecosystem groups and sub headings as on the organization artboard. */
+.fides-cx h3.fides-cx-h3 { margin: 18px 0 8px; color: #12213C; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 750; }
+.fides-cx-eco { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 20px; }
+@media (min-width: 800px) { .fides-cx-eco { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fides-cx-eco__group { min-width: 0; }
+/* Space between the relying party / issuer columns and the use case cards. */
+.fides-cx .fides-cx-eco + h3.fides-cx-h3 { margin-top: 14px; }
+/* Stacked groups (below 800px): the same space between Relying parties and Issuers. */
+@media (max-width: 799.98px) { .fides-cx .fides-cx-eco__group + .fides-cx-eco__group h3.fides-cx-h3 { margin-top: 14px; } }
+.fides-cx-eco__group .fides-cx-h3 { margin-top: 0; }
+.fides-cx .fides-cx-eco .fides-cx-wallets { grid-template-columns: minmax(0, 1fr); margin-top: 0; }
+.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: block; }
+.fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 6) { display: none; }
+/* Narrow screens: offerings always complete; news and the ecosystem groups show two cards plus "View all". */
+@media (max-width: 1023.98px) {
+  .fides-cx .fides-cx-eco .fides-cx-wallets.is-collapsed > li:nth-child(n + 3) { display: none; }
+  .fides-cx .fides-cx-news.is-collapsed > li:nth-child(n + 3) { display: none; }
+  .fides-cx .fides-cx-wallets--all-narrow.is-collapsed > li:nth-child(n) { display: block; }
+}
+
+/* Certification sub options: nested under their parent, closed by default. */
+.fides-cx-suboptions { margin: 0 0 4px; }
+.fides-cx-suboptions[hidden] { display: none; }
+.fides-cx-suboptions__toggle { display: flex; align-items: center; gap: 6px; padding: 4px 0 4px 28px; color: #465C7A; font-size: 0.8125rem; line-height: 1.125rem; cursor: pointer; list-style: none; }
+.fides-cx-suboptions__toggle::-webkit-details-marker { display: none; }
+.fides-cx-suboptions__toggle svg { width: 14px; height: 14px; flex: 0 0 auto; transition: transform .12s; }
+.fides-cx-suboptions[open] > .fides-cx-suboptions__toggle svg { transform: rotate(180deg); }
+.fides-cx-suboptions:not([open]) [data-cx-sub-hide], .fides-cx-suboptions[open] [data-cx-sub-show] { display: none; }
+.fides-cx-suboptions__toggle:hover { color: #0759BA; }
+.fides-cx-suboptions__toggle:focus-visible { outline: 2px solid #0759BA; outline-offset: 2px; }
+.fides-cx-suboptions__list { margin-left: 12px; padding-left: 12px; border-left: 1px solid #DCE5F0; }
+
+/* Learn more between Offerings and News: less space above, a divider below like the other sections. */
+.fides-cx-detail__body > .fides-cx-learn { margin-top: 0; }
+.fides-cx-detail__body > .fides-cx-learn + .fides-cx-section { margin-top: 20px; border-top: 1px solid var(--fides-ds-detail-divider); }
+
+/* Closing: suggest-update actions and the claim band, the style of the former modal footer. */
+.fides-cx .fides-cx-closing { display: block; margin: 24px 0 40px; padding: 0; border: 0; background: transparent; }
+.fides-cx-closing__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.fides-cx-owner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; margin-top: 16px; padding: 16px 20px; border: 1px solid var(--cx-line); border-radius: 8px; background: var(--cx-soft, #F6F9FC); }
+.fides-cx-owner__title { margin: 0; color: var(--cx-ink); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 650; }
+.fides-cx-owner__sub { margin: 2px 0 0; color: var(--cx-text); font-size: 0.875rem; line-height: 1.25rem; }
+.fides-cx-owner__link { color: var(--fides-ds-brand, #0B4F9C); font-size: 0.9375rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.fides-cx-owner__link:hover, .fides-cx-owner__link:focus-visible { text-decoration: underline; }
+
+/* Uniform hover for the actions row: every button label underlines like Visit website. */
+.fides-cx-actionsrow a.fides-cx-btn:hover > span:not(.fides-ds-visually-hidden):not([aria-hidden]) { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Bottom row: Certifications and Recognitions side by side (Paper: Organization Credenco Recognitions concept) */
+.fides-cx .fides-cx-bottom { border-top: 1px solid var(--fides-ds-detail-divider); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+@media (min-width: 800px) { .fides-cx .fides-cx-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.fides-cx .fides-cx-recognitions { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.fides-cx .fides-cx-recognition { margin: 0; padding: 14px 16px; border: 1px solid #DCE5EF; border-radius: 8px; background: #fff; color: #13233B; font-size: 0.9375rem; font-weight: 600; line-height: 1.375rem; overflow-wrap: anywhere; }
+.fides-cx .fides-cx-recognition a { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: inherit; text-decoration: none; }
+.fides-cx .fides-cx-recognition a:hover span:first-child { text-decoration: underline; }
+.fides-cx .fides-cx-recognition__arrow { color: #075DCC; font-size: 1.125rem; flex: none; }
+.fides-cx .fides-cx-bottom > .fides-cx-section { border-top: 0; }
+.fides-cx .fides-cx-recognitions__title { margin: 0 0 12px; color: #13233B; font-size: 1.0625rem; font-weight: 700; line-height: 1.375rem; }

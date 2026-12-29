@@ -65,6 +65,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
             'contactEmail'                    => 'Taken from your FIDES account; used for submission review only, not published as the org contact.',
             'fidesManifestoSupporter'         => 'Organization endorses the FIDES Manifesto.',
             'listingNewsEnabled'              => 'Official listings can let FIDES add recent public headlines from the organization website (default on). Uncheck to hide news and stop the weekly harvest. Community listings see this option locked.',
+            'newsSourceUrl'                   => 'Public https page or RSS/Atom feed where your organization publishes news. The weekly FIDES news agent reads headlines from here. Official listings only.',
             'certificationsIntro'             => 'Certifications shown in the Trust Explorer. Select only what your organization holds.',
             'certificationEvidence'           => 'Optional public link to a certificate, attestation page, or PDF.',
             'diaccComponents'                 => 'Select the DIACC PCTF components your organization is certified for.',
@@ -164,20 +165,14 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
 
             if (! class_exists('Fides_Catalog_Submission_Registry')
                 || ! Fides_Catalog_Submission_Registry::exists('organization')) {
-                return '<div class="fides-use-case-card"><p>' . esc_html__(
+                return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html__(
                     'Organization submissions are unavailable (missing submission core or adapter).',
                     'fides-organization-catalog'
                 ) . '</p></div>';
             }
 
             if (! is_user_logged_in()) {
-                $login_url = self::form_login_url();
-                return sprintf(
-                    '<div class="fides-use-case-card"><p>%s</p><p><a class="fides-org-form-login-link" href="%s">%s</a></p></div>',
-                    esc_html__('You must be signed in to submit organization catalog changes.', 'fides-organization-catalog'),
-                    esc_url($login_url),
-                    esc_html__('Sign in to continue', 'fides-organization-catalog')
-                );
+                return self::signin_notice($mode);
             }
 
             $user = wp_get_current_user();
@@ -188,7 +183,7 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
                     (string) $extra['preselectOrgId'],
                     (int) $user->ID
                 )) {
-                return '<div class="fides-use-case-card"><p>' . esc_html__(
+                return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html__(
                     'This organization is managed by a linked Pro account. Only the linked owner or a site administrator can suggest updates.',
                     'fides-organization-catalog'
                 ) . '</p></div>';
@@ -233,6 +228,12 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
                             )
                     ),
                     'preselectOrgId' => '',
+                    // Back link, breadcrumb and "View current listing" in the form layout.
+                    'explorerUrl'    => class_exists('Fides_DS_Site_Shell') ? Fides_DS_Site_Shell::url('/ecosystem-explorer/') : home_url('/ecosystem-explorer/'),
+                    'overviewUrl'    => class_exists('Fides_Organization_Design') ? Fides_Organization_Design::overview_url() : '',
+                    'listingUrlBase' => class_exists('Fides_Organization_Design') && function_exists('fides_org_catalog_share_path')
+                        ? home_url(rtrim(fides_org_catalog_share_path(), '/') . '/')
+                        : '',
                     'planTier'       => class_exists('Fides_Catalog_Org_Tier')
                         ? Fides_Catalog_Org_Tier::form_config(
                             $mode === 'update' && ! empty($extra['preselectOrgId'])
@@ -257,6 +258,32 @@ if (! class_exists('Fides_Organization_Catalog_Submission_Forms')) {
 
             $root_id = $mode === 'update' ? 'fides-organization-update-form-root' : 'fides-organization-submit-form-root';
             return '<div id="' . esc_attr($root_id) . '" class="fides-org-submission-root"></div>';
+        }
+
+        /** The one heading for states that do not render the form itself. */
+        private static function signin_notice(string $mode): string {
+            $title = $mode === 'update' ? __('Update organization', 'fides-organization-catalog') : __('Add an organization', 'fides-organization-catalog');
+            $account = $mode === 'update'
+                ? __('You need a FIDES Community account to suggest an organization update.', 'fides-organization-catalog')
+                : __('You need a FIDES Community account to submit an organization.', 'fides-organization-catalog');
+            $args = array(
+                'title'     => $title,
+                'account'   => $account,
+                'login_url' => self::form_login_url(),
+                'narrow'    => __('Adding and updating an organization works on a larger screen (tablet in landscape, laptop or desktop). Open this page on a wider screen to continue.', 'fides-organization-catalog'),
+            );
+            if (class_exists('Fides_CX_Shell')) {
+                return Fides_CX_Shell::signin_notice($args);
+            }
+            return self::state_intro($mode) . '<div class="fides-use-case-card"><p>' . esc_html($account) . '</p><p><a class="fides-org-form-login-link" href="' . esc_url(self::form_login_url()) . '">' . esc_html__('Sign in to continue', 'fides-organization-catalog') . '</a></p></div>';
+        }
+
+        private static function state_intro(string $mode): string {
+            $title = $mode === 'update' ? __('Update organization', 'fides-organization-catalog') : __('Add an organization', 'fides-organization-catalog');
+            $lead  = $mode === 'update'
+                ? __('Propose changes to an existing catalog listing. Every change is reviewed before publication.', 'fides-organization-catalog')
+                : __('Submit a new organization for review before it appears in the catalog.', 'fides-organization-catalog');
+            return '<header class="fides-org-form-intro"><h1>' . esc_html($title) . '</h1><p>' . esc_html($lead) . '</p></header>';
         }
 
         /**

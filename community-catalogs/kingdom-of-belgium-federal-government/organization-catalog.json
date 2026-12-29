@@ -48,7 +48,8 @@
       "Belgian eID"
     ],
     "catalogTier": "Community",
-    "catalogListingDepth": "full"
+    "catalogListingDepth": "full",
+    "newsSourceUrl": "https://dist.eid.belgium.be/releases/"
   },
   "lastUpdated": "2026-07-06T08:59:01.911Z"
 }

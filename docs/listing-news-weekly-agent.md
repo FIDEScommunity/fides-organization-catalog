@@ -67,6 +67,12 @@ no item that meets every URL, date, scope, and age requirement.
 
 Use sources in this order:
 
+0. `newsSourceUrl` of the organization in `data/aggregated.json` (set by the
+   organization in the update form, Official listings only). It is a public
+   https news page or RSS/Atom feed. When present it replaces `indexUrl` and
+   `rssUrl` from `data/listing-news-sources.json` for that organization; the
+   allowlist rules for curated pilots still apply. When `listingNewsEnabled` is
+   `false` the field is ignored.
 1. `indexUrl`, `rssUrl`, and `githubReleases` from
    `data/listing-news-sources.json`.
 2. Open every candidate URL. Keep it only if it returns 200, has a stable

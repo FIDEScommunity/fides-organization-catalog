@@ -322,6 +322,8 @@ if (! class_exists('Fides_Organization_Catalog_SSR')) {
                     'logo_field'        => 'logoUri',
                     'detail_param'      => 'org',
                     'pretty_path'       => fides_org_catalog_share_path(),
+                    // /nl/organization/credenco/ is the same record in Dutch (TranslatePress language prefix).
+                    'localized_pretty_path' => true,
                     'pages'             => array(
                         'main' => self::catalog_path(),
                     ),
