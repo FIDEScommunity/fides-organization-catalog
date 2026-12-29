@@ -1,0 +1,40 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:nulara",
+    "name": "Nulara",
+    "sectors": [
+      "digital"
+    ],
+    "description": "Nulara helps manufacturers and importers create, sign and publish digital product passports for product models, batches and individual items. Teams bring product data, materials and supporting documents together, check required fields and publish the passport through a web link and QR code. For batteries, Nulara supports a signed passport per individual battery.",
+    "website": "https://nulara.de/en",
+    "logo": "https://nulara.de/logo/brand/nulara-logo.png",
+    "country": "DE",
+    "tags": [
+      "digital product passport",
+      "battery passport",
+      "ESPR",
+      "GS1 Digital Link",
+      "product data",
+      "QR code",
+      "verifiable credentials"
+    ],
+    "offerings": [
+      "Digital product passport software for manufacturers"
+    ],
+    "contact": {
+      "email": "info@nulara.de"
+    },
+    "ecosystemRoleCodes": [
+      "software_vendor"
+    ],
+    "media": {
+      "images": [
+        "https://fides.community/app/uploads/2026/12/produkt-paesse-2430x1367-1.png"
+      ]
+    },
+    "fidesManifestoSupporter": false,
+    "catalogTier": "Community"
+  },
+  "lastUpdated": "2026-12-26T06:33:09+00:00"
+}
