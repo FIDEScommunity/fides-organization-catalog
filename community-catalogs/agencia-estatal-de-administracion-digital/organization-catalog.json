@@ -1,0 +1,22 @@
+{
+  "$schema": "https://fides.community/schemas/organization-catalog/v1",
+  "organization": {
+    "id": "org:agencia-estatal-de-administracion-digital",
+    "name": "State Agency for Digital Administration (AEAD)",
+    "legalName": "Agencia Estatal de Administración Digital",
+    "sectors": [
+      "public_sector",
+      "digital"
+    ],
+    "description": "Spanish state agency for digital public administration, attached to the Ministry for Digital Transformation and Public Function. It is the provider of Cartera Digital, Spain's candidate EUDI Wallet.",
+    "identifiers": {
+      "business_registration_number": "Q2802923I"
+    },
+    "website": "https://administracionelectronica.gob.es/",
+    "logo": "https://www.google.com/s2/favicons?domain=administracionelectronica.gob.es&sz=128",
+    "country": "ES",
+    "ecosystemRoleCodes": [
+      "personal_wallet_provider"
+    ]
+  }
+}
