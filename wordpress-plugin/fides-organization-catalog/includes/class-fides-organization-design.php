@@ -172,6 +172,7 @@ final class Fides_Organization_Design {
         add_action('wp_enqueue_scripts', array(__CLASS__, 'enqueue_for_current_post'), 23);
         add_filter('get_canonical_url', array(__CLASS__, 'filter_canonical_url'), 10, 2);
         add_filter('wpseo_canonical', array(__CLASS__, 'filter_seo_canonical'), 20);
+        add_filter('wpseo_opengraph_url', array(__CLASS__, 'filter_yoast_opengraph_url'), 100);
         add_filter('wp_robots', array(__CLASS__, 'filter_robots'), 20);
         add_filter('wpseo_robots', array(__CLASS__, 'filter_seo_robots'), 20);
         add_filter('wpseo_robots_array', array(__CLASS__, 'filter_robots'), 20);
@@ -256,7 +257,7 @@ final class Fides_Organization_Design {
      */
     public static function filter_canonical_url($canonical_url, $post = null) {
         if (! $post instanceof WP_Post || ! has_shortcode((string) $post->post_content, 'fides_organization_detail')) {
-            return $canonical_url;
+            return self::with_overview_page($canonical_url);
         }
         $id = self::requested_id();
         if ($id === '' || self::find($id) === null) {
@@ -278,6 +279,42 @@ final class Fides_Organization_Design {
         }
         $post = get_post();
         return self::filter_canonical_url($canonical_url, $post instanceof WP_Post ? $post : null);
+    }
+
+    /** Yoast og:url of the overview follows the page number. */
+    public static function filter_yoast_opengraph_url($url) {
+        return self::with_overview_page($url);
+    }
+
+    /**
+     * URL of an unfiltered follow-on overview page (?catalog_page=2), which is its own canonical. '' for page 1, for
+     * filtered, searched or sorted URLs (they keep the plain overview) and on every other page. A page number past the
+     * end shows the last page, so it points there.
+     */
+    public static function overview_paged_url(): string {
+        if (! is_singular() || ! class_exists('Fides_CX_Shell')) {
+            return '';
+        }
+        $post = get_post();
+        if (! $post instanceof WP_Post
+            || ! preg_match('/\[fides_organization_catalog\b[^\]]*\bdesign="pilot"/', (string) $post->post_content)
+        ) {
+            return '';
+        }
+        $plain = (string) get_permalink($post);
+        $total = count(self::filter_items(self::items(), self::requested_state()));
+        $url   = Fides_CX_Shell::overview_canonical_url($plain, 'catalog_page', (int) ceil($total / self::PAGE_SIZE));
+        return $url === $plain ? '' : $url;
+    }
+
+    /** Swaps the plain address of the current page for its page number; a canonical an editor typed is left alone. */
+    private static function with_overview_page($url) {
+        $paged = self::overview_paged_url();
+        if ($paged === '' || ! is_string($url) || $url === ''
+            || untrailingslashit($url) !== untrailingslashit((string) get_permalink((int) get_queried_object_id()))) {
+            return $url;
+        }
+        return $paged;
     }
 
     /**
@@ -316,7 +353,7 @@ final class Fides_Organization_Design {
                 $robots['noindex'] = true;
             }
         } elseif (has_shortcode($content, 'fides_organization_catalog') && class_exists('Fides_CX_Shell')) {
-            $robots = Fides_CX_Shell::robots_for_overview($robots);
+            $robots = Fides_CX_Shell::robots_for_overview($robots, strpos($content, 'design="pilot"') !== false);
         }
         return $robots;
     }
